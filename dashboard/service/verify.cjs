@@ -1,0 +1,35 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {DatabaseSync}=require('node:sqlite');const {initialize,serviceSeconds,csv,DB_PATH}=require('./build-db.cjs');const {createService}=require('./server.cjs');
+async function main(){const testPath=path.join(__dirname,'verify-temp.sqlite');for(const ext of ['', '-wal','-shm'])try{fs.unlinkSync(testPath+ext);}catch{}
+ const db=new DatabaseSync(testPath);initialize(db);db.prepare('INSERT INTO routes VALUES(?,?,?,?)').run('233000378','H404','test','mock');db.prepare('INSERT INTO stops VALUES(?,?,?,?)').run('233000297','test stop',126.7,37.1);db.prepare('INSERT INTO route_stops VALUES(?,?,?,?,?,?)').run('233000378',1,'233000297','up',1,'mock');db.prepare('INSERT INTO metadata VALUES(?,?)').run('version','mock-version');db.close();let mode='ready',calls=0,liveFields={remainSeatCnt1:0,remainSeatCnt2:-1,crowded1:4,crowded2:0};
+ const service=createService({dbPath:testPath,key:'NEVER_EXPOSE_TEST_SECRET',fetcher:async()=>{calls++;if(mode==='error')throw Object.assign(new Error('secret url must not leak'),{cause:{code:'EACCES'}});if(mode==='empty')return new Response(JSON.stringify({response:{msgHeader:{resultCode:4,queryTime:'2026-11-27 09:00:00'}}}));return new Response(JSON.stringify({response:{msgHeader:{resultCode:0,queryTime:'2026-11-27 09:00:00'},msgBody:{busArrivalItem:{routeId:233000378,routeName:'H404',stationId:233000297,staOrder:1,routeTypeCd:11,...liveFields,predictTime1:5,predictTime2:-1,routeDestName:'수원역'}}}}));}});
+ await new Promise(resolve=>service.server.listen(0,'127.0.0.1',resolve));const base='http://127.0.0.1:'+service.server.address().port,live='/api/live?routeId=233000378&stationId=233000297&sequence=1';const request=async(p,method='GET',headers,body)=>{const r=await fetch(base+p,{method,headers,body:body===undefined?undefined:JSON.stringify(body)});return {status:r.status,text:await r.text()};};let checks=0;
+ try{
+ assert.equal(serviceSeconds('2026-11-21','2026-11-22 01:00'),90000);assert.deepEqual(csv('\uFEFFa,b\r\n"x,y","two""quotes"\r\n'),[{a:'x,y',b:'two"quotes'}]);checks+=2;
+ let response=await request(live,'POST'),r=JSON.parse(response.text);assert.equal(r.status,'ready');assert.equal(r.items[0].first_minutes,5);assert.equal(r.items[0].second_minutes,null);assert.equal(r.items[0].first_remaining_seats,0);assert.equal(r.items[0].second_remaining_seats,null);assert.equal(r.items[0].first_crowding,4);assert.equal(r.items[0].second_crowding,null);assert.equal(r.stale,false);assert(!response.text.includes('NEVER_EXPOSE'));checks++;
+ r=JSON.parse((await request(live,'POST')).text);assert.equal(calls,1);assert.equal(r.rate_limited,true);checks++;
+ service.db.exec("UPDATE live_snapshots SET requested_at='2020-01-01T00:00:00Z',expires_at='2020-01-01T00:01:00Z'");r=JSON.parse((await request(live)).text);assert.equal(r.stale,true);checks++;
+ mode='error';response=await request(live,'POST');r=JSON.parse(response.text);assert.equal(r.status,'error');assert.equal(r.error_code,'network_EACCES');assert.equal(r.items[0].first_minutes,5);assert.equal(r.stale,true);assert(!response.text.includes('secret url'));checks++;
+ service.db.exec("UPDATE live_snapshots SET requested_at='2020-01-01T00:00:00Z'");mode='ready';r=JSON.parse((await request(live,'POST')).text);assert.equal(r.status,'ready');assert.equal(r.stale,false);checks++;
+ service.db.exec("UPDATE live_snapshots SET requested_at='2020-01-01T00:00:00Z'");mode='empty';r=JSON.parse((await request(live,'POST')).text);assert.equal(r.status,'no_prediction');assert.deepEqual(r.items,[]);checks++;
+ for(const [fields,expected] of [
+ [{remainSeatCnt1:'12',remainSeatCnt2:1.5,crowded1:'1',crowded2:5},[12,null,1,null]],
+ [{routeTypeCd:13,remainSeatCnt1:0,remainSeatCnt2:0,crowded1:1,crowded2:2},[null,null,1,2]],
+ [{routeTypeCd:30,remainSeatCnt1:-1,remainSeatCnt2:-1,crowded1:0,crowded2:0},[null,null,null,null]],
+ [{remainSeatCnt1:null,remainSeatCnt2:'',crowded1:null,crowded2:2.5},[null,null,null,null]],
+ [{remainSeatCnt1:true,remainSeatCnt2:'   ',crowded1:[2],crowded2:true},[null,null,null,null]],
+ [{},[null,null,null,null]]
+ ]){service.db.exec("UPDATE live_snapshots SET requested_at='2020-01-01T00:00:00Z'");mode='ready';liveFields=fields;r=JSON.parse((await request(live,'POST')).text);assert.equal(r.status,'ready');assert.deepEqual(['first_remaining_seats','second_remaining_seats','first_crowding','second_crowding'].map(k=>r.items[0][k]),expected);checks++;}
+ assert.equal((await request(live+'&bad=1','POST',{'Origin':'https://example.com'})).status,403);assert.equal((await request('/.env')).status,403);assert.equal((await request('/dashboard/service/server.cjs')).status,403);assert.equal((await request('/api/live?routeId=233000378&stationId=233000297&sequence=999','POST')).status,400);checks+=4;
+
+ const scenarioPayload={kind:'h404_mobility',simulated:true,inputs:{origin:'바이오밸리',hour:14},result:{wait:5}};
+ let stored=await request('/api/scenario-runs','POST',{'Content-Type':'application/json'},scenarioPayload);assert.equal(stored.status,201);assert.equal(JSON.parse(stored.text).simulated,true);checks++;
+ stored=JSON.parse((await request('/api/scenario-runs')).text);assert.equal(stored.items[0].inputs.origin,'바이오밸리');assert.equal(stored.items[0].result.wait,5);checks++;
+ stored=await request('/api/reviews','POST',{'Content-Type':'application/json'},{simulated:true,items:[{type:'wait',review:'확인 대기'}],settings:{distanceMode:'long'}});assert.equal(stored.status,201);checks++;
+ stored=JSON.parse((await request('/api/reviews')).text);assert.equal(stored.items[0].items[0].review,'확인 대기');assert.equal(stored.items[0].settings.distanceMode,'long');checks++;
+ assert.equal((await request('/api/reviews','POST',{'Content-Type':'application/json'},{simulated:false,items:[]})).status,400);checks++;
+ const real=new DatabaseSync(DB_PATH,{readOnly:true});assert.equal(real.prepare("SELECT count(*) n FROM route_stops WHERE route_id='233000378'").get().n,124);assert.equal(real.prepare("SELECT count(*) n FROM scheduled_departures WHERE service_type='saturday'").get().n,44);assert.equal(real.prepare('PRAGMA integrity_check').get().integrity_check,'ok');assert.equal(real.prepare('SELECT count(*) n FROM observations WHERE departure_seconds>=86400 OR arrival_seconds>=86400').get().n>0,true);assert.equal(real.prepare("SELECT count(*) n FROM demand_aggregates WHERE metric IN ('boardings','alightings') AND stop_id IS NOT NULL").get().n,0);assert.equal(real.prepare('SELECT count(*) n FROM demand_aggregates').get().n,9024);checks++;const counts=Object.fromEntries(['routes','stops','route_stops','observations','observation_coverage','demand_aggregates'].map(t=>[t,real.prepare('SELECT count(*) n FROM '+t).get().n]));real.close();checks+=4;console.log(JSON.stringify({status:'PASS',checks,mocked_live_calls:calls,counts,note:'외부 API 성공 검증과 모의 오류복구 검증은 별도입니다.'},null,2));
+ }finally{await new Promise(resolve=>service.server.close(resolve));for(const ext of ['', '-wal','-shm'])try{fs.unlinkSync(testPath+ext);}catch{}}
+}
+main().catch(e=>{console.error(e.stack);process.exitCode=1;});

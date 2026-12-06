@@ -1,0 +1,73 @@
+{
+  "input_sha256": {
+    "gbis_h404_2026-11-08_to_2026-11-24.csv": "b14e1fcd73da07258d94dac510dfa69564dae4a5f10b333f28c1984a58acdf39",
+    "gbis_connections_2026-11-08_to_2026-11-24.csv": "71483d2991d3e988c9d7014b147d8c0c60a726b7eca6ad3a9fe59d681b720fa7",
+    "h404_published_terminal_departures_20261101.csv": "92da9119f32852ff52fd1403ef7453b1c15eec477f5b499ecef4da8f5f0ec309"
+  },
+  "output_sha256": {
+    "terminal_departure_match.csv": "4909dd8a541c0d622d81f5f60c36de91fd1013fcb35f0833f3809a55ced61555",
+    "yangnori_run_evidence.csv": "ae2dac09ea08495968bea3975fac86a38e2c12f61529d53bbe5eecff81411f28",
+    "yangnori_holdout_estimates.csv": "5499c4dc05aa3813b6ad4d0ce70f0e1146f9de8e98ec36245150985490138899",
+    "suwon_connection_candidates.csv": "bb94d914b67b14d2267bc8216b61b31e47e83f1c300204b83f26f629ed3400d8"
+  },
+  "output_rows": {
+    "terminal_departure_match": 793,
+    "yangnori_run_evidence": 745,
+    "yangnori_holdout_estimates": 83,
+    "suwon_connection_candidates": 760
+  },
+  "terminal_matching_tolerance_min": 15,
+  "terminal_status": {
+    "linked_departure": 697,
+    "no_anchor_in_window": 51,
+    "unlinked_departure": 45
+  },
+  "published_outbound_end_at_suwon": {
+    "posted": 34,
+    "linked": 34,
+    "with_suwon_arrival": 21,
+    "with_subsequent_stop_record": 0
+  },
+  "yangnori_status": {
+    "target_observed": 734,
+    "unconfirmed_at_target": 11
+  },
+  "suwon_status": {
+    "next_departure": 733,
+    "same_minute": 13
+  },
+  "yangnori_holdout": {
+    "2026-11-21": {
+      "outbound": {
+        "n": 20,
+        "mae_min": 4.05,
+        "empirical_range_hits": 13,
+        "linked_posted_n": 20,
+        "linked_posted_mae_min": 4.35
+      },
+      "inbound": {
+        "n": 20,
+        "mae_min": 7.95,
+        "empirical_range_hits": 15,
+        "linked_posted_n": 18,
+        "linked_posted_mae_min": 5.944
+      }
+    },
+    "2026-11-22": {
+      "outbound": {
+        "n": 22,
+        "mae_min": 3.773,
+        "empirical_range_hits": 15,
+        "linked_posted_n": 22,
+        "linked_posted_mae_min": 4.091
+      },
+      "inbound": {
+        "n": 21,
+        "mae_min": 6.238,
+        "empirical_range_hits": 17,
+        "linked_posted_n": 19,
+        "linked_posted_mae_min": 3.579
+      }
+    }
+  }
+}

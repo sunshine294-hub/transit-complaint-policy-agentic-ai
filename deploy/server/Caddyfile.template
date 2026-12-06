@@ -1,0 +1,10 @@
+# /etc/caddy/Caddyfile — HTTPS 인증서 자동 발급 + 비밀번호 접속 제한 + 서버(127.0.0.1:8765) 연결
+# 서버에는 자체 로그인이 없어서, 공개 주소로 열 때는 반드시 basic_auth를 둔다.
+__DOMAIN__ {
+	encode zstd gzip
+	basic_auth {
+		__USER__ __HASH__
+	}
+	redir / /vulnerability_map/ 302
+	reverse_proxy 127.0.0.1:8765
+}

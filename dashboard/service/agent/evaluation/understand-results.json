@@ -1,0 +1,5363 @@
+{
+ "version": "understand-eval-1",
+ "kind": "labeled_synthetic_questions_real_stop_names",
+ "model": "gemini-3.5-flash-lite",
+ "now": "2026-11-28T22:00",
+ "cases": 100,
+ "geminiErrors": 0,
+ "fieldAccuracy": {
+  "rule": {
+   "origin": {
+    "correct": 70,
+    "total": 100,
+    "rate": 0.7
+   },
+   "destination": {
+    "correct": 56,
+    "total": 100,
+    "rate": 0.56
+   },
+   "date": {
+    "correct": 100,
+    "total": 100,
+    "rate": 1
+   },
+   "time": {
+    "correct": 100,
+    "total": 100,
+    "rate": 1
+   },
+   "route": {
+    "correct": 93,
+    "total": 100,
+    "rate": 0.93
+   },
+   "useGeo": {
+    "correct": 100,
+    "total": 100,
+    "rate": 1
+   },
+   "now": {
+    "correct": 100,
+    "total": 100,
+    "rate": 1
+   }
+  },
+  "gemini": {
+   "origin": {
+    "correct": 100,
+    "total": 100,
+    "rate": 1
+   },
+   "destination": {
+    "correct": 99,
+    "total": 100,
+    "rate": 0.99
+   },
+   "date": {
+    "correct": 100,
+    "total": 100,
+    "rate": 1
+   },
+   "time": {
+    "correct": 100,
+    "total": 100,
+    "rate": 1
+   },
+   "route": {
+    "correct": 100,
+    "total": 100,
+    "rate": 1
+   },
+   "useGeo": {
+    "correct": 100,
+    "total": 100,
+    "rate": 1
+   },
+   "now": {
+    "correct": 100,
+    "total": 100,
+    "rate": 1
+   }
+  },
+  "combined": {
+   "origin": {
+    "correct": 100,
+    "total": 100,
+    "rate": 1
+   },
+   "destination": {
+    "correct": 100,
+    "total": 100,
+    "rate": 1
+   },
+   "date": {
+    "correct": 100,
+    "total": 100,
+    "rate": 1
+   },
+   "time": {
+    "correct": 100,
+    "total": 100,
+    "rate": 1
+   },
+   "route": {
+    "correct": 100,
+    "total": 100,
+    "rate": 1
+   },
+   "useGeo": {
+    "correct": 100,
+    "total": 100,
+    "rate": 1
+   },
+   "now": {
+    "correct": 100,
+    "total": 100,
+    "rate": 1
+   }
+  }
+ },
+ "allFieldsCorrect": {
+  "rule": {
+   "correct": 49,
+   "total": 100
+  },
+  "gemini": {
+   "correct": 99,
+   "total": 100
+  },
+  "combined": {
+   "correct": 100,
+   "total": 100
+  }
+ },
+ "rows": [
+  {
+   "id": "u001",
+   "q": "수원시동부차고지에서 덕성초등학교까지 오늘 오후 2시에 가는 길 알려줘",
+   "gold": {
+    "origin": "수원시동부차고지",
+    "destination": "덕성초등학교",
+    "date": "2026-11-28",
+    "time": "14:00"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "수원시동부차고지",
+    "destination": "덕성초등학교",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "14:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u002",
+   "q": "내일 아침 8시 30분 슬항3리 출발해서 장명초교입구 가려면 400번 타면 돼?",
+   "gold": {
+    "origin": "슬항3리",
+    "destination": "장명초교입구",
+    "date": "2026-11-29",
+    "time": "08:30",
+    "route": "400"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "슬항3리",
+    "destination": "장명초교입구",
+    "useCurrentLocation": false,
+    "date": "2026-11-29",
+    "time": "08:30",
+    "now": false,
+    "route": "400",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u003",
+   "q": "지금 단독주택단지에서 구문천4리입구 가는 버스 언제 와?",
+   "gold": {
+    "origin": "단독주택단지",
+    "destination": "구문천4리입구",
+    "now": true
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "단독주택단지",
+    "destination": "구문천4리입구",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "22:00",
+    "now": true,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u004",
+   "q": "현위치에서 단독주택단지까지 어떻게 가?",
+   "gold": {
+    "useGeo": true,
+    "destination": "단독주택단지"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "",
+    "destination": "단독주택단지",
+    "useCurrentLocation": true,
+    "date": "",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u005",
+   "q": "대야미건건로 가야 하는데 힐스테이트중앙아파트에서 밤 9시쯤 출발하면 평일이랑 주말 차이 있어?",
+   "gold": {
+    "origin": "힐스테이트중앙아파트",
+    "destination": "대야미건건로",
+    "time": "21:00"
+   },
+   "rule": {
+    "origin": true,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "compare"
+    ],
+    "origin": "힐스테이트중앙아파트",
+    "destination": "대야미건건로",
+    "useCurrentLocation": false,
+    "date": "",
+    "time": "21:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u006",
+   "q": "덕성초등학교에서 15분 안에 갈 수 있는 정류장 보여줘",
+   "gold": {
+    "origin": "덕성초등학교"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "reach"
+    ],
+    "origin": "덕성초등학교",
+    "destination": "",
+    "useCurrentLocation": false,
+    "date": "",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 15,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u007",
+   "q": "내일 대방노블랜드1차에서 오산대학로 가요. 다른 경로도 알려줘",
+   "gold": {
+    "origin": "대방노블랜드1차",
+    "destination": "오산대학",
+    "date": "2026-11-29"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "대방노블랜드1차",
+    "destination": "오산대학로",
+    "useCurrentLocation": false,
+    "date": "2026-11-29",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u008",
+   "q": "매송휴먼시아 정류장에서 대방노블랜드1차 정류장까지 아침 8시 30분 출발",
+   "gold": {
+    "origin": "매송휴먼시아",
+    "destination": "대방노블랜드1차",
+    "time": "08:30"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "매송휴먼시아",
+    "destination": "대방노블랜드1차",
+    "useCurrentLocation": false,
+    "date": "2026-11-29",
+    "time": "08:30",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u009",
+   "q": "18시에 상두리입구 → 반석초등학교",
+   "gold": {
+    "origin": "상두리입구",
+    "destination": "반석초등학교",
+    "time": "18:00"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "상두리입구",
+    "destination": "반석초등학교",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "18:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u010",
+   "q": "11월 30일 오전 7시에 9 타고 대야미건건로에서 안석2리동녘회관까지 얼마나 걸려?",
+   "gold": {
+    "origin": "대야미건건로",
+    "destination": "안석2리동녘회관",
+    "date": "2026-11-30",
+    "time": "07:00",
+    "route": "9"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": false,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "대야미건건로",
+    "destination": "안석2리동녘회관",
+    "useCurrentLocation": false,
+    "date": "2026-11-30",
+    "time": "07:00",
+    "now": false,
+    "route": "9",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u011",
+   "q": "어은4리에서 부성아파트까지 오늘 밤 9시에 가는 길 알려줘",
+   "gold": {
+    "origin": "어은4리",
+    "destination": "부성아파트",
+    "date": "2026-11-28",
+    "time": "21:00"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "어은4리",
+    "destination": "부성아파트",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "21:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u012",
+   "q": "내일 14시 20분 석포초등학교 출발해서 어은4리 가려면 20-3번 타면 돼?",
+   "gold": {
+    "origin": "석포초등학교",
+    "destination": "어은4리",
+    "date": "2026-11-29",
+    "time": "14:20",
+    "route": "20-3"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "석포초등학교",
+    "destination": "어은4리",
+    "useCurrentLocation": false,
+    "date": "2026-11-29",
+    "time": "14:20",
+    "now": false,
+    "route": "20-3",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u013",
+   "q": "지금 장명초교입구에서 금광포란재아파트 가는 버스 언제 와?",
+   "gold": {
+    "origin": "장명초교입구",
+    "destination": "금광포란재아파트",
+    "now": true
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "장명초교입구",
+    "destination": "금광포란재아파트",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "22:00",
+    "now": true,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u014",
+   "q": "현위치에서 수원시동부차고지까지 어떻게 가?",
+   "gold": {
+    "useGeo": true,
+    "destination": "수원시동부차고지"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "",
+    "destination": "수원시동부차고지",
+    "useCurrentLocation": true,
+    "date": "",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u015",
+   "q": "매송휴먼시아 가야 하는데 후사1리앞에서 18시쯤 출발하면 평일이랑 주말 차이 있어?",
+   "gold": {
+    "origin": "후사1리앞",
+    "destination": "매송휴먼시아",
+    "time": "18:00"
+   },
+   "rule": {
+    "origin": true,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "compare"
+    ],
+    "origin": "후사1리앞",
+    "destination": "매송휴먼시아",
+    "useCurrentLocation": false,
+    "date": "",
+    "time": "18:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u016",
+   "q": "현민초등학교에서 15분 안에 갈 수 있는 정류장 보여줘",
+   "gold": {
+    "origin": "현민초등학교"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "reach"
+    ],
+    "origin": "현민초등학교",
+    "destination": "",
+    "useCurrentLocation": false,
+    "date": "",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 15,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u017",
+   "q": "내일 용소교차로에서 지화2리로 가요. 다른 경로도 알려줘",
+   "gold": {
+    "origin": "용소교차로",
+    "destination": "지화2리",
+    "date": "2026-11-29"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "용소교차로",
+    "destination": "지화2리",
+    "useCurrentLocation": false,
+    "date": "2026-11-29",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u018",
+   "q": "금광포란재아파트 정류장에서 힐스테이트중앙아파트 정류장까지 14시 20분 출발",
+   "gold": {
+    "origin": "금광포란재아파트",
+    "destination": "힐스테이트중앙아파트",
+    "time": "14:20"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "금광포란재아파트",
+    "destination": "힐스테이트중앙아파트",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "14:20",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u019",
+   "q": "오후 2시에 삼봉근린공원 → 석포초등학교",
+   "gold": {
+    "origin": "삼봉근린공원",
+    "destination": "석포초등학교",
+    "time": "14:00"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "삼봉근린공원",
+    "destination": "석포초등학교",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "14:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u020",
+   "q": "11월 30일 아침 8시 30분에 400 타고 구문천4리입구에서 삼봉근린공원까지 얼마나 걸려?",
+   "gold": {
+    "origin": "구문천4리입구",
+    "destination": "삼봉근린공원",
+    "date": "2026-11-30",
+    "time": "08:30",
+    "route": "400"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": false,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "구문천4리입구",
+    "destination": "삼봉근린공원",
+    "useCurrentLocation": false,
+    "date": "2026-11-30",
+    "time": "08:30",
+    "now": false,
+    "route": "400",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u021",
+   "q": "안석2리동녘회관에서 슬항3리까지 오늘 18시에 가는 길 알려줘",
+   "gold": {
+    "origin": "안석2리동녘회관",
+    "destination": "슬항3리",
+    "date": "2026-11-28",
+    "time": "18:00"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "안석2리동녘회관",
+    "destination": "슬항3리",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "18:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u022",
+   "q": "내일 오전 7시 지화2리 출발해서 상두리입구 가려면 9번 타면 돼?",
+   "gold": {
+    "origin": "지화2리",
+    "destination": "상두리입구",
+    "date": "2026-11-29",
+    "time": "07:00",
+    "route": "9"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "지화2리",
+    "destination": "상두리입구",
+    "useCurrentLocation": false,
+    "date": "2026-11-29",
+    "time": "07:00",
+    "now": false,
+    "route": "9",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u023",
+   "q": "지금 당넘어앞에서 현민초등학교 가는 버스 언제 와?",
+   "gold": {
+    "origin": "당넘어앞",
+    "destination": "현민초등학교",
+    "now": true
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "당넘어앞",
+    "destination": "현민초등학교",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "22:00",
+    "now": true,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u024",
+   "q": "현위치에서 당넘어앞까지 어떻게 가?",
+   "gold": {
+    "useGeo": true,
+    "destination": "당넘어앞"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "",
+    "destination": "당넘어앞",
+    "useCurrentLocation": true,
+    "date": "",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u025",
+   "q": "덕성초등학교 가야 하는데 수원시동부차고지에서 오후 2시쯤 출발하면 평일이랑 주말 차이 있어?",
+   "gold": {
+    "origin": "수원시동부차고지",
+    "destination": "덕성초등학교",
+    "time": "14:00"
+   },
+   "rule": {
+    "origin": true,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "compare"
+    ],
+    "origin": "수원시동부차고지",
+    "destination": "덕성초등학교",
+    "useCurrentLocation": false,
+    "date": "",
+    "time": "14:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u026",
+   "q": "슬항3리에서 15분 안에 갈 수 있는 정류장 보여줘",
+   "gold": {
+    "origin": "슬항3리"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "reach"
+    ],
+    "origin": "슬항3리",
+    "destination": "",
+    "useCurrentLocation": false,
+    "date": "",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 15,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u027",
+   "q": "내일 단독주택단지에서 구문천4리입구로 가요. 다른 경로도 알려줘",
+   "gold": {
+    "origin": "단독주택단지",
+    "destination": "구문천4리입구",
+    "date": "2026-11-29"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route",
+     "reach"
+    ],
+    "origin": "단독주택단지",
+    "destination": "구문천4리입구",
+    "useCurrentLocation": false,
+    "date": "2026-11-29",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u028",
+   "q": "부성아파트 정류장에서 단독주택단지 정류장까지 오전 7시 출발",
+   "gold": {
+    "origin": "부성아파트",
+    "destination": "단독주택단지",
+    "time": "07:00"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "부성아파트",
+    "destination": "단독주택단지",
+    "useCurrentLocation": false,
+    "date": "2026-11-29",
+    "time": "07:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u029",
+   "q": "밤 9시에 힐스테이트중앙아파트 → 대야미건건로",
+   "gold": {
+    "origin": "힐스테이트중앙아파트",
+    "destination": "대야미건건로",
+    "time": "21:00"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "힐스테이트중앙아파트",
+    "destination": "대야미건건로",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "21:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u030",
+   "q": "11월 30일 14시 20분에 20-3 타고 덕성초등학교에서 용소교차로까지 얼마나 걸려?",
+   "gold": {
+    "origin": "덕성초등학교",
+    "destination": "용소교차로",
+    "date": "2026-11-30",
+    "time": "14:20",
+    "route": "20-3"
+   },
+   "rule": {
+    "origin": true,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "덕성초등학교",
+    "destination": "용소교차로",
+    "useCurrentLocation": false,
+    "date": "2026-11-30",
+    "time": "14:20",
+    "now": false,
+    "route": "20-3",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u031",
+   "q": "대방노블랜드1차에서 오산대학까지 오늘 오후 2시에 가는 길 알려줘",
+   "gold": {
+    "origin": "대방노블랜드1차",
+    "destination": "오산대학",
+    "date": "2026-11-28",
+    "time": "14:00"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "대방노블랜드1차",
+    "destination": "오산대학",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "14:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u032",
+   "q": "내일 아침 8시 30분 매송휴먼시아 출발해서 대방노블랜드1차 가려면 400번 타면 돼?",
+   "gold": {
+    "origin": "매송휴먼시아",
+    "destination": "대방노블랜드1차",
+    "date": "2026-11-29",
+    "time": "08:30",
+    "route": "400"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "매송휴먼시아",
+    "destination": "대방노블랜드1차",
+    "useCurrentLocation": false,
+    "date": "2026-11-29",
+    "time": "08:30",
+    "now": false,
+    "route": "400",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u033",
+   "q": "지금 상두리입구에서 반석초등학교 가는 버스 언제 와?",
+   "gold": {
+    "origin": "상두리입구",
+    "destination": "반석초등학교",
+    "now": true
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "상두리입구",
+    "destination": "반석초등학교",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "22:00",
+    "now": true,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u034",
+   "q": "현위치에서 안석2리동녘회관까지 어떻게 가?",
+   "gold": {
+    "useGeo": true,
+    "destination": "안석2리동녘회관"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "",
+    "destination": "안석2리동녘회관",
+    "useCurrentLocation": true,
+    "date": "",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u035",
+   "q": "부성아파트 가야 하는데 어은4리에서 밤 9시쯤 출발하면 평일이랑 주말 차이 있어?",
+   "gold": {
+    "origin": "어은4리",
+    "destination": "부성아파트",
+    "time": "21:00"
+   },
+   "rule": {
+    "origin": true,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "compare"
+    ],
+    "origin": "어은4리",
+    "destination": "부성아파트",
+    "useCurrentLocation": false,
+    "date": "",
+    "time": "21:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u036",
+   "q": "석포초등학교에서 15분 안에 갈 수 있는 정류장 보여줘",
+   "gold": {
+    "origin": "석포초등학교"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "reach"
+    ],
+    "origin": "석포초등학교",
+    "destination": "",
+    "useCurrentLocation": false,
+    "date": "",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 15,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u037",
+   "q": "내일 장명초교입구에서 금광포란재아파트로 가요. 다른 경로도 알려줘",
+   "gold": {
+    "origin": "장명초교입구",
+    "destination": "금광포란재아파트",
+    "date": "2026-11-29"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "reach"
+    ],
+    "origin": "장명초교입구",
+    "destination": "금광포란재아파트",
+    "useCurrentLocation": false,
+    "date": "2026-11-29",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u038",
+   "q": "반석초등학교 정류장에서 수원시동부차고지 정류장까지 아침 8시 30분 출발",
+   "gold": {
+    "origin": "반석초등학교",
+    "destination": "수원시동부차고지",
+    "time": "08:30"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "반석초등학교",
+    "destination": "수원시동부차고지",
+    "useCurrentLocation": false,
+    "date": "2026-11-29",
+    "time": "08:30",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u039",
+   "q": "18시에 후사1리앞 → 매송휴먼시아",
+   "gold": {
+    "origin": "후사1리앞",
+    "destination": "매송휴먼시아",
+    "time": "18:00"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "후사1리앞",
+    "destination": "매송휴먼시아",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "18:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u040",
+   "q": "11월 30일 오전 7시에 9 타고 현민초등학교에서 후사1리앞까지 얼마나 걸려?",
+   "gold": {
+    "origin": "현민초등학교",
+    "destination": "후사1리앞",
+    "date": "2026-11-30",
+    "time": "07:00",
+    "route": "9"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": false,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "현민초등학교",
+    "destination": "후사1리앞",
+    "useCurrentLocation": false,
+    "date": "2026-11-30",
+    "time": "07:00",
+    "now": false,
+    "route": "9",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u041",
+   "q": "용소교차로에서 지화2리까지 오늘 밤 9시에 가는 길 알려줘",
+   "gold": {
+    "origin": "용소교차로",
+    "destination": "지화2리",
+    "date": "2026-11-28",
+    "time": "21:00"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "용소교차로",
+    "destination": "지화2리",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "21:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u042",
+   "q": "내일 14시 20분 금광포란재아파트 출발해서 힐스테이트중앙아파트 가려면 20-3번 타면 돼?",
+   "gold": {
+    "origin": "금광포란재아파트",
+    "destination": "힐스테이트중앙아파트",
+    "date": "2026-11-29",
+    "time": "14:20",
+    "route": "20-3"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "금광포란재아파트",
+    "destination": "힐스테이트중앙아파트",
+    "useCurrentLocation": false,
+    "date": "2026-11-29",
+    "time": "14:20",
+    "now": false,
+    "route": "20-3",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u043",
+   "q": "지금 삼봉근린공원에서 석포초등학교 가는 버스 언제 와?",
+   "gold": {
+    "origin": "삼봉근린공원",
+    "destination": "석포초등학교",
+    "now": true
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "삼봉근린공원",
+    "destination": "석포초등학교",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "22:00",
+    "now": true,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u044",
+   "q": "현위치에서 삼봉근린공원까지 어떻게 가?",
+   "gold": {
+    "useGeo": true,
+    "destination": "삼봉근린공원"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "",
+    "destination": "삼봉근린공원",
+    "useCurrentLocation": true,
+    "date": "",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u045",
+   "q": "슬항3리 가야 하는데 안석2리동녘회관에서 18시쯤 출발하면 평일이랑 주말 차이 있어?",
+   "gold": {
+    "origin": "안석2리동녘회관",
+    "destination": "슬항3리",
+    "time": "18:00"
+   },
+   "rule": {
+    "origin": true,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "compare"
+    ],
+    "origin": "안석2리동녘회관",
+    "destination": "슬항3리",
+    "useCurrentLocation": false,
+    "date": "",
+    "time": "18:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u046",
+   "q": "지화2리에서 15분 안에 갈 수 있는 정류장 보여줘",
+   "gold": {
+    "origin": "지화2리"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "reach"
+    ],
+    "origin": "지화2리",
+    "destination": "",
+    "useCurrentLocation": false,
+    "date": "",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 15,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u047",
+   "q": "내일 당넘어앞에서 현민초등학교로 가요. 다른 경로도 알려줘",
+   "gold": {
+    "origin": "당넘어앞",
+    "destination": "현민초등학교",
+    "date": "2026-11-29"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "reach",
+     "route"
+    ],
+    "origin": "당넘어앞",
+    "destination": "현민초등학교",
+    "useCurrentLocation": false,
+    "date": "2026-11-29",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u048",
+   "q": "오산대학 정류장에서 당넘어앞 정류장까지 14시 20분 출발",
+   "gold": {
+    "origin": "오산대학",
+    "destination": "당넘어앞",
+    "time": "14:20"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "오산대학",
+    "destination": "당넘어앞",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "14:20",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u049",
+   "q": "오후 2시에 수원시동부차고지 → 덕성초등학교",
+   "gold": {
+    "origin": "수원시동부차고지",
+    "destination": "덕성초등학교",
+    "time": "14:00"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "수원시동부차고지",
+    "destination": "덕성초등학교",
+    "useCurrentLocation": false,
+    "date": "",
+    "time": "14:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u050",
+   "q": "11월 30일 아침 8시 30분에 400 타고 슬항3리에서 장명초교입구까지 얼마나 걸려?",
+   "gold": {
+    "origin": "슬항3리",
+    "destination": "장명초교입구",
+    "date": "2026-11-30",
+    "time": "08:30",
+    "route": "400"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": false,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "슬항3리",
+    "destination": "장명초교입구",
+    "useCurrentLocation": false,
+    "date": "2026-11-30",
+    "time": "08:30",
+    "now": false,
+    "route": "400",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u051",
+   "q": "단독주택단지에서 구문천4리입구까지 오늘 18시에 가는 길 알려줘",
+   "gold": {
+    "origin": "단독주택단지",
+    "destination": "구문천4리입구",
+    "date": "2026-11-28",
+    "time": "18:00"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "단독주택단지",
+    "destination": "구문천4리입구",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "18:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u052",
+   "q": "내일 오전 7시 부성아파트 출발해서 단독주택단지 가려면 9번 타면 돼?",
+   "gold": {
+    "origin": "부성아파트",
+    "destination": "단독주택단지",
+    "date": "2026-11-29",
+    "time": "07:00",
+    "route": "9"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "부성아파트",
+    "destination": "단독주택단지",
+    "useCurrentLocation": false,
+    "date": "2026-11-29",
+    "time": "07:00",
+    "now": false,
+    "route": "9",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u053",
+   "q": "지금 힐스테이트중앙아파트에서 대야미건건로 가는 버스 언제 와?",
+   "gold": {
+    "origin": "힐스테이트중앙아파트",
+    "destination": "대야미건건로",
+    "now": true
+   },
+   "rule": {
+    "origin": true,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "힐스테이트중앙아파트",
+    "destination": "대야미건건로",
+    "useCurrentLocation": false,
+    "date": "",
+    "time": "",
+    "now": true,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u054",
+   "q": "현위치에서 용소교차로까지 어떻게 가?",
+   "gold": {
+    "useGeo": true,
+    "destination": "용소교차로"
+   },
+   "rule": {
+    "origin": true,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "",
+    "destination": "용소교차로",
+    "useCurrentLocation": true,
+    "date": "",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u055",
+   "q": "오산대학 가야 하는데 대방노블랜드1차에서 오후 2시쯤 출발하면 평일이랑 주말 차이 있어?",
+   "gold": {
+    "origin": "대방노블랜드1차",
+    "destination": "오산대학",
+    "time": "14:00"
+   },
+   "rule": {
+    "origin": true,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "compare"
+    ],
+    "origin": "대방노블랜드1차",
+    "destination": "오산대학",
+    "useCurrentLocation": false,
+    "date": "",
+    "time": "14:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u056",
+   "q": "매송휴먼시아에서 15분 안에 갈 수 있는 정류장 보여줘",
+   "gold": {
+    "origin": "매송휴먼시아"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "reach"
+    ],
+    "origin": "매송휴먼시아",
+    "destination": "",
+    "useCurrentLocation": false,
+    "date": "",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 15,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u057",
+   "q": "내일 상두리입구에서 반석초등학교로 가요. 다른 경로도 알려줘",
+   "gold": {
+    "origin": "상두리입구",
+    "destination": "반석초등학교",
+    "date": "2026-11-29"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "reach",
+     "route"
+    ],
+    "origin": "상두리입구",
+    "destination": "반석초등학교",
+    "useCurrentLocation": false,
+    "date": "2026-11-29",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u058",
+   "q": "대야미건건로 정류장에서 안석2리동녘회관 정류장까지 오전 7시 출발",
+   "gold": {
+    "origin": "대야미건건로",
+    "destination": "안석2리동녘회관",
+    "time": "07:00"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "대야미건건로",
+    "destination": "안석2리동녘회관",
+    "useCurrentLocation": false,
+    "date": "2026-11-29",
+    "time": "07:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u059",
+   "q": "밤 9시에 어은4리 → 부성아파트",
+   "gold": {
+    "origin": "어은4리",
+    "destination": "부성아파트",
+    "time": "21:00"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "어은4리",
+    "destination": "부성아파트",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "21:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u060",
+   "q": "11월 30일 14시 20분에 20-3 타고 석포초등학교에서 어은4리까지 얼마나 걸려?",
+   "gold": {
+    "origin": "석포초등학교",
+    "destination": "어은4리",
+    "date": "2026-11-30",
+    "time": "14:20",
+    "route": "20-3"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "석포초등학교",
+    "destination": "어은4리",
+    "useCurrentLocation": false,
+    "date": "2026-11-30",
+    "time": "14:20",
+    "now": false,
+    "route": "20-3",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u061",
+   "q": "장명초교입구에서 금광포란재아파트까지 오늘 오후 2시에 가는 길 알려줘",
+   "gold": {
+    "origin": "장명초교입구",
+    "destination": "금광포란재아파트",
+    "date": "2026-11-28",
+    "time": "14:00"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "장명초교입구",
+    "destination": "금광포란재아파트",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "14:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u062",
+   "q": "내일 아침 8시 30분 반석초등학교 출발해서 수원시동부차고지 가려면 400번 타면 돼?",
+   "gold": {
+    "origin": "반석초등학교",
+    "destination": "수원시동부차고지",
+    "date": "2026-11-29",
+    "time": "08:30",
+    "route": "400"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "반석초등학교",
+    "destination": "수원시동부차고지",
+    "useCurrentLocation": false,
+    "date": "2026-11-29",
+    "time": "08:30",
+    "now": false,
+    "route": "400",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u063",
+   "q": "지금 후사1리앞에서 매송휴먼시아 가는 버스 언제 와?",
+   "gold": {
+    "origin": "후사1리앞",
+    "destination": "매송휴먼시아",
+    "now": true
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "후사1리앞",
+    "destination": "매송휴먼시아",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "22:00",
+    "now": true,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u064",
+   "q": "현위치에서 후사1리앞까지 어떻게 가?",
+   "gold": {
+    "useGeo": true,
+    "destination": "후사1리앞"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "",
+    "destination": "후사1리앞",
+    "useCurrentLocation": true,
+    "date": "",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u065",
+   "q": "지화2리 가야 하는데 용소교차로에서 밤 9시쯤 출발하면 평일이랑 주말 차이 있어?",
+   "gold": {
+    "origin": "용소교차로",
+    "destination": "지화2리",
+    "time": "21:00"
+   },
+   "rule": {
+    "origin": true,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "compare",
+     "route"
+    ],
+    "origin": "용소교차로",
+    "destination": "지화2리",
+    "useCurrentLocation": false,
+    "date": "",
+    "time": "21:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u066",
+   "q": "금광포란재아파트에서 15분 안에 갈 수 있는 정류장 보여줘",
+   "gold": {
+    "origin": "금광포란재아파트"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "reach"
+    ],
+    "origin": "금광포란재아파트",
+    "destination": "",
+    "useCurrentLocation": false,
+    "date": "",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 15,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u067",
+   "q": "내일 삼봉근린공원에서 석포초등학교로 가요. 다른 경로도 알려줘",
+   "gold": {
+    "origin": "삼봉근린공원",
+    "destination": "석포초등학교",
+    "date": "2026-11-29"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "reach",
+     "route"
+    ],
+    "origin": "삼봉근린공원",
+    "destination": "석포초등학교",
+    "useCurrentLocation": false,
+    "date": "2026-11-29",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u068",
+   "q": "구문천4리입구 정류장에서 삼봉근린공원 정류장까지 아침 8시 30분 출발",
+   "gold": {
+    "origin": "구문천4리입구",
+    "destination": "삼봉근린공원",
+    "time": "08:30"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "구문천4리입구",
+    "destination": "삼봉근린공원",
+    "useCurrentLocation": false,
+    "date": "2026-11-29",
+    "time": "08:30",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u069",
+   "q": "18시에 안석2리동녘회관 → 슬항3리",
+   "gold": {
+    "origin": "안석2리동녘회관",
+    "destination": "슬항3리",
+    "time": "18:00"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "안석2리동녘회관",
+    "destination": "슬항3리",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "18:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u070",
+   "q": "11월 30일 오전 7시에 9 타고 지화2리에서 상두리입구까지 얼마나 걸려?",
+   "gold": {
+    "origin": "지화2리",
+    "destination": "상두리입구",
+    "date": "2026-11-30",
+    "time": "07:00",
+    "route": "9"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": false,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "지화2리",
+    "destination": "상두리입구",
+    "useCurrentLocation": false,
+    "date": "2026-11-30",
+    "time": "07:00",
+    "now": false,
+    "route": "9",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u071",
+   "q": "당넘어앞에서 현민초등학교까지 오늘 밤 9시에 가는 길 알려줘",
+   "gold": {
+    "origin": "당넘어앞",
+    "destination": "현민초등학교",
+    "date": "2026-11-28",
+    "time": "21:00"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "당넘어앞",
+    "destination": "현민초등학교",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "21:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u072",
+   "q": "내일 14시 20분 오산대학 출발해서 당넘어앞 가려면 20-3번 타면 돼?",
+   "gold": {
+    "origin": "오산대학",
+    "destination": "당넘어앞",
+    "date": "2026-11-29",
+    "time": "14:20",
+    "route": "20-3"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "오산대학",
+    "destination": "당넘어앞",
+    "useCurrentLocation": false,
+    "date": "2026-11-29",
+    "time": "14:20",
+    "now": false,
+    "route": "20-3",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u073",
+   "q": "지금 수원시동부차고지에서 덕성초등학교 가는 버스 언제 와?",
+   "gold": {
+    "origin": "수원시동부차고지",
+    "destination": "덕성초등학교",
+    "now": true
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "수원시동부차고지",
+    "destination": "덕성초등학교",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "22:00",
+    "now": true,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u074",
+   "q": "현위치에서 장명초교입구까지 어떻게 가?",
+   "gold": {
+    "useGeo": true,
+    "destination": "장명초교입구"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "",
+    "destination": "장명초교입구",
+    "useCurrentLocation": true,
+    "date": "",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u075",
+   "q": "구문천4리입구 가야 하는데 단독주택단지에서 18시쯤 출발하면 평일이랑 주말 차이 있어?",
+   "gold": {
+    "origin": "단독주택단지",
+    "destination": "구문천4리입구",
+    "time": "18:00"
+   },
+   "rule": {
+    "origin": true,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "compare"
+    ],
+    "origin": "단독주택단지",
+    "destination": "구문천4리입구",
+    "useCurrentLocation": false,
+    "date": "",
+    "time": "18:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u076",
+   "q": "부성아파트에서 15분 안에 갈 수 있는 정류장 보여줘",
+   "gold": {
+    "origin": "부성아파트"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "reach"
+    ],
+    "origin": "부성아파트",
+    "destination": "",
+    "useCurrentLocation": false,
+    "date": "",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 15,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u077",
+   "q": "내일 힐스테이트중앙아파트에서 대야미건건로로 가요. 다른 경로도 알려줘",
+   "gold": {
+    "origin": "힐스테이트중앙아파트",
+    "destination": "대야미건건로",
+    "date": "2026-11-29"
+   },
+   "rule": {
+    "origin": true,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "reach"
+    ],
+    "origin": "힐스테이트중앙아파트",
+    "destination": "대야미건건로",
+    "useCurrentLocation": false,
+    "date": "2026-11-29",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u078",
+   "q": "덕성초등학교 정류장에서 용소교차로 정류장까지 14시 20분 출발",
+   "gold": {
+    "origin": "덕성초등학교",
+    "destination": "용소교차로",
+    "time": "14:20"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "덕성초등학교",
+    "destination": "용소교차로",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "14:20",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u079",
+   "q": "오후 2시에 대방노블랜드1차 → 오산대학",
+   "gold": {
+    "origin": "대방노블랜드1차",
+    "destination": "오산대학",
+    "time": "14:00"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "대방노블랜드1차",
+    "destination": "오산대학",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "14:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u080",
+   "q": "11월 30일 아침 8시 30분에 400 타고 매송휴먼시아에서 대방노블랜드1차까지 얼마나 걸려?",
+   "gold": {
+    "origin": "매송휴먼시아",
+    "destination": "대방노블랜드1차",
+    "date": "2026-11-30",
+    "time": "08:30",
+    "route": "400"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": false,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "매송휴먼시아",
+    "destination": "대방노블랜드1차",
+    "useCurrentLocation": false,
+    "date": "2026-11-30",
+    "time": "08:30",
+    "now": false,
+    "route": "400",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u081",
+   "q": "상두리입구에서 반석초등학교까지 오늘 18시에 가는 길 알려줘",
+   "gold": {
+    "origin": "상두리입구",
+    "destination": "반석초등학교",
+    "date": "2026-11-28",
+    "time": "18:00"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "상두리입구",
+    "destination": "반석초등학교",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "18:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u082",
+   "q": "내일 오전 7시 대야미건건로 출발해서 안석2리동녘회관 가려면 9번 타면 돼?",
+   "gold": {
+    "origin": "대야미건건로",
+    "destination": "안석2리동녘회관",
+    "date": "2026-11-29",
+    "time": "07:00",
+    "route": "9"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "대야미건건로",
+    "destination": "안석2리동녘회관",
+    "useCurrentLocation": false,
+    "date": "2026-11-29",
+    "time": "07:00",
+    "now": false,
+    "route": "9",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u083",
+   "q": "지금 어은4리에서 부성아파트 가는 버스 언제 와?",
+   "gold": {
+    "origin": "어은4리",
+    "destination": "부성아파트",
+    "now": true
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "어은4리",
+    "destination": "부성아파트",
+    "useCurrentLocation": false,
+    "date": "",
+    "time": "",
+    "now": true,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u084",
+   "q": "현위치에서 어은4리까지 어떻게 가?",
+   "gold": {
+    "useGeo": true,
+    "destination": "어은4리"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "",
+    "destination": "어은4리",
+    "useCurrentLocation": true,
+    "date": "",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u085",
+   "q": "금광포란재아파트 가야 하는데 장명초교입구에서 오후 2시쯤 출발하면 평일이랑 주말 차이 있어?",
+   "gold": {
+    "origin": "장명초교입구",
+    "destination": "금광포란재아파트",
+    "time": "14:00"
+   },
+   "rule": {
+    "origin": true,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "compare"
+    ],
+    "origin": "장명초교입구",
+    "destination": "금광포란재아파트",
+    "useCurrentLocation": false,
+    "date": "",
+    "time": "14:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u086",
+   "q": "반석초등학교에서 15분 안에 갈 수 있는 정류장 보여줘",
+   "gold": {
+    "origin": "반석초등학교"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "reach"
+    ],
+    "origin": "반석초등학교",
+    "destination": "",
+    "useCurrentLocation": false,
+    "date": "",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 15,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u087",
+   "q": "내일 후사1리앞에서 매송휴먼시아로 가요. 다른 경로도 알려줘",
+   "gold": {
+    "origin": "후사1리앞",
+    "destination": "매송휴먼시아",
+    "date": "2026-11-29"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "reach",
+     "route"
+    ],
+    "origin": "후사1리앞",
+    "destination": "매송휴먼시아",
+    "useCurrentLocation": false,
+    "date": "2026-11-29",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u088",
+   "q": "현민초등학교 정류장에서 후사1리앞 정류장까지 오전 7시 출발",
+   "gold": {
+    "origin": "현민초등학교",
+    "destination": "후사1리앞",
+    "time": "07:00"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "현민초등학교",
+    "destination": "후사1리앞",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "07:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u089",
+   "q": "밤 9시에 용소교차로 → 지화2리",
+   "gold": {
+    "origin": "용소교차로",
+    "destination": "지화2리",
+    "time": "21:00"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "용소교차로",
+    "destination": "지화2리",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "21:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u090",
+   "q": "11월 30일 14시 20분에 20-3 타고 금광포란재아파트에서 힐스테이트중앙아파트까지 얼마나 걸려?",
+   "gold": {
+    "origin": "금광포란재아파트",
+    "destination": "힐스테이트중앙아파트",
+    "date": "2026-11-30",
+    "time": "14:20",
+    "route": "20-3"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "금광포란재아파트",
+    "destination": "힐스테이트중앙아파트",
+    "useCurrentLocation": false,
+    "date": "2026-11-30",
+    "time": "14:20",
+    "now": false,
+    "route": "20-3",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u091",
+   "q": "삼봉근린공원에서 석포초등학교까지 오늘 오후 2시에 가는 길 알려줘",
+   "gold": {
+    "origin": "삼봉근린공원",
+    "destination": "석포초등학교",
+    "date": "2026-11-28",
+    "time": "14:00"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "삼봉근린공원",
+    "destination": "석포초등학교",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "14:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u092",
+   "q": "내일 아침 8시 30분 구문천4리입구 출발해서 삼봉근린공원 가려면 400번 타면 돼?",
+   "gold": {
+    "origin": "구문천4리입구",
+    "destination": "삼봉근린공원",
+    "date": "2026-11-29",
+    "time": "08:30",
+    "route": "400"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "구문천4리입구",
+    "destination": "삼봉근린공원",
+    "useCurrentLocation": false,
+    "date": "2026-11-29",
+    "time": "08:30",
+    "now": false,
+    "route": "400",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u093",
+   "q": "지금 안석2리동녘회관에서 슬항3리 가는 버스 언제 와?",
+   "gold": {
+    "origin": "안석2리동녘회관",
+    "destination": "슬항3리",
+    "now": true
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "안석2리동녘회관",
+    "destination": "슬항3리",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "22:00",
+    "now": true,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u094",
+   "q": "현위치에서 상두리입구까지 어떻게 가?",
+   "gold": {
+    "useGeo": true,
+    "destination": "상두리입구"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "",
+    "destination": "상두리입구",
+    "useCurrentLocation": true,
+    "date": "",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u095",
+   "q": "현민초등학교 가야 하는데 당넘어앞에서 밤 9시쯤 출발하면 평일이랑 주말 차이 있어?",
+   "gold": {
+    "origin": "당넘어앞",
+    "destination": "현민초등학교",
+    "time": "21:00"
+   },
+   "rule": {
+    "origin": true,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "compare"
+    ],
+    "origin": "당넘어앞",
+    "destination": "현민초등학교",
+    "useCurrentLocation": false,
+    "date": "",
+    "time": "21:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u096",
+   "q": "오산대학에서 15분 안에 갈 수 있는 정류장 보여줘",
+   "gold": {
+    "origin": "오산대학"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "reach"
+    ],
+    "origin": "오산대학",
+    "destination": "",
+    "useCurrentLocation": false,
+    "date": "",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 15,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u097",
+   "q": "내일 수원시동부차고지에서 덕성초등학교로 가요. 다른 경로도 알려줘",
+   "gold": {
+    "origin": "수원시동부차고지",
+    "destination": "덕성초등학교",
+    "date": "2026-11-29"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "수원시동부차고지",
+    "destination": "덕성초등학교",
+    "useCurrentLocation": false,
+    "date": "2026-11-29",
+    "time": "",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u098",
+   "q": "슬항3리 정류장에서 장명초교입구 정류장까지 아침 8시 30분 출발",
+   "gold": {
+    "origin": "슬항3리",
+    "destination": "장명초교입구",
+    "time": "08:30"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "슬항3리",
+    "destination": "장명초교입구",
+    "useCurrentLocation": false,
+    "date": "2026-11-29",
+    "time": "08:30",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u099",
+   "q": "18시에 단독주택단지 → 구문천4리입구",
+   "gold": {
+    "origin": "단독주택단지",
+    "destination": "구문천4리입구",
+    "time": "18:00"
+   },
+   "rule": {
+    "origin": false,
+    "destination": false,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "단독주택단지",
+    "destination": "구문천4리입구",
+    "useCurrentLocation": false,
+    "date": "2026-11-28",
+    "time": "18:00",
+    "now": false,
+    "route": "",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  },
+  {
+   "id": "u100",
+   "q": "11월 30일 오전 7시에 9 타고 부성아파트에서 단독주택단지까지 얼마나 걸려?",
+   "gold": {
+    "origin": "부성아파트",
+    "destination": "단독주택단지",
+    "date": "2026-11-30",
+    "time": "07:00",
+    "route": "9"
+   },
+   "rule": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": false,
+    "useGeo": true,
+    "now": true
+   },
+   "geminiRaw": {
+    "intents": [
+     "route"
+    ],
+    "origin": "부성아파트",
+    "destination": "단독주택단지",
+    "useCurrentLocation": false,
+    "date": "2026-11-30",
+    "time": "07:00",
+    "now": false,
+    "route": "9",
+    "walkMinutes": 0,
+    "reachMinutes": 0,
+    "followUp": false,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "gemini": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   },
+   "combined": {
+    "origin": true,
+    "destination": true,
+    "date": true,
+    "time": true,
+    "route": true,
+    "useGeo": true,
+    "now": true
+   }
+  }
+ ]
+}

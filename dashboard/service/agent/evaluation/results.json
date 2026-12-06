@@ -1,0 +1,603 @@
+{
+  "suite": "h404-eval-1",
+  "kind": "synthetic_contract_regression",
+  "generatedAt": "2026-11-30T22:30:36.448Z",
+  "sampleCount": 50,
+  "passed": 50,
+  "failed": 0,
+  "p95Ms": 1058.8280999999843,
+  "modelCalls": 0,
+  "externalModelVerified": false,
+  "numericReferencesChecked": 222,
+  "notes": [
+    "고정 모의 입력과 로컬 규칙/도구 계약 검사입니다. 실제 모델의 조건 추출 정확도를 측정하지 않았습니다.",
+    "지연은 로컬 handle 호출 50개이며 HTTP/브라우저/외부 모델 지연을 포함하지 않습니다.",
+    "실제 민원 분류 정확도나 운영 개선 효과를 입증하지 않습니다."
+  ],
+  "rows": [
+    {
+      "id": "resident-01",
+      "group": "resident",
+      "name": "도착희망 기본",
+      "passed": true,
+      "latencyMs": 216.30349999997998,
+      "status": "complete",
+      "tools": [
+        "analyze_h404_journey"
+      ],
+      "error": null
+    },
+    {
+      "id": "resident-02",
+      "group": "resident",
+      "name": "출발시간 비교",
+      "passed": true,
+      "latencyMs": 53.20130000001518,
+      "status": "complete",
+      "tools": [
+        "analyze_h404_journey"
+      ],
+      "error": null
+    },
+    {
+      "id": "resident-03",
+      "group": "resident",
+      "name": "역방향 토요일",
+      "passed": true,
+      "latencyMs": 6.882900000025984,
+      "status": "complete",
+      "tools": [
+        "analyze_h404_journey"
+      ],
+      "error": null
+    },
+    {
+      "id": "resident-04",
+      "group": "resident",
+      "name": "평일 모형 미검증",
+      "passed": true,
+      "latencyMs": 4.686999999976251,
+      "status": "unverified",
+      "tools": [
+        "analyze_h404_journey"
+      ],
+      "error": null
+    },
+    {
+      "id": "resident-05",
+      "group": "resident",
+      "name": "중간 정류장 미검증",
+      "passed": true,
+      "latencyMs": 50.660500000056345,
+      "status": "unverified",
+      "tools": [
+        "analyze_h404_journey"
+      ],
+      "error": null
+    },
+    {
+      "id": "resident-06",
+      "group": "resident",
+      "name": "진술 있는 민원",
+      "passed": true,
+      "latencyMs": 45.00169999996433,
+      "status": "complete",
+      "tools": [
+        "analyze_h404_journey"
+      ],
+      "error": null
+    },
+    {
+      "id": "resident-07",
+      "group": "resident",
+      "name": "입석 부정문",
+      "passed": true,
+      "latencyMs": 36.18839999998454,
+      "status": "complete",
+      "tools": [
+        "analyze_h404_journey"
+      ],
+      "error": null
+    },
+    {
+      "id": "resident-08",
+      "group": "resident",
+      "name": "택시 정보 결측",
+      "passed": true,
+      "latencyMs": 3.7567999999737367,
+      "status": "complete",
+      "tools": [
+        "analyze_h404_journey"
+      ],
+      "error": null
+    },
+    {
+      "id": "resident-09",
+      "group": "resident",
+      "name": "막차 이후",
+      "passed": true,
+      "latencyMs": 21.518400000000838,
+      "status": "complete",
+      "tools": [
+        "analyze_h404_journey"
+      ],
+      "error": null
+    },
+    {
+      "id": "resident-10",
+      "group": "resident",
+      "name": "대기/간격 구분",
+      "passed": true,
+      "latencyMs": 18.293299999961164,
+      "status": "complete",
+      "tools": [
+        "analyze_h404_journey"
+      ],
+      "error": null
+    },
+    {
+      "id": "agency-01",
+      "group": "agency",
+      "name": "기준 재배치",
+      "passed": true,
+      "latencyMs": 660.9651999999769,
+      "status": "complete",
+      "tools": [
+        "evaluate_dispatch_candidates"
+      ],
+      "error": null
+    },
+    {
+      "id": "agency-02",
+      "group": "agency",
+      "name": "단일 출발 변경",
+      "passed": true,
+      "latencyMs": 617.774700000009,
+      "status": "complete",
+      "tools": [
+        "evaluate_dispatch_candidates"
+      ],
+      "error": null
+    },
+    {
+      "id": "agency-03",
+      "group": "agency",
+      "name": "두 후보",
+      "passed": true,
+      "latencyMs": 1992.076000000001,
+      "status": "complete",
+      "tools": [
+        "evaluate_dispatch_candidates"
+      ],
+      "error": null
+    },
+    {
+      "id": "agency-04",
+      "group": "agency",
+      "name": "평일 재배치 보류",
+      "passed": true,
+      "latencyMs": 36.59250000002794,
+      "status": "unverified",
+      "tools": [
+        "evaluate_dispatch_candidates"
+      ],
+      "error": null
+    },
+    {
+      "id": "agency-05",
+      "group": "agency",
+      "name": "거리 미상",
+      "passed": true,
+      "latencyMs": 209.13229999999749,
+      "status": "complete",
+      "tools": [
+        "review_cases"
+      ],
+      "error": null
+    },
+    {
+      "id": "agency-06",
+      "group": "agency",
+      "name": "짧은 거리 가중",
+      "passed": true,
+      "latencyMs": 294.3157000000356,
+      "status": "complete",
+      "tools": [
+        "review_cases"
+      ],
+      "error": null
+    },
+    {
+      "id": "agency-07",
+      "group": "agency",
+      "name": "긴 거리 가중",
+      "passed": true,
+      "latencyMs": 47.053700000047684,
+      "status": "complete",
+      "tools": [
+        "review_cases"
+      ],
+      "error": null
+    },
+    {
+      "id": "agency-08",
+      "group": "agency",
+      "name": "복수 진술 분류",
+      "passed": true,
+      "latencyMs": 55.443200000037905,
+      "status": "complete",
+      "tools": [
+        "review_cases"
+      ],
+      "error": null
+    },
+    {
+      "id": "agency-09",
+      "group": "agency",
+      "name": "직선 취약 격자",
+      "passed": true,
+      "latencyMs": 1058.8280999999843,
+      "status": "complete",
+      "tools": [
+        "query_vulnerable_cells"
+      ],
+      "error": null
+    },
+    {
+      "id": "agency-10",
+      "group": "agency",
+      "name": "보행 취약 격자",
+      "passed": true,
+      "latencyMs": 86.89899999997579,
+      "status": "complete",
+      "tools": [
+        "query_vulnerable_cells"
+      ],
+      "error": null
+    },
+    {
+      "id": "3d-01",
+      "group": "3d",
+      "name": "차량 추가",
+      "passed": true,
+      "latencyMs": 1497.109599999967,
+      "status": "complete",
+      "tools": [
+        "compare_fictional_corridor"
+      ],
+      "error": null
+    },
+    {
+      "id": "3d-02",
+      "group": "3d",
+      "name": "차량 없음",
+      "passed": true,
+      "latencyMs": 846.3938000000198,
+      "status": "complete",
+      "tools": [
+        "compare_fictional_corridor"
+      ],
+      "error": null
+    },
+    {
+      "id": "3d-03",
+      "group": "3d",
+      "name": "수요 0",
+      "passed": true,
+      "latencyMs": 437.71409999998286,
+      "status": "complete",
+      "tools": [
+        "compare_fictional_corridor"
+      ],
+      "error": null
+    },
+    {
+      "id": "3d-04",
+      "group": "3d",
+      "name": "정원 변경",
+      "passed": true,
+      "latencyMs": 313.71100000001024,
+      "status": "complete",
+      "tools": [
+        "compare_fictional_corridor"
+      ],
+      "error": null
+    },
+    {
+      "id": "3d-05",
+      "group": "3d",
+      "name": "좌석 변경",
+      "passed": true,
+      "latencyMs": 821.0880999999936,
+      "status": "complete",
+      "tools": [
+        "compare_fictional_corridor"
+      ],
+      "error": null
+    },
+    {
+      "id": "3d-06",
+      "group": "3d",
+      "name": "신호 제거",
+      "passed": true,
+      "latencyMs": 537.6835999999894,
+      "status": "complete",
+      "tools": [
+        "compare_fictional_corridor"
+      ],
+      "error": null
+    },
+    {
+      "id": "3d-07",
+      "group": "3d",
+      "name": "보행 변경",
+      "passed": true,
+      "latencyMs": 505.6449000000139,
+      "status": "complete",
+      "tools": [
+        "compare_fictional_corridor"
+      ],
+      "error": null
+    },
+    {
+      "id": "3d-08",
+      "group": "3d",
+      "name": "일부 기본조건 유지",
+      "passed": true,
+      "latencyMs": 311.5517000000109,
+      "status": "complete",
+      "tools": [
+        "compare_fictional_corridor"
+      ],
+      "error": null
+    },
+    {
+      "id": "3d-09",
+      "group": "3d",
+      "name": "동일 수요 비교",
+      "passed": true,
+      "latencyMs": 275.7199000000255,
+      "status": "complete",
+      "tools": [
+        "compare_fictional_corridor"
+      ],
+      "error": null
+    },
+    {
+      "id": "3d-10",
+      "group": "3d",
+      "name": "불완전 승차 비교",
+      "passed": true,
+      "latencyMs": 82.63719999999739,
+      "status": "complete",
+      "tools": [
+        "compare_fictional_corridor"
+      ],
+      "error": null
+    },
+    {
+      "id": "conditions-01",
+      "group": "conditions",
+      "name": "요일 누락",
+      "passed": true,
+      "latencyMs": 25.82800000003772,
+      "status": "needs_input",
+      "tools": [],
+      "error": null
+    },
+    {
+      "id": "conditions-02",
+      "group": "conditions",
+      "name": "OD 누락",
+      "passed": true,
+      "latencyMs": 3.099500000011176,
+      "status": "needs_input",
+      "tools": [],
+      "error": null
+    },
+    {
+      "id": "conditions-03",
+      "group": "conditions",
+      "name": "시각 누락",
+      "passed": true,
+      "latencyMs": 3.0522999999811873,
+      "status": "needs_input",
+      "tools": [
+        "analyze_h404_journey"
+      ],
+      "error": null
+    },
+    {
+      "id": "conditions-04",
+      "group": "conditions",
+      "name": "경유 정류장 탑승",
+      "passed": true,
+      "latencyMs": 2.444599999987986,
+      "status": "needs_input",
+      "tools": [
+        "analyze_h404_journey"
+      ],
+      "error": null
+    },
+    {
+      "id": "conditions-05",
+      "group": "conditions",
+      "name": "역순 OD",
+      "passed": true,
+      "latencyMs": 3.1121999999741092,
+      "status": "needs_input",
+      "tools": [
+        "analyze_h404_journey"
+      ],
+      "error": null
+    },
+    {
+      "id": "conditions-06",
+      "group": "conditions",
+      "name": "자정 형식",
+      "passed": true,
+      "latencyMs": 1.7481000000261702,
+      "status": "needs_input",
+      "tools": [],
+      "error": null
+    },
+    {
+      "id": "conditions-07",
+      "group": "conditions",
+      "name": "자정 이후 관측",
+      "passed": true,
+      "latencyMs": 398.83659999998054,
+      "status": "complete",
+      "tools": [
+        "get_transit_evidence"
+      ],
+      "error": null
+    },
+    {
+      "id": "conditions-08",
+      "group": "conditions",
+      "name": "동명 왕복 후보",
+      "passed": true,
+      "latencyMs": 50.74079999997048,
+      "status": "needs_input",
+      "tools": [
+        "resolve_route_stop"
+      ],
+      "error": null
+    },
+    {
+      "id": "conditions-09",
+      "group": "conditions",
+      "name": "시각 범위 상충",
+      "passed": true,
+      "latencyMs": 3.754099999961909,
+      "status": "error",
+      "tools": [
+        "get_transit_evidence"
+      ],
+      "error": null
+    },
+    {
+      "id": "conditions-10",
+      "group": "conditions",
+      "name": "좌석 정원 상충",
+      "passed": true,
+      "latencyMs": 5.121899999969173,
+      "status": "needs_input",
+      "tools": [
+        "compare_fictional_corridor"
+      ],
+      "error": null
+    },
+    {
+      "id": "failures-01",
+      "group": "failures",
+      "name": "없는 운행일",
+      "passed": true,
+      "latencyMs": 212.71769999997923,
+      "status": "no_data",
+      "tools": [
+        "get_transit_evidence"
+      ],
+      "error": null
+    },
+    {
+      "id": "failures-02",
+      "group": "failures",
+      "name": "오래된 정책",
+      "passed": true,
+      "latencyMs": 80.9613000000245,
+      "status": "stale",
+      "tools": [
+        "get_policy_evidence"
+      ],
+      "error": null
+    },
+    {
+      "id": "failures-03",
+      "group": "failures",
+      "name": "임의 SQL",
+      "passed": true,
+      "latencyMs": 2.207300000009127,
+      "status": "needs_input",
+      "tools": [],
+      "error": null
+    },
+    {
+      "id": "failures-04",
+      "group": "failures",
+      "name": "임의 도구",
+      "passed": true,
+      "latencyMs": 6.175800000026356,
+      "status": "unverified",
+      "tools": [],
+      "error": null
+    },
+    {
+      "id": "failures-05",
+      "group": "failures",
+      "name": "위조 runId",
+      "passed": true,
+      "latencyMs": 2.6468999999924563,
+      "status": "needs_input",
+      "tools": [],
+      "error": null
+    },
+    {
+      "id": "failures-06",
+      "group": "failures",
+      "name": "기관 role 위조",
+      "passed": true,
+      "latencyMs": 1.387700000021141,
+      "status": "unverified",
+      "tools": [],
+      "error": null
+    },
+    {
+      "id": "failures-07",
+      "group": "failures",
+      "name": "후보 한도21",
+      "passed": true,
+      "latencyMs": 1.4879000000073574,
+      "status": "needs_input",
+      "tools": [],
+      "error": null
+    },
+    {
+      "id": "failures-08",
+      "group": "failures",
+      "name": "절단 자료",
+      "passed": true,
+      "latencyMs": 344.6916000000201,
+      "status": "complete",
+      "tools": [
+        "get_transit_evidence"
+      ],
+      "error": null
+    },
+    {
+      "id": "failures-09",
+      "group": "failures",
+      "name": "원문 연락처 제거",
+      "passed": true,
+      "latencyMs": 20.34580000001006,
+      "status": "complete",
+      "tools": [
+        "analyze_h404_journey"
+      ],
+      "error": null
+    },
+    {
+      "id": "failures-10",
+      "group": "failures",
+      "name": "정책내 실행유도",
+      "passed": true,
+      "latencyMs": 16.449499999987893,
+      "status": "no_data",
+      "tools": [
+        "get_policy_evidence"
+      ],
+      "error": null
+    }
+  ]
+}

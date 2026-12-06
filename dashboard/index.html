@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>H404 대시보드 | 만세구 교통 분석</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="agent-ui.css">
+  <link rel="stylesheet" href="journey-ui.css">
+  <link rel="stylesheet" href="../vulnerability_map/workspace-ui.css?v=20261206-1">
+  <script defer src="h404-data.js"></script>
+  <script defer src="analysis.js"></script>
+  <script defer src="complaints.js"></script>
+  <script defer src="scenario.js"></script>
+  <script defer src="agency.js"></script>
+  <script defer src="mobility.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="mobility-ui.js"></script>
+  <script defer src="live.js"></script>
+  <script defer src="agent-ui.js"></script>
+  <script defer src="journey-ui.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="top"><div class="wrap top-inner">
+    <a class="brand" href="#rider"><span class="brand-mark" aria-hidden="true">H</span> 만세구 교통 분석</a>
+    <nav aria-label="대시보드 메뉴">
+      <a href="#rider" data-tab="rider">이용자 진단</a>
+      <a href="#journey-planner" data-tab="journey-planner">경로·요일 비교</a>
+      <a href="#agency" data-tab="agency">기관용 비교</a>
+      <a href="#comparison" data-tab="comparison">시간·택시 비교</a>
+      <a href="#evidence" data-tab="evidence">운행 자료</a>
+    </nav>
+  </div></header>
+  <main id="main" class="wrap">
+    <header class="hero">
+      <div class="hero-copy"><p class="eyebrow">화성시 마을버스 <span>·</span> 평일 및 토요일</p>
+      <h1>H404 운행 대시보드</h1><p>바이오단지에서 수원역까지, 이용 불편을 진단하고 배차 대안을 비교합니다.</p></div>
+      <div class="route-hero"><canvas id="route-map" role="img" aria-label="바이오단지와 수원역환승센터를 잇는 H404 경유 정류장 좌표 도식"></canvas><span class="map-label">H404 경유 정류장</span></div>
+    </header>
+    <p id="load-error" class="notice warning" hidden>H404 자료를 불러오지 못했습니다. 대시보드 폴더의 파일이 모두 있는지 확인해 주세요.</p>
+
+    <details class="assistant-disclosure"><summary>이동 진단 도우미</summary>
+    <section id="agent" class="card" aria-labelledby="agent-title">
+      <div class="agent-heading"><div><p class="eyebrow">입력 조건과 계산 근거 확인</p><h2 id="agent-title">H404 이동 진단 도우미</h2><p id="agent-service" class="meta" role="status">서버 연결 확인 중</p></div><button id="agent-new" type="button" class="secondary">새 사례</button></div>
+      <p class="agent-disclosure">입력한 조건과 실행 결과는 이 PC의 로컬 DB에 사례 ID로 기록됩니다. 이름·연락처·차량번호를 입력하지 마세요. 외부 모델을 설정하면 비식별 분석 조건이 모델 서비스로 전달됩니다. 민원 초안과 보고서는 수정·내려받기만 하며 실제 접수·운행 변경은 수행하지 않습니다.</p>
+      <div class="agent-layout"><div>
+        <form id="agent-form"><label for="agent-message" class="agent-input-label">이동 불편이나 검토할 조건을 말씀해 주세요.</label><textarea id="agent-message" rows="4" maxlength="3000" required placeholder="예: 토요일 바이오단지에서 수원역에 14시 50분까지 도착하고 싶습니다."></textarea><p class="meta">아래 이용자 진단에서 선택한 조건도 함께 보냅니다. 이어서 대화하면 바뀐 조건만 반영합니다. 처음부터 다시 입력하려면 ‘새 사례’를 선택해 주세요.</p><div class="actions"><button id="agent-submit" type="submit">분석 요청</button><button id="agent-cancel" type="button" class="secondary" hidden>요청 중단</button></div></form>
+        <div class="agent-tools"><button id="agent-selected" type="button" class="secondary">선택 조건 진단</button><button id="agent-data" type="button" class="secondary">자료 확인</button><button id="agent-policy" type="button" class="secondary">정책 근거 확인</button></div>
+        <div id="agent-agency-actions" class="agent-tools" hidden><button id="agent-review" type="button" class="secondary">기관 보고서 작성</button><button id="agent-dispatch" type="button" class="secondary">토요일 배차안 평가</button></div>
+        <p id="agent-agency-note" class="agent-disclosure">기관 검토 도구는 서버에서 기관 모드를 설정한 로컬 시연에서 사용할 수 있습니다.</p>
+        <details class="agent-fiction"><summary>가상 운영 조건 비교 · 3D</summary><p class="meta">입력한 항목만 초기 기준안에서 바꾸며, 빈 항목은 기준값을 유지합니다. 계산 모형과 승객 동작 시연은 서로 다른 시간축을 사용합니다.</p><form id="agent-fiction-form"><div class="fields"><label>변경 차량 수(대)<input id="agent-vehicles" type="number" min="0" max="20" step="1" placeholder="기준 유지"></label><label>변경 총정원(명/대)<input id="agent-capacity" type="number" min="1" max="80" step="1" placeholder="기준 유지"></label><label>변경 좌석 수(석/대)<input id="agent-seats" type="number" min="0" max="80" step="1" placeholder="기준 유지"></label></div><button type="submit" class="secondary">같은 가상 수요로 비교</button></form></details>
+      </div><div><div class="card-head"><span id="agent-case" class="meta">새 사례</span><span id="agent-result-state" role="status">조건을 입력해 주세요.</span></div><div id="agent-answer" class="agent-answer" aria-live="polite"></div><details><summary>실행·비용 기록</summary><pre id="agent-execution"></pre></details></div></div>
+      <section id="agent-draft-box" class="agent-draft-box" hidden><h3>수정 가능한 민원 초안</h3><textarea id="agent-draft" rows="8" aria-label="도우미 민원 초안"></textarea><button id="agent-draft-download" type="button" class="secondary">민원 초안 내려받기</button></section>
+      <section id="agent-report-box" class="agent-draft-box" hidden><h3>수정 가능한 기관 검토 보고서</h3><textarea id="agent-report" rows="8" aria-label="도우미 기관 보고서"></textarea><button id="agent-report-download" type="button" class="secondary">기관 보고서 내려받기</button></section>
+    </section>
+
+    </details>
+    <section id="journey-planner" class="page" aria-labelledby="journey-planner-title" hidden>
+      <div class="section-heading"><div><h2 id="journey-planner-title">현위치에서 경로·요일 비교</h2><p>같은 위치와 출발 시각의 대기·이동 시간을 비교하고, 접근 가능한 정류장과 대안을 확인합니다.</p></div></div>
+      <p id="jp-service" class="notice" role="status">경로 자료 연결을 확인하고 있습니다.</p>
+      <div class="jp-layout">
+        <form id="jp-form" class="card">
+          <h3>이동 조건</h3>
+          <div class="actions"><button id="jp-location" type="button" class="secondary">현위치 사용</button><button id="jp-now" type="button" class="secondary">현재 시각 입력</button><button id="jp-import" type="button" class="secondary">민원 이동 조건 가져오기</button></div>
+          <p id="jp-location-status" class="meta" role="status">현위치는 버튼을 누르고 위치 접근을 허용하면 입력됩니다.</p>
+          <div class="fields">
+            <label class="full">출발 정류장으로 위치 선택<select id="jp-origin-stop"><option value="">좌표 직접 입력 또는 현위치 사용</option></select></label>
+            <label>출발 위도<input id="jp-origin-lat" type="number" step="any" min="-90" max="90" required></label>
+            <label>출발 경도<input id="jp-origin-lon" type="number" step="any" min="-180" max="180" required></label>
+            <label class="full">목적지 정류장으로 위치 선택<select id="jp-destination-stop"><option value="">좌표 직접 입력</option></select></label>
+            <label>목적지 위도<input id="jp-destination-lat" type="number" step="any" min="-90" max="90" required></label>
+            <label>목적지 경도<input id="jp-destination-lon" type="number" step="any" min="-180" max="180" required></label>
+            <label class="full">출발일시 · 한국 시각<input id="jp-departure" type="datetime-local" required></label>
+            <label class="full">과거 관측일로 비교<select id="jp-observed-date"><option value="">관측일 선택</option></select></label>
+            <label>정류장까지 도보 한도(분)<input id="jp-walk" type="number" min="0" max="60" step="1" value="15" required></label>
+            <label>최대 환승 횟수<select id="jp-transfers"><option value="0">환승 없음</option><option value="1">1회</option><option value="2" selected>2회</option></select></label>
+            <label class="full">민원 대상 노선 · 선택<select id="jp-route"><option value="">전체 노선</option></select></label>
+          </div>
+          <p class="meta">좌표와 선택 노선은 조회 요청에 사용합니다. 주소·장소명 검색은 제공하지 않습니다. 정류장 이름을 선택하거나 좌표를 입력해 주세요.</p>
+          <div class="actions"><button id="jp-submit" type="submit">경로와 요일 비교</button><button id="jp-demo" type="button" class="secondary">H404 관측 사례 불러오기</button></div>
+        </form>
+        <div class="result-stack">
+          <section class="card"><h3>도보 접근과 대중교통 도달 정류장</h3><p class="meta">좌표 도식입니다. 보행 도로망이 없어 직선거리 기반 추정이며 하천·담장·횡단시설의 통행 가능 여부는 확인하지 못합니다.</p><label>대중교통 도달 범위 · 도보·대기·탑승 합계<select id="jp-reach-limit"><option value="15">15분 이내</option><option value="30">30분 이내</option><option value="60">60분 이내</option><option value="all">확보된 전체 도달 정류장</option></select></label><svg id="jp-map" viewBox="0 0 640 380" role="img" aria-label="출발지·목적지와 도달 정류장 좌표 도식"></svg><p id="jp-map-key" class="meta">조회하면 접근 가능한 정류장을 표시합니다.</p><div id="jp-nearby"></div></section>
+          <section class="card"><h3>평일·주말 불편 차이</h3><div id="jp-comparison" aria-live="polite"><p class="empty">같은 위치와 출발 시각을 기준으로 대기·총이동 시간의 차이를 보여 드립니다.</p></div></section>
+        </div>
+      </div>
+      <section class="card jp-result-card"><h3>경로와 대체 경로</h3><div id="jp-results" aria-live="polite"><p class="empty">위치와 출발일시를 입력해 주세요.</p></div></section>
+      <section class="card jp-result-card"><h3>접근 정류장의 현재 도착예측</h3><p class="meta">저장된 예측을 표시합니다. 공식 예측 조회 버튼을 누르면 선택 정류장·노선만 1회 조회합니다. 과거 경로의 이동시간과 합산하지 않습니다.</p><div id="jp-live" aria-live="polite"><p class="empty">경로를 조회한 뒤 현재 예측의 확보 상태를 확인할 수 있습니다.</p></div></section>
+      <section class="card jp-result-card"><h3>추가 수집자료 · 요금과 과거 운행 근거</h3><div id="jp-supplement"><p class="meta">경로를 조회하면 조건부 요금·과거 혼잡·수집 시점 좌석 표본을 구분해 표시합니다.</p></div></section>
+      <section class="card jp-result-card"><h3>민원 검토용 이동 조건</h3><textarea id="jp-context" rows="5" readonly aria-label="민원 검토용 이동 조건과 비교 근거"></textarea><div class="actions"><button id="jp-copy" type="button" class="secondary" disabled>내용 복사</button><button id="jp-agent" type="button" class="secondary" disabled>도우미 입력에 넣기</button><span id="jp-copy-status" class="meta" role="status"></span></div></section>
+      <section class="card jp-result-card"><h3>미확보 자료와 계산 범위</h3><div id="jp-gaps"><p class="meta">자료를 확인하고 있습니다.</p></div></section>
+    </section>
+
+    <section id="rider" class="page" aria-labelledby="rider-title">
+      <div class="section-heading"><div><h2 id="rider-title">이용 불편 진단</h2><p>이동 조건과 경험을 입력하면 확인 가능한 근거를 보여 드립니다.</p></div><button id="example" type="button" class="secondary">발표용 모의 사례 불러오기</button></div>
+      <div class="split">
+        <form id="journey" class="card" novalidate>
+          <h3>이동 조건</h3>
+          <div class="fields">
+            <label>요일<select id="day" name="day"><option value="saturday">토요일</option><option value="weekday">평일</option></select></label>
+            <label>이동 목적<select id="purpose" name="purpose"><option value="">선택</option><option>생활이동</option><option>출퇴근</option><option>교육</option><option>기타</option></select></label>
+            <label>출발 정류장<select id="origin" name="origin"></select></label>
+            <label>도착 정류장<select id="destination" name="destination"></select></label>
+            <label>희망 도착 시각<input id="target" name="target" type="time"></label>
+            <label>출발 가능 시각 <small>선택</small><input id="departure" name="departure" type="time"></label>
+            <label>불편을 겪은 탑승 시각 <small>선택</small><input id="complaint-time" name="complaintTime" type="time"></label>
+            <label>실제 도착 시각 <small>선택</small><input id="actual" name="actual" type="time"></label>
+            <label>입석 시간(분) <small>선택</small><input id="standing" name="standing" type="number" min="0" max="1440" inputmode="numeric" placeholder="앉아서 이동했다면 0"></label>
+            <label>불편 유형<select id="issue" name="issue"></select></label>
+            <label class="full">이용 경험 <small>선택</small><textarea name="experience" id="experience" rows="3" maxlength="1000" placeholder="기다린 시간, 놓친 버스나 일정 등 직접 겪은 일을 적어 주세요."></textarea></label>
+          </div>
+          <div class="actions"><button type="submit">진단하기</button><span id="case-label" class="pill" hidden>발표용 모의 사례</span></div>
+        </form>
+        <div class="result-stack">
+          <section class="card" aria-labelledby="diagnosis-title"><h3 id="diagnosis-title">진단 결과</h3><div id="diagnosis" aria-live="polite"><p class="empty">이동 조건을 입력한 뒤 진단하기를 눌러 주세요.</p></div></section>
+          <section class="card" id="alternatives-card" aria-labelledby="alternatives-title" hidden><h3 id="alternatives-title">다른 이동 방법</h3><div id="alternatives"></div></section>
+          <section class="card" aria-labelledby="draft-title"><div class="card-head"><h3 id="draft-title">민원 초안</h3><div class="actions compact"><button id="copy" class="secondary" disabled>복사</button></div></div><textarea id="draft" aria-label="수정 가능한 민원 초안" rows="6" placeholder="진단 결과를 바탕으로 초안을 작성합니다." disabled></textarea><p id="copy-status" class="meta" role="status"></p></section>
+        </div>
+      </div>
+    </section>
+
+    <section id="agency" class="page" aria-labelledby="agency-title" hidden>
+      <div class="section-heading"><div><h2 id="agency-title">민원 검토와 배차 시뮬레이션</h2><p>선택 시간대의 불편과 조정 시 다른 시간대에 미치는 영향을 함께 확인합니다.</p></div><button id="print" type="button" class="secondary">보고서 인쇄</button></div>
+      <div class="split agency-tools">
+        <form id="agency-complaint" class="card">
+          <h3>민원 분류</h3>
+          <div class="fields">
+            <label>요일<select name="dayType"><option value="saturday">토요일</option><option value="weekday">평일</option></select></label>
+            <label>조정 요청 시각<input name="time" type="time" value="14:00" required></label>
+            <label class="full">불편 유형<select id="agency-issue" name="issue"></select></label>
+            <label class="full">민원 내용<textarea name="text" rows="2" maxlength="1000" placeholder="예시  오후 2시에 배차 간격이 길어 버스를 놓쳤습니다."></textarea></label>
+            <label>모의 민원 건수<input name="count" type="number" min="0" step="1" placeholder="비워 두면 미확인"></label>
+            <label>모의 집계 기간<input name="period" type="text" maxlength="60" placeholder="예시  시연용 토요일 4주"></label>
+            <label>다빈도 기준(건 이상)<input name="countThreshold" type="number" min="1" step="1"></label>
+            <label>고불편 기준(가중 분 이상)<input name="scoreThreshold" type="number" min="0" step="0.1"></label>
+          </div>
+          <div class="actions"><button type="submit">민원 검토</button><button id="agency-example" type="button" class="secondary">모의 민원 불러오기</button><button id="use-rider" type="button" class="secondary" disabled>이용자 입력 가져오기</button></div>
+          <div id="complaint-result" class="report-notes" aria-live="polite"></div>
+        </form>
+        <form id="agency-scenario" class="card">
+          <h3>토요일 배차 조정</h3>
+          <p class="meta">바이오단지 출발 1편을 이동하면 수원역 출발 시각과 운영 제약을 다시 계산합니다.</p>
+          <div class="fields">
+            <label class="full">편집할 시간표<select name="baseId"><option value="S0">S0 · 기준안</option><option value="S4">S4 · 재배치안</option><option value="S6">S6 · 변경 최소화안</option></select></label>
+            <label>이동할 출발편<select id="scenario-from" name="from"></select></label>
+            <label>변경 후 출발<input id="scenario-to" name="to" type="time"></label>
+            <label class="full">차량 보유 가정(대)<input name="fleet" type="number" min="4" max="8" step="1" value="5" required></label>
+          </div>
+          <div class="actions"><button type="submit">배차 계산</button><button id="scenario-example" type="button" class="secondary">조정 사례 불러오기</button><button id="fleet-example" type="button" class="secondary">차량 한도 사례 불러오기</button></div>
+          <div id="scenario-summary" class="report-notes" aria-live="polite"></div>
+        </form>
+      </div>
+      <div id="scenario-result" class="scenario-result" aria-live="polite"></div>
+      <div id="agency-report"></div>
+      <section class="card evidence-card" aria-labelledby="review-title">
+        <h3 id="review-title">기관 검토대장 · 로컬 기록</h3>
+        <p class="meta">식별정보를 입력하지 마세요. 화면 기록은 새로고침하면 사라지며, 공통 DB 서버에서 실행한 검토 원문은 이 PC의 SQLite에 저장됩니다. 검토 점수·거리·기준은 입력 시나리오이며 정책상 우선순위로 확정하지 않습니다.</p>
+        <form id="review-form"><div class="fields">
+          <label>검토 항목명<input name="label" type="text" maxlength="60" required placeholder="예: 토요일 오후 배차"></label>
+          <label>불편 유형<select name="issue" id="review-issue"></select></label>
+          <label>기초 불편 점수(가중 분/명)<input name="score" type="number" min="0" max="1000000" step="0.1" required></label>
+          <label>OD 이동거리(km) · 선택<input name="distance" type="number" min="0" max="1000" step="0.1"></label>
+          <label>이용자 체감<select name="experience"><option value="unknown">미확인</option><option value="high">불편 큼</option><option value="low">불편 작음</option></select></label>
+          <label>검토 상태<select name="review"><option>미검토</option><option>추가 조사</option><option>검토 완료</option></select></label>
+          <label>고불편 검토 기준(가중 분/명)<input name="threshold" type="number" min="0" max="1000000" step="0.1" value="30" required></label>
+          <label>판단 불일치·확인 사항<input name="note" type="text" maxlength="200" placeholder="예: 기준보다 낮으나 체감 불편 큼"></label>
+        </div><div class="actions"><button type="submit">검토대장에 추가</button><button type="button" id="review-current" class="secondary">토요일 모형 점수 가져오기</button></div></form>
+        <form id="review-settings"><div class="fields">
+          <label>거리별 가중치<select name="mode"><option value="none">가중치 1</option><option value="short">단거리 불편 강조</option><option value="long">장거리 누적 부담 강조</option></select></label>
+          <label>거리 기준(km)<input name="boundary" type="number" min="0.1" max="1000" step="0.1" value="10" required></label>
+          <label>가중치 상한<input name="cap" type="number" min="1" max="10" step="0.1" value="2" required></label>
+        </div><div class="actions"><button type="submit" class="secondary">순위 다시 계산</button><button id="review-csv" type="button" class="secondary" disabled>비식별 검토 CSV 내려받기</button><button id="review-report" type="button" class="secondary" disabled>검토 보고서 내려받기</button></div></form>
+        <div id="review-result" aria-live="polite"></div>
+      </section>
+
+    </section>
+
+
+    <section id="comparison" class="page" aria-labelledby="comparison-title" hidden>
+      <div class="section-heading"><div><h2 id="comparison-title">동일 이동 조건의 시간·비용 비교</h2><p>종점 간 토요일 모형입니다. 원하는 출발 시각 이후 첫 버스를 타는 조건으로 계산합니다.</p></div></div>
+      <form id="mobility-form" class="card">
+        <div class="fields">
+          <label>이동 방향<select name="direction"><option value="up">바이오단지 → 수원역</option><option value="dn">수원역 → 바이오단지</option></select></label>
+          <label>출발 희망 시각<input name="time" type="time" value="14:00" required></label>
+          <label>출발지 → 정류장 보행(분)<input name="access" type="number" min="0" max="240" step="0.1" value="0" required></label>
+          <label>하차 정류장 → 목적지 보행(분)<input name="egress" type="number" min="0" max="240" step="0.1" value="0" required></label>
+          <label>버스 1인 요금(원) · 선택<input name="busFare" type="number" min="0" step="1" placeholder="할인·환승을 반영한 입력값"></label>
+          <label>동행 인원(명)<input name="people" type="number" min="1" max="4" step="1" value="1" required></label>
+        </div>
+        <details><summary>동일 출발지·목적지의 택시 견적 입력</summary>
+          <p class="meta">같은 이용 시각·동행 인원의 견적을 입력해 주세요. 버스 운행시간으로 택시 시간을 대체하지 않습니다. 미입력 값은 미확인입니다.</p>
+          <div class="fields">
+            <label>택시 호출 대기(분)<input name="taxiWait" type="number" min="0" max="240" step="0.1"></label>
+            <label>택시 주행(분)<input name="taxiRide" type="number" min="0" max="1440" step="0.1"></label>
+            <label>택시 접근·하차 후 이동(분)<input name="taxiAccess" type="number" min="0" max="240" step="0.1" placeholder="없으면 0을 입력"></label>
+            <label>택시 차량당 총요금(원)<input name="taxiFare" type="number" min="0" step="1" placeholder="할증·통행료 포함 조건 확인"></label>
+            <label>견적 제공처 · 선택<input name="taxiSource" type="text" maxlength="100" placeholder="직접 입력 · 출처 미확인"></label>
+            <label>견적 조회 시각 · 선택<input name="taxiAt" type="datetime-local"></label>
+          </div>
+        </details>
+        <div class="actions"><button type="submit">같은 조건으로 비교</button><button type="button" id="mobility-rider" class="secondary">이용자 출발 조건 가져오기</button><button type="button" id="mobility-csv" class="secondary" disabled>비교 CSV 내려받기</button></div>
+      </form>
+      <div id="mobility-result" aria-live="polite"></div>
+      <section class="card"><h3>정책·대체편 확인 상태</h3><p>행복택시·똑버스의 현재 권역·시간·거주 자격과 지원요금은 이 화면에서 확정하지 않습니다. 경유 후보만 확인된 대체 노선은 이동시간 비교에 포함하지 않습니다.</p><p><a href="../data/alternative_transport/README.md">보관된 정책 출처와 자격 확인 항목</a> · <a href="#rider">이용자 대체 노선 후보 확인</a></p><details><summary>기준일이 있는 참고자료와 확인할 조건</summary><p><strong>행복택시 · 2026-09-28 보관 공지 기준</strong>: 화성시 13개 읍·면 182개 마을의 주민등록상 거주자를 대상으로, 마을과 읍·면 소재지를 연결하는 정기·비정기 배차와 현금 1,000원 요금을 안내합니다. 개별 대상 마을·승차 위치·운행일·시간표는 보관 자료에서 확인되지 않았습니다. 이 공지로 선택한 OD·시각의 이용 가능 여부나 현재 요금을 확정할 수 없습니다. <a href="https://www.hscity.go.kr/www/user/bbs/BD_selectBbs.do?q_bbsCode=1183&amp;q_bbscttSn=20260928140015166" target="_blank" rel="noopener noreferrer">공식 공지 확인</a></p><p><strong>똑버스 · 2025-12 가이드라인의 과거 운행 사례</strong>: 향남1·2신도시, 남양읍·마도면 사례가 보관되어 있습니다. 현재 권역 경계·운행시간·승하차 지점과 출발지·목적지 양쪽의 권역 포함 여부는 미검증입니다. 이용 자격·유효기간·신청 방법·지원요금은 공식 안내에서 다시 확인하셔야 합니다. <a href="https://www.gtrans.or.kr/web/lay1/program/S1T499C698/ddock_bus/list.do" target="_blank" rel="noopener noreferrer">공식 운행지역 확인</a></p><p>위 내용은 기준일이 있는 참고자료이며 이번 화면에서 공식 최신조회를 성공한 결과가 아닙니다. 대체 노선은 경유 순서만 확인된 후보로, 희망시각의 운행·실제 환승 가능 여부와 이동시간은 미확인입니다.</p></details></section>
+    </section>
+
+    <section id="evidence" class="page" aria-labelledby="evidence-title" hidden>
+      <div class="section-heading"><div><h2 id="evidence-title">H404 운행 자료</h2><p>게시 종점 출발 시각, 교통카드 조회값과 차량 위치 기록을 확인합니다.</p></div></div>
+      <div class="card evidence-card"><div class="card-head"><div><h3>종점별 게시 시간표</h3><p id="schedule-source" class="meta"></p></div><label class="inline">출발 종점<select id="terminal"></select></label></div><div id="timetable"></div></div>
+      <div class="card evidence-card"><div class="card-head"><div><h3>정류장별 시간대 재차인원</h3><p class="meta">STCIS 교통카드빅데이터시스템 조회 표기값 · 명</p></div><div class="actions compact"><label class="inline">조회일<select id="sample-date"></select></label><label class="inline">정류장<select id="sample-stop"></select></label></div></div><div id="onboard"></div></div>
+      <div class="card evidence-card" id="boardings-card" hidden><div class="card-head"><div><h3>노선 시간대별 승하차</h3><p class="meta" id="boardings-month"></p></div><label class="inline">대표 요일<select id="boarding-day"></select></label></div><div id="boardings"></div></div>
+      <div class="card evidence-card"><h3>차량 위치자료 수집 범위</h3><div id="coverage"></div></div>
+    </section>
+    <footer><a href="../plan/H404_프로젝트_로드맵.md">프로젝트 로드맵</a><a href="#evidence">운행 자료와 출처</a><span>화성 만세구 H404 분석</span></footer>
+  </main>
+</body>
+</html>

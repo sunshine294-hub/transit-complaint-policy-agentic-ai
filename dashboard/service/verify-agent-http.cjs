@@ -1,0 +1,23 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+const {DatabaseSync,backup}=require('node:sqlite'),{createService}=require('./server.cjs');
+async function main(){const dir=fs.mkdtempSync(path.join(os.tmpdir(),'h404-agent-http-')),p=path.join(dir,'eval.sqlite');const src=new DatabaseSync(path.join(__dirname,'transit.sqlite'),{readOnly:true});await backup(src,p);src.close();const service=createService({dbPath:p,key:'',agentMode:'resident',agentConfig:{apiKey:''}});await new Promise(resolve=>service.server.listen(0,'127.0.0.1',resolve));const base='http://127.0.0.1:'+service.server.address().port;let checks=0;const req=async(url,body,headers={})=>{const r=await fetch(base+url,body===undefined?{headers}:{method:'POST',headers:{'Content-Type':'application/json',...headers},body:typeof body==='string'?body:JSON.stringify(body)});return {status:r.status,text:await r.text()};};
+try{let r=await req('/api/agent/status'),status=JSON.parse(r.text);assert.equal(r.status,200);assert.equal(status.mode,'resident');assert(!status.tools.includes('review_cases'));assert.equal(status.provider.configured,false);checks++;
+r=await req('/api/agent',{message:'자료 상태를 확인해 주세요.'});assert.equal(r.status,200);let result=JSON.parse(r.text);assert.equal(result.results[0].tool,'get_dataset_status');checks++;
+r=await req('/api/agent/runs/'+result.results[0].runId);assert.equal(r.status,200);assert.equal(JSON.parse(r.text).verified,true);checks++;
+r=await req('/api/agent/cases/'+result.caseId);assert.equal(r.status,200);assert.equal(JSON.parse(r.text).response.caseId,result.caseId);checks++;
+r=await req('/api/agent',{message:'토요일 14:50까지 도착하고 싶습니다.',context:{routeId:'233000378',originSequence:1,destinationSequence:61}});result=JSON.parse(r.text);assert.equal(result.status,'complete');assert(result.draft);checks++;
+r=await req('/api/agent',{caseId:result.caseId,message:'15:00까지 도착으로 바꿔 주세요.'});const next=JSON.parse(r.text);assert.equal(next.caseId,result.caseId);assert.equal(next.conditions.targetTime,'15:00');checks++;
+r=await req('/api/agent',{role:'agency',action:'review_cases',args:{cases:[{text:'검토 요청'}]}});assert(!JSON.parse(r.text).results.length);checks++;
+r=await req('/api/agent',{action:'compare_fictional_corridor',args:{changes:{vehicles:5}}});result=JSON.parse(r.text);assert.equal(result.status,'complete');assert(result.viewCommands.length);checks++;
+r=await req('/api/agent',{action:'prepare_3d_view',args:{runId:result.results[0].runId}});assert.equal(JSON.parse(r.text).viewCommands[0].runId,result.results[0].runId);checks++;
+assert.equal((await req('/api/agent',{message:'자료 상태'},{Origin:'https://example.com'})).status,403);checks++;
+assert.equal((await req('/api/agent')).status,405);checks++;
+assert.equal((await req('/api/agent','{')).status,400);checks++;
+assert.equal((await req('/api/agent',JSON.stringify({message:'x'.repeat(70000)}))).status,413);checks++;
+assert.equal((await req('/dashboard/service/agent/index.cjs')).status,403);assert.equal((await req('/.env')).status,403);checks++;
+assert.equal((await req('/dashboard/agent-ui.js')).status,200);assert.equal((await req('/vulnerability_map/town3d/agent-bridge.js')).status,200);checks++;
+assert.equal((await req('/api/agent/runs/run_missing')).status,404);checks++;
+console.log(JSON.stringify({status:'PASS',checks,externalCalls:0,scope:'HTTP integration, local model fallback, verified run replay, continuation and boundaries'},null,2));
+}finally{await new Promise(resolve=>service.server.close(resolve));fs.rmSync(dir,{recursive:true,force:true});}}
+main().catch(e=>{console.error(e.stack);process.exitCode=1;});

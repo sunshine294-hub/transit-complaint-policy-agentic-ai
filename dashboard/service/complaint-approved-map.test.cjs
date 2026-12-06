@@ -1,0 +1,64 @@
+'use strict';
+const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), os = require('node:os'), path = require('node:path');
+const { DatabaseSync } = require('node:sqlite');
+const { createDeskStore } = require('./desk-store.cjs');
+const { createComplaintService } = require('./complaint-service.cjs');
+const ROOT = path.resolve(__dirname, '..', '..');
+function fixture(t) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'approved-map-'));
+  const db = new DatabaseSync(':memory:');
+  db.exec('CREATE TABLE stops(stop_id TEXT,name TEXT,lat REAL,lon REAL); CREATE TABLE routes(route_id TEXT,name TEXT); CREATE TABLE route_stops(route_id TEXT,stop_id TEXT,sequence INTEGER)');
+  db.prepare('INSERT INTO stops VALUES(?,?,?,?)').run('stop-a', '검증 정류장 A', 37.11, 126.81);
+  db.prepare('INSERT INTO stops VALUES(?,?,?,?)').run('stop-b', '검증 정류장 B', 37.22, 126.92);
+  const deskStore = createDeskStore({ file: path.join(dir, 'store.json') });
+  const svc = createComplaintService({ db, root: ROOT, deskStore, log: () => {} });
+  t.after(() => { db.close(); fs.rmSync(dir, { recursive: true, force: true }); });
+  const submit = (id, stopId = 'stop-a') => svc.classifyOne({ text: '검증용: 버스가 정류장을 무정차 통과했습니다.', stopId, intake: true, intakeId: id, useModel: false });
+  const approve = (id, type = 'no_stop', location) => deskStore.approve({ id: 'web-' + id, type, baseRev: deskStore.get().revs.cases, ...(location ? { location } : {}) });
+  return { db, deskStore, svc, submit, approve };
+}
+test('only approved submissions enter the map, repeated location accumulates once per case and a new location uses final type', async t => {
+  const { db, deskStore, svc, submit, approve } = fixture(t);
+  const ids = ['map-test-one', 'map-test-two', 'map-test-new'];
+  await submit(ids[0]);
+  assert.equal(svc.approvedMapItems().items.length, 0, 'pending is absent');
+  assert.equal(db.prepare('SELECT count(*) n FROM complaint_reports').get().n, 0, 'intake cannot bypass approval through local reports');
+  approve(ids[0]);
+  await submit(ids[1]); approve(ids[1]);
+  await submit(ids[2], 'stop-b'); approve(ids[2], 'fare');
+  const points = svc.approvedMapItems().items;
+  assert.equal(points.length, 3);
+  assert.equal(points.filter(i => i.location.stop_id === 'stop-a' && i.type === 'no_stop').length, 2);
+  assert.equal(points.filter(i => i.location.stop_id === 'stop-b' && i.type === 'fare').length, 1);
+  assert.deepEqual(points.find(i => i.id === 'web-map-test-new').location, { precision: 'stop', label: '검증 정류장 B', basis: '작성자가 선택한 정류장', lat: 37.22, lon: 126.92, stop_id: 'stop-b' });
+  assert.ok(points.every(i => i.classificationStatus === 'approved' && i.approvedAt));
+  assert.equal((await submit(ids[0])).intake.locked, true);
+  assert.equal(svc.approvedMapItems().items.length, 3, 'resubmission does not increment count');
+  const response = [];
+  assert.equal(await svc.handle({ method: 'GET' }, {}, new URL('http://localhost/api/complaints/approved'), (_, status, body) => response.push({ status, body })), true);
+  assert.equal(response[0].status, 200); assert.equal(response[0].body.rev, deskStore.get().revs.cases);
+});
+test('legacy official stop IDs recover coordinates, missing positions remain unmapped, and map feed redacts contact details', async t => {
+  const { svc, deskStore, approve } = fixture(t);
+  deskStore.upsertCase({ id: 'web-map-legacy', source: '민원 작성 화면', status: '접수', type: 'fare', stopId: 'stop-a', summary: '010-1111-2222 test@example.com 요금 문의' });
+  approve('map-legacy', 'fare');
+  deskStore.upsertCase({ id: 'web-map-unknown', source: '민원 작성 화면', status: '접수', type: 'fare', summary: '위치가 제공되지 않은 요금 문의' });
+  approve('map-unknown', 'fare');
+  const items = svc.approvedMapItems().items;
+  assert.equal(items[0].location.stop_id, 'stop-a'); assert.equal(items[0].location.lat, 37.11);
+  assert.doesNotMatch(items[0].summary, /010-1111-2222|test@example.com/);
+  assert.equal(items[1].location.precision, 'none'); assert.equal(items[1].location.lat, undefined);
+  const response = [];
+  await svc.handle({ method: 'POST' }, {}, new URL('http://localhost/api/complaints/approved'), (_, status, body) => response.push({ status, body }));
+  assert.equal(response[0].status, 405);
+});
+test('approval can confirm an official stop and later stale ledger saves preserve the approved location', async t => {
+  const { deskStore, svc, submit, approve } = fixture(t);
+  await submit('map-relocate');
+  const old = deskStore.get().values.cases[0];
+  const location = { precision: 'stop', stop_id: 'stop-b', label: '검증 정류장 B', lat: 37.22, lon: 126.92, basis: '담당자가 최종 승인 시 선택한 공식 등록 정류장' };
+  approve('map-relocate', 'facility', location);
+  deskStore.put({ key: 'cases', baseRev: deskStore.get().revs.cases, value: [{ ...old, status: '검토 중' }] });
+  const item = svc.approvedMapItems().items[0];
+  assert.equal(item.type, 'facility'); assert.deepEqual(item.location, location);
+});

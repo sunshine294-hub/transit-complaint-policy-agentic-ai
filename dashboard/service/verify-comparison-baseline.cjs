@@ -1,0 +1,11 @@
+'use strict';
+const assert=require('node:assert/strict'),{DatabaseSync}=require('node:sqlite');
+const {initialize}=require('./build-db.cjs'),{createRouting}=require('./routing.cjs');
+const db=new DatabaseSync(':memory:');initialize(db);
+db.exec("INSERT INTO routes VALUES('R','R','test','test'); INSERT INTO stops VALUES('A','A',127,37),('B','B',127.1,37); INSERT INTO route_stops VALUES('R',1,'A','up',1,'test'),('R',2,'B','up',1,'test')");
+for(const date of ['2026-11-20','2026-11-21','2026-11-22','2026-11-24','2026-11-26'])for(const [stop,sequence,time]of [['A',1,28800],['B',2,29400]])db.prepare('INSERT INTO observations VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)').run(date+stop,date,'R',stop,sequence,'vehicle','1',String(sequence),null,null,time,time,'test');
+const router=createRouting(db),input={origin:{stopId:'A'},destination:{stopId:'B'},walkMinutes:0,transferWalkMinutes:0,routeId:'R'};
+const chosen=router.search({...input,departureAt:'2026-11-24T08:00'});assert.equal(chosen.comparison.baselineDate,'2026-11-24');
+const weekend=router.search({...input,departureAt:'2026-11-21T08:00'});assert.equal(weekend.comparison.baselineDate,'2026-11-20');assert(weekend.comparison.differences.every(d=>d.baselineDate==='2026-11-20'));
+const current=router.search({...input,departureAt:'2026-11-28T08:00'});assert.equal(current.mode,'current_service_unknown');assert.equal(current.comparison.baselineDate,'2026-11-26');assert.deepEqual(current.journeys,[]);assert(chosen.comparison.days.every(d=>d.observedRouteCount===1));
+db.close();console.log(JSON.stringify({passed:true,scope:'선택일/직전평일 기준 명시·현재 미판정 유지·날짜별 관측범위'}));

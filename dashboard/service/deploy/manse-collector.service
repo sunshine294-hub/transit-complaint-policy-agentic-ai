@@ -1,0 +1,18 @@
+# systemd unit for an always-on Linux machine (VM in a Korean region: GBIS may block foreign IPs).
+# Install: copy gbis-live.cjs, collect-predictions.cjs, collector-stations.json to /opt/manse-collector, then
+#   sudo cp manse-collector.service /etc/systemd/system/ && sudo systemctl enable --now manse-collector
+# Logs: journalctl -u manse-collector -f    Data: /opt/manse-collector/predictions/*.ndjson
+[Unit]
+Description=Manse GBIS prediction collector
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/manse-collector
+ExecStart=/usr/bin/node collect-predictions.cjs --stations collector-stations.json --out predictions --minutes 0 --interval 60
+Restart=always
+RestartSec=30
+User=nobody
+
+[Install]
+WantedBy=multi-user.target

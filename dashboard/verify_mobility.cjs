@@ -1,0 +1,21 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const m=require('./mobility.js');
+const model={model:{scenarios:{S0:{up:['10:00','11:00']},S4:{up:['10:10','11:00']},S6:{up:['09:55','11:00']}},runtime:{up:{median:Array(24).fill(30)}}}};
+const input={day:'saturday',direction:'up',time:'09:50',access:5,egress:3,people:2,busFare:1500,taxiWait:5,taxiRide:20,taxiAccess:2,taxiFare:18000};
+let result=m.compare(model,input);
+assert.equal(result.scenarios[0].wait,5);assert.equal(result.scenarios[0].total,43);assert.equal(result.scenarios[1].total,53);assert.equal(result.scenarios[1].reduction.minutes,-10);assert.equal(result.scenarios[0].extraVsTaxi,16);assert.equal(result.taxi.extraCostPerPerson,7500);assert.equal(result.scenarios[2].reduction.minutes,5);
+assert.equal(m.compare(model,{...input,taxiWait:''}).taxi.total,null);assert.equal(m.compare(model,{...input,taxiWait:''}).scenarios[0].extraVsTaxi,null);
+assert.equal(m.compare(model,{...input,people:0}).taxi.perPerson,null);
+assert.equal(m.trip(model,{...input,time:'23:00'}).status,'no-service');
+assert.equal(m.trip(model,{...input,day:'weekday'}).status,'unavailable');
+assert.equal(m.trip(model,{...input,time:'bad'}).status,'invalid');
+assert.equal(m.change(0,10).percent,null);assert.equal(m.change(0,10).minutes,-10);
+let ranked=m.prioritize([{score:10,distance:1},{score:15,distance:20},{score:10,distance:''}],'short',{boundary:10,cap:2});
+assert.deepEqual(ranked.map(r=>r.weighted),[20,15,null]);assert.deepEqual(ranked.map(r=>r.scoreRank),[2,1,2]);assert.equal(ranked[0].weightedRank,1);
+ranked=m.prioritize([{score:10,distance:1},{score:15,distance:20},{score:10,distance:''}],'long',{boundary:10,cap:2});assert.deepEqual(ranked.map(r=>r.weighted),[10,30,null]);
+assert.throws(()=>m.prioritize([],'none',{boundary:0,cap:2}));
+const context={};vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(__dirname,'h404-data.js'),'utf8'),context);const data=context.H404_DATA;
+for(const direction of ['up','dn']){const real=m.compare(data,{...input,direction,time:'14:00',access:0,egress:0});assert.equal(real.status,'ready');for(const row of real.scenarios){assert.equal(row.status,'ready');assert.equal(row.total,row.access+row.wait+row.ride+row.egress);assert.ok(row.wait>=0);}const samples=m.sample(data,{...input,direction,access:0,egress:0});for(const row of samples)assert.equal(row.served+row.failed+row.unknown,37);console.log(direction,JSON.stringify({scenarios:real.scenarios.map(({scenario,wait,ride,total})=>({scenario,wait,ride,total})),samples}));}
+for(const name of ['mobility.js','mobility-ui.js','app.js','agency.js'])new vm.Script(fs.readFileSync(path.join(__dirname,name),'utf8'),{filename:name});
+console.log('PASS: hand calculation, worsening, missing taxi, zero baseline, no service, ranking and actual H404 consistency');

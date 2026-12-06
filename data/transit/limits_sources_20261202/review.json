@@ -1,0 +1,11 @@
+{
+  "checkedOn": "2026-12-02",
+  "scope": "Official public source review; no institutional inquiry or fieldwork",
+  "findings": [
+    {"topic": "airport_8822_8835", "source": "airport_operator_desktop.source.html", "detailSources": ["airport_8822_detail.source.html", "airport_8835_detail.source.html"], "images": ["airport_8822_schedule.jpg", "airport_8835_schedule.jpg"], "status": "fare_not_found", "note": "Operator-linked images were inspected. They show published 2025 schedules and a statement that fares differ by destination, but no monetary fare table. Current 2026 trip timings and route-specific fares are not established by these images."},
+    {"topic": "demand_responsive_fare", "source": "gtrans_drt.source.html", "status": "general_rule_only", "note": "General Gyeonggi DRT page says the ordinary city-bus fare and integrated transfer scheme apply. A verified route-level crosswalk to the six registered type-50 study routes was not obtained; do not automatically assign those fares."},
+    {"topic": "ordinary_route_fare_mode", "source": "gg_fare_examples.source.html", "status": "route_mode_unresolved", "note": "The provincial official examples describe both flat and distance-based ordinary-bus fares. They do not assign a fare mode to H404 or every study route. Existing conditional ranges remain."},
+    {"topic": "temporary_changes", "source": "hu_city_routes.source.html", "status": "public_notice_reference_only", "note": "A public route directory is not a complete dated temporary-service or cancellation record. Future results retain regular-pattern assumptions."}
+  ],
+  "policy": "Unknown fees, official cancellation, personal discount eligibility and actual journey success are not inferred from these sources."
+}

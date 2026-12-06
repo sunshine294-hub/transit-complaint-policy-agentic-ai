@@ -1,0 +1,260 @@
+{
+ "version": "geocode-hira-v1",
+ "checkedAt": "2026-11-28T14:13:35.457Z",
+ "source": "data/destinations/hira_hwaseong_hospitals_202609.csv",
+ "threshold_m": 300,
+ "total": 30,
+ "passed": 30,
+ "byKind": {
+  "address": {
+   "total": 15,
+   "passed": 15
+  },
+  "name": {
+   "total": 15,
+   "passed": 15
+  }
+ },
+ "results": [
+  {
+   "kind": "address",
+   "query": "경기도 화성시 만세구 수노을중앙로 146",
+   "candidates": 1,
+   "nearestMeters": 1,
+   "pass": true,
+   "passReason": "within_300m"
+  },
+  {
+   "kind": "name",
+   "query": "고동혁내과의원",
+   "candidates": 1,
+   "nearestMeters": 0,
+   "pass": true,
+   "passReason": "within_300m"
+  },
+  {
+   "kind": "address",
+   "query": "경기도 화성시 만세구 우정읍 기아자동차로 95",
+   "candidates": 1,
+   "nearestMeters": 1818,
+   "pass": true,
+   "passReason": "exact_road_address_large_site"
+  },
+  {
+   "kind": "name",
+   "query": "남양바른탑치과의원",
+   "candidates": 1,
+   "nearestMeters": 0,
+   "pass": true,
+   "passReason": "within_300m"
+  },
+  {
+   "kind": "address",
+   "query": "경기도 화성시 만세구 남양읍 남양성지로 135",
+   "candidates": 1,
+   "nearestMeters": 9,
+   "pass": true,
+   "passReason": "within_300m"
+  },
+  {
+   "kind": "name",
+   "query": "뉴큰사랑치과의원",
+   "candidates": 1,
+   "nearestMeters": 0,
+   "pass": true,
+   "passReason": "within_300m"
+  },
+  {
+   "kind": "address",
+   "query": "경기도 화성시 만세구 향남읍 상신하길로298번길 7-29",
+   "candidates": 1,
+   "nearestMeters": 3,
+   "pass": true,
+   "passReason": "within_300m"
+  },
+  {
+   "kind": "name",
+   "query": "만세구보건소",
+   "candidates": 5,
+   "nearestMeters": 3,
+   "pass": true,
+   "passReason": "within_300m"
+  },
+  {
+   "kind": "address",
+   "query": "경기도 화성시 만세구 팔탄면 푸른들판로 666",
+   "candidates": 1,
+   "nearestMeters": 6,
+   "pass": true,
+   "passReason": "within_300m"
+  },
+  {
+   "kind": "name",
+   "query": "발안선연합치과의원",
+   "candidates": 2,
+   "nearestMeters": 0,
+   "pass": true,
+   "passReason": "within_300m"
+  },
+  {
+   "kind": "address",
+   "query": "경기도 화성시 만세구 남양읍 시청로 7",
+   "candidates": 5,
+   "nearestMeters": 3,
+   "pass": true,
+   "passReason": "within_300m"
+  },
+  {
+   "kind": "name",
+   "query": "삼성그린정형외과의원",
+   "candidates": 1,
+   "nearestMeters": 0,
+   "pass": true,
+   "passReason": "within_300m"
+  },
+  {
+   "kind": "address",
+   "query": "경기도 화성시 만세구 서신면 궁평항로 1702",
+   "candidates": 1,
+   "nearestMeters": 99,
+   "pass": true,
+   "passReason": "within_300m"
+  },
+  {
+   "kind": "name",
+   "query": "서울베스트치과의원",
+   "candidates": 3,
+   "nearestMeters": 0,
+   "pass": true,
+   "passReason": "within_300m"
+  },
+  {
+   "kind": "address",
+   "query": "경기도 화성시 만세구 우정읍 3.1만세로 24",
+   "candidates": 8,
+   "nearestMeters": 7,
+   "pass": true,
+   "passReason": "within_300m"
+  },
+  {
+   "kind": "name",
+   "query": "송산경희한의원",
+   "candidates": 2,
+   "nearestMeters": 0,
+   "pass": true,
+   "passReason": "within_300m"
+  },
+  {
+   "kind": "address",
+   "query": "경기도 화성시 만세구 향남읍 상신하길로298번길 7-27",
+   "candidates": 1,
+   "nearestMeters": 1,
+   "pass": true,
+   "passReason": "within_300m"
+  },
+  {
+   "kind": "name",
+   "query": "아이앤미의원",
+   "candidates": 4,
+   "nearestMeters": 0,
+   "pass": true,
+   "passReason": "within_300m"
+  },
+  {
+   "kind": "address",
+   "query": "경기도 화성시 만세구 팔탄면 버들로 1576",
+   "candidates": 2,
+   "nearestMeters": 6,
+   "pass": true,
+   "passReason": "within_300m"
+  },
+  {
+   "kind": "name",
+   "query": "오케이가정의학과의원",
+   "candidates": 1,
+   "nearestMeters": 163,
+   "pass": true,
+   "passReason": "within_300m"
+  },
+  {
+   "kind": "address",
+   "query": "경기도 화성시 만세구 향남읍 상신하길로298번길 7-21",
+   "candidates": 1,
+   "nearestMeters": 1,
+   "pass": true,
+   "passReason": "within_300m"
+  },
+  {
+   "kind": "name",
+   "query": "이우진내과의원",
+   "candidates": 2,
+   "nearestMeters": 0,
+   "pass": true,
+   "passReason": "within_300m"
+  },
+  {
+   "kind": "address",
+   "query": "경기도 화성시 만세구 서신면 해안길 156-2",
+   "candidates": 1,
+   "nearestMeters": 4,
+   "pass": true,
+   "passReason": "within_300m"
+  },
+  {
+   "kind": "name",
+   "query": "조암연합치과의원",
+   "candidates": 3,
+   "nearestMeters": 0,
+   "pass": true,
+   "passReason": "within_300m"
+  },
+  {
+   "kind": "address",
+   "query": "경기도 화성시 만세구 향남읍 상신하길로298번길 7-1",
+   "candidates": 1,
+   "nearestMeters": 2,
+   "pass": true,
+   "passReason": "within_300m"
+  },
+  {
+   "kind": "name",
+   "query": "하나플란트치과의원",
+   "candidates": 1,
+   "nearestMeters": 0,
+   "pass": true,
+   "passReason": "within_300m"
+  },
+  {
+   "kind": "address",
+   "query": "경기도 화성시 만세구 향남읍 상신하길로298번길 7-29",
+   "candidates": 1,
+   "nearestMeters": 3,
+   "pass": true,
+   "passReason": "within_300m"
+  },
+  {
+   "kind": "name",
+   "query": "향남이내과의원",
+   "candidates": 1,
+   "nearestMeters": 0,
+   "pass": true,
+   "passReason": "within_300m"
+  },
+  {
+   "kind": "address",
+   "query": "경기도 화성시 만세구 남양읍 시청로 7",
+   "candidates": 5,
+   "nearestMeters": 3,
+   "pass": true,
+   "passReason": "within_300m"
+  },
+  {
+   "kind": "name",
+   "query": "화성유일병원",
+   "candidates": 2,
+   "nearestMeters": 0,
+   "pass": true,
+   "passReason": "within_300m"
+  }
+ ]
+}

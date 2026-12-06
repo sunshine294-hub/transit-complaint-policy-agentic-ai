@@ -1,0 +1,152 @@
+{
+  "version": "rule-intents-1",
+  "kind": "synthetic_local_rule_intent",
+  "sampleCount": 20,
+  "passed": 20,
+  "externalModelVerified": false,
+  "notes": [
+    "선택된 H404 OD 문맥에서 로컬 규칙의 의도/시각 추출을 평가했습니다. 실제 Gemini 조건 추출 정확도가 아닙니다."
+  ],
+  "rows": [
+    {
+      "id": "r01",
+      "passed": true,
+      "firstTool": "analyze_h404_journey",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "id": "r02",
+      "passed": true,
+      "firstTool": "analyze_h404_journey",
+      "status": "unverified",
+      "error": null
+    },
+    {
+      "id": "r03",
+      "passed": true,
+      "firstTool": "analyze_h404_journey",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "id": "r04",
+      "passed": true,
+      "firstTool": "analyze_h404_journey",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "id": "r05",
+      "passed": true,
+      "firstTool": "get_transit_evidence",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "id": "r06",
+      "passed": true,
+      "firstTool": "get_dataset_status",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "id": "r07",
+      "passed": true,
+      "firstTool": "get_policy_evidence",
+      "status": "stale",
+      "error": null
+    },
+    {
+      "id": "r08",
+      "passed": true,
+      "firstTool": "resolve_route_stop",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "id": "r09",
+      "passed": true,
+      "firstTool": "analyze_h404_journey",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "id": "r10",
+      "passed": true,
+      "firstTool": "analyze_h404_journey",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "id": "a01",
+      "passed": true,
+      "firstTool": "evaluate_dispatch_candidates",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "id": "a02",
+      "passed": true,
+      "firstTool": "evaluate_dispatch_candidates",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "id": "a03",
+      "passed": true,
+      "firstTool": "evaluate_dispatch_candidates",
+      "status": "unverified",
+      "error": null
+    },
+    {
+      "id": "a04",
+      "passed": true,
+      "firstTool": "evaluate_dispatch_candidates",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "id": "a05",
+      "passed": true,
+      "firstTool": "evaluate_dispatch_candidates",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "id": "a06",
+      "passed": true,
+      "firstTool": "review_cases",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "id": "a07",
+      "passed": true,
+      "firstTool": "review_cases",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "id": "a08",
+      "passed": true,
+      "firstTool": "review_cases",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "id": "a09",
+      "passed": true,
+      "firstTool": "review_cases",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "id": "a10",
+      "passed": true,
+      "firstTool": "review_cases",
+      "status": "complete",
+      "error": null
+    }
+  ]
+}

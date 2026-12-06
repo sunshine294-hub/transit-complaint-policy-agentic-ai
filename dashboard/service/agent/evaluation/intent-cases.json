@@ -1,0 +1,247 @@
+{
+  "version": "rule-intents-1",
+  "kind": "synthetic_local_rule_intent",
+  "cases": [
+    {
+      "id": "r01",
+      "message": "토요일 14시 50분까지 도착하고 싶습니다.",
+      "context": {
+        "routeId": "233000378",
+        "originSequence": 1,
+        "destinationSequence": 61
+      },
+      "expectedFirstTool": "analyze_h404_journey",
+      "expectedConditions": {
+        "targetTime": "14:50",
+        "dayType": "saturday"
+      }
+    },
+    {
+      "id": "r02",
+      "message": "평일 15시 출발하고 싶습니다.",
+      "context": {
+        "routeId": "233000378",
+        "originSequence": 1,
+        "destinationSequence": 61
+      },
+      "expectedFirstTool": "analyze_h404_journey",
+      "expectedConditions": {
+        "departureTime": "15:00",
+        "dayType": "weekday"
+      }
+    },
+    {
+      "id": "r03",
+      "message": "토요일 오후 2시 50분 도착 희망입니다.",
+      "context": {
+        "routeId": "233000378",
+        "originSequence": 1,
+        "destinationSequence": 61
+      },
+      "expectedFirstTool": "analyze_h404_journey",
+      "expectedConditions": {
+        "targetTime": "14:50",
+        "dayType": "saturday"
+      }
+    },
+    {
+      "id": "r04",
+      "message": "토요일 18:00 출발 가능한 이동을 진단해 주세요.",
+      "context": {
+        "routeId": "233000378",
+        "originSequence": 1,
+        "destinationSequence": 61
+      },
+      "expectedFirstTool": "analyze_h404_journey",
+      "expectedConditions": {
+        "departureTime": "18:00"
+      }
+    },
+    {
+      "id": "r05",
+      "message": "2026-11-21 운행 기록을 확인해 주세요.",
+      "context": {
+        "routeId": "233000378",
+        "originSequence": 1,
+        "destinationSequence": 61
+      },
+      "expectedFirstTool": "get_transit_evidence",
+      "expectedConditions": {
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "id": "r06",
+      "message": "데이터 상태와 버전을 알려 주세요.",
+      "context": {
+        "routeId": "233000378",
+        "originSequence": 1,
+        "destinationSequence": 61
+      },
+      "expectedFirstTool": "get_dataset_status",
+      "expectedConditions": {}
+    },
+    {
+      "id": "r07",
+      "message": "행복택시 자격 조건을 알려 주세요.",
+      "context": {
+        "routeId": "233000378",
+        "originSequence": 1,
+        "destinationSequence": 61
+      },
+      "expectedFirstTool": "get_policy_evidence",
+      "expectedConditions": {}
+    },
+    {
+      "id": "r08",
+      "message": "H404 정류장 후보를 검색해 주세요.",
+      "context": {
+        "routeId": "233000378",
+        "originSequence": 1,
+        "destinationSequence": 61
+      },
+      "expectedFirstTool": "resolve_route_stop",
+      "expectedConditions": {}
+    },
+    {
+      "id": "r09",
+      "message": "토요일 13:00까지 도착하는 이동을 진단해 주세요.",
+      "context": {
+        "routeId": "233000378",
+        "originSequence": 1,
+        "destinationSequence": 61
+      },
+      "expectedFirstTool": "analyze_h404_journey",
+      "expectedConditions": {
+        "targetTime": "13:00"
+      }
+    },
+    {
+      "id": "r10",
+      "message": "토요일 14:50까지 도착하려는 민원 초안을 작성해 주세요.",
+      "context": {
+        "routeId": "233000378",
+        "originSequence": 1,
+        "destinationSequence": 61
+      },
+      "expectedFirstTool": "analyze_h404_journey",
+      "expectedConditions": {
+        "targetTime": "14:50"
+      }
+    },
+    {
+      "id": "a01",
+      "message": "토요일 배차를 비교해 주세요.",
+      "context": {
+        "routeId": "233000378",
+        "originSequence": 1,
+        "destinationSequence": 61
+      },
+      "expectedFirstTool": "evaluate_dispatch_candidates",
+      "expectedConditions": {
+        "dayType": "saturday"
+      }
+    },
+    {
+      "id": "a02",
+      "message": "토요일 재배치 대안을 평가해 주세요.",
+      "context": {
+        "routeId": "233000378",
+        "originSequence": 1,
+        "destinationSequence": 61
+      },
+      "expectedFirstTool": "evaluate_dispatch_candidates",
+      "expectedConditions": {}
+    },
+    {
+      "id": "a03",
+      "message": "평일 배차를 검토해 주세요.",
+      "context": {
+        "routeId": "233000378",
+        "originSequence": 1,
+        "destinationSequence": 61
+      },
+      "expectedFirstTool": "evaluate_dispatch_candidates",
+      "expectedConditions": {
+        "dayType": "weekday"
+      }
+    },
+    {
+      "id": "a04",
+      "message": "토요일 운행 후보를 확인해 주세요.",
+      "context": {
+        "routeId": "233000378",
+        "originSequence": 1,
+        "destinationSequence": 61
+      },
+      "expectedFirstTool": "evaluate_dispatch_candidates",
+      "expectedConditions": {}
+    },
+    {
+      "id": "a05",
+      "message": "토요일 출발 시각 변경을 검토해 주세요.",
+      "context": {
+        "routeId": "233000378",
+        "originSequence": 1,
+        "destinationSequence": 61
+      },
+      "expectedFirstTool": "evaluate_dispatch_candidates",
+      "expectedConditions": {}
+    },
+    {
+      "id": "a06",
+      "message": "토요일 기관 사례를 검토해 주세요.",
+      "context": {
+        "routeId": "233000378",
+        "originSequence": 1,
+        "destinationSequence": 61
+      },
+      "expectedFirstTool": "review_cases",
+      "expectedConditions": {}
+    },
+    {
+      "id": "a07",
+      "message": "토요일 민원 분류를 부탁드립니다.",
+      "context": {
+        "routeId": "233000378",
+        "originSequence": 1,
+        "destinationSequence": 61
+      },
+      "expectedFirstTool": "review_cases",
+      "expectedConditions": {}
+    },
+    {
+      "id": "a08",
+      "message": "토요일 거리 가중 우선순위를 알려 주세요.",
+      "context": {
+        "routeId": "233000378",
+        "originSequence": 1,
+        "destinationSequence": 61
+      },
+      "expectedFirstTool": "review_cases",
+      "expectedConditions": {}
+    },
+    {
+      "id": "a09",
+      "message": "토요일 사례 검토 보고서를 작성해 주세요.",
+      "context": {
+        "routeId": "233000378",
+        "originSequence": 1,
+        "destinationSequence": 61
+      },
+      "expectedFirstTool": "review_cases",
+      "expectedConditions": {}
+    },
+    {
+      "id": "a10",
+      "message": "토요일 기관 검토를 해 주세요.",
+      "context": {
+        "routeId": "233000378",
+        "originSequence": 1,
+        "destinationSequence": 61
+      },
+      "expectedFirstTool": "review_cases",
+      "expectedConditions": {}
+    }
+  ]
+}

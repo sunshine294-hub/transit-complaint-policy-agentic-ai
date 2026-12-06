@@ -1,0 +1,22 @@
+# /etc/systemd/system/manse.service — 만세구 취약지도 서버(클라우드 VM)
+[Unit]
+Description=Manse vulnerability map server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=manse
+Group=manse
+WorkingDirectory=/opt/manse
+EnvironmentFile=/etc/manse.env
+# 공공데이터·Gemini·VWorld 키는 로컬 PC의 .env를 /opt/manse/.env로 옮겨 둔다(없으면 그 기능만 꺼짐)
+EnvironmentFile=-/opt/manse/.env
+ExecStart=/usr/bin/node dashboard/service/server.cjs
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

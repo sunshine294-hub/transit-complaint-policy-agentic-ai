@@ -1,0 +1,8 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path');
+async function main(){const port=Number(process.env.MANSE_PORT)||8771,base='http://127.0.0.1:'+port;let caseId;const steps=[];async function call(body){const res=await fetch(base+'/api/agent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,caseId})});const r=await res.json();if(!res.ok)throw Error('HTTP '+res.status);caseId=r.caseId;steps.push({request:body,response:r});return r;}
+await call({action:'analyze_h404_journey',args:{dayType:'saturday',originSequence:1,destinationSequence:61,targetTime:'14:50',simulated:true},message:'토요일 종점 간 14시 50분 목표 도착 모의 사례'});
+await call({action:'evaluate_dispatch_candidates',args:{dayType:'saturday',fleet:5},message:'같은 사례의 기관 배차 개선·악화·제약 검토'});
+const fictional=await call({action:'compare_fictional_corridor',args:{changes:{vehicles:5}},message:'보조 시연: 가상 차량 5대'});const runId=fictional.results.find(x=>x.tool==='compare_fictional_corridor')?.runId;if(runId)await call({action:'prepare_3d_view',args:{runId},message:'검증된 가상 시나리오 3D 적용 준비'});
+const file=path.join(__dirname,'agent/evaluation/demo-session.json');fs.writeFileSync(file,JSON.stringify({createdAt:new Date().toISOString(),synthetic:true,caseId,steps},null,2));console.log(JSON.stringify({caseId,steps:steps.map(x=>({status:x.response.status,tools:x.response.results.map(y=>({tool:y.tool,runId:y.runId}))})),view:runId?base+'/vulnerability_map/town3d/index.html?agentRun='+runId:null,file},null,2));}
+main().catch(()=>{console.error('로컬 서비스 실행과 포트/실행 모드를 확인해 주세요.');process.exitCode=1;});

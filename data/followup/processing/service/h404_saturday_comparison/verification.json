@@ -1,0 +1,96 @@
+{
+  "selection_date": "2026-11-14",
+  "evaluation_date": "2026-11-21",
+  "rest_minutes": {
+    "to_suwon": 15,
+    "to_bio": 2
+  },
+  "examined_candidates": 4491,
+  "passed_selection_constraints": 2627,
+  "evening_protection_examined": 2313,
+  "evening_protection_passed": 1211,
+  "five_vehicle_search": [
+    {
+      "profiles": [
+        "median",
+        "p85"
+      ],
+      "clock_step_minutes": 5,
+      "initial_bio": 2,
+      "initial_suwon": 3,
+      "solver_status": 2,
+      "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+    },
+    {
+      "profiles": [
+        "median",
+        "p85"
+      ],
+      "clock_step_minutes": 5,
+      "initial_bio": 3,
+      "initial_suwon": 2,
+      "solver_status": 2,
+      "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+    },
+    {
+      "profiles": [
+        "median",
+        "p85"
+      ],
+      "clock_step_minutes": 1,
+      "initial_bio": 2,
+      "initial_suwon": 3,
+      "solver_status": 2,
+      "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+    },
+    {
+      "profiles": [
+        "median",
+        "p85"
+      ],
+      "clock_step_minutes": 1,
+      "initial_bio": 3,
+      "initial_suwon": 2,
+      "solver_status": 2,
+      "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+    },
+    {
+      "profiles": [
+        "median"
+      ],
+      "clock_step_minutes": 5,
+      "initial_bio": 2,
+      "initial_suwon": 3,
+      "solver_status": 2,
+      "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+    },
+    {
+      "profiles": [
+        "median"
+      ],
+      "clock_step_minutes": 5,
+      "initial_bio": 3,
+      "initial_suwon": 2,
+      "solver_status": 0,
+      "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "edited_departures": 2,
+      "total_shift_minutes": 20
+    }
+  ],
+  "observed_gbis_vehicle_ids": {
+    "2026-11-14": 5,
+    "2026-11-21": 5
+  },
+  "source_sha256": {
+    "h404_published_terminal_departures_20261101.csv": "92da9119f32852ff52fd1403ef7453b1c15eec477f5b499ecef4da8f5f0ec309",
+    "gbis_h404_2026-11-08_to_2026-11-24.csv": "b14e1fcd73da07258d94dac510dfa69564dae4a5f10b333f28c1984a58acdf39",
+    "gbis_connections_2026-11-08_to_2026-11-24.csv": "71483d2991d3e988c9d7014b147d8c0c60a726b7eca6ad3a9fe59d681b720fa7"
+  },
+  "output_sha256": {
+    "departure_plans.csv": "3a3b77e22470a5a235116684b475df21495a5c36fa174ab9473ca9ff5c86a3e1",
+    "wait_comparison.csv": "002c37cbb7739414182dc09c82089e510b1e1f308391ab4529e69e661110cd5c",
+    "fleet_and_connections.csv": "1f6670eb6ebffbff0125aea51dca99a663dfda37b7263847145b86446b80b0ca",
+    "vehicle_blocks.csv": "08e3e026c739ace565430ad1e7a33a92dbf03e57f655d418e262d575171b06cc",
+    "runtime_inputs.csv": "bcd5e99fe58e0fbbab0b700047a92e690ec47348548bdf377f82c8b8fda2af59"
+  }
+}

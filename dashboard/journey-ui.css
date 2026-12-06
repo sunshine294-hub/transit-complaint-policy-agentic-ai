@@ -1,0 +1,17 @@
+.jp-layout { display: grid; grid-template-columns: minmax(300px, .9fr) minmax(0, 1.1fr); gap: 1rem; margin-top: 1rem; align-items: start; }
+#journey-planner .eyebrow { color: var(--blue); }
+#jp-location-status { margin-top: .65rem; }
+#jp-map { display: block; width: 100%; height: auto; min-height: 200px; border-radius: 9px; background: #edf4fa; margin: .8rem 0; }
+#jp-map text { font: 13px "Malgun Gothic", sans-serif; fill: #193553; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.jp-result-card { margin-top: 1rem; }
+.jp-path { padding: 1rem 0; border-top: 1px solid var(--line); }
+.jp-path:first-child { border-top: 0; }
+.jp-path > * + *, #jp-comparison > * + *, #jp-results > * + *, #jp-nearby > * + * { margin-top: .65rem; }
+.jp-path ol { padding-left: 1.5rem; margin-bottom: 0; }
+.jp-path li + li { margin-top: .45rem; }
+.jp-metrics { display: flex; flex-wrap: wrap; gap: .5rem 1.15rem; font-size: .9rem; }
+#jp-context { margin-bottom: .75rem; }
+#jp-nearby details { margin-top: .6rem; }
+#jp-gaps ul { margin-bottom: 0; padding-left: 1.3rem; }
+@media (max-width: 1000px) { .top-inner { flex-wrap: wrap; padding-block: .75rem; } nav { flex-wrap: wrap; gap: .5rem 1rem; } nav a { min-height: 35px; } }
+@media (max-width: 760px) { .jp-layout { grid-template-columns: 1fr; } #jp-map { min-height: 180px; } }

@@ -1,0 +1,2183 @@
+{
+  "createdAt": "2026-11-27T02:12:10.432Z",
+  "synthetic": true,
+  "caseId": "case_1029e6b7-e965-4d88-969d-6c5d1e623e15",
+  "steps": [
+    {
+      "request": {
+        "action": "analyze_h404_journey",
+        "args": {
+          "dayType": "saturday",
+          "originSequence": 1,
+          "destinationSequence": 61,
+          "targetTime": "14:50",
+          "simulated": true
+        },
+        "message": "토요일 종점 간 14시 50분 목표 도착 모의 사례"
+      },
+      "response": {
+        "caseId": "case_1029e6b7-e965-4d88-969d-6c5d1e623e15",
+        "status": "complete",
+        "conditions": {
+          "dayType": "saturday",
+          "targetTime": "14:50"
+        },
+        "questions": [],
+        "diagnosis": {
+          "status": "ready",
+          "missing": [],
+          "issues": [],
+          "suggestedIssues": [],
+          "reasons": [
+            "2026-08-01 적용 바이오밸리 게시 첫차/막차는 05:00/22:40입니다.",
+            "토요일 모형은 종점 간 중앙 운행시간으로 도착 시각을 계산합니다. 개인 입석 시간과 배차 대안의 실제 운행 가능 여부는 추가로 확인해야 합니다."
+          ],
+          "model": {
+            "baseline": {
+              "departure": "12:00",
+              "arrival": "13:21",
+              "earlyMinutes": 88.7,
+              "lateMinutes": 0,
+              "earlyWeightedMinutes": 44.35,
+              "arrivalWeightedMinutes": 44.35,
+              "standingMinutes": null,
+              "totalIndex": null,
+              "strictTargetMet": true
+            },
+            "candidate": {
+              "departure": "12:30",
+              "arrival": "13:51",
+              "earlyMinutes": 58.7,
+              "lateMinutes": 0,
+              "earlyWeightedMinutes": 29.35,
+              "arrivalWeightedMinutes": 29.35,
+              "standingMinutes": null,
+              "totalIndex": null,
+              "strictTargetMet": true
+            },
+            "source": "../data/capstone/06_분석/04_H404_시간표재배치_시뮬레이션(최종)/문서/H404_토요일_시뮬레이터.html"
+          },
+          "posted": {
+            "name": "바이오밸리",
+            "prior": null,
+            "next": null,
+            "gapMinutes": null,
+            "departureCount": 22,
+            "first": "05:00",
+            "last": "22:40",
+            "validFrom": "2026-08-01",
+            "url": "https://www.hu.or.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1041&q_bbscttSn=20260929153212755"
+          },
+          "onboard": null,
+          "personal": null,
+          "draft": "발표용 모의 민원 초안\n\n제목: H404 토요일 이용 불편 확인 및 개선 요청\n\n안녕하세요.\nH404 토요일 바이오단지종점 → 수원역환승센터(6승강장) 구간의 운행을 확인해 주시기 바랍니다.\n목표 도착 시각 14:50입니다.\n[실제 이용 일자, 상황과 발생한 불편을 확인 후 적어 주세요.]\n참고로 캡스톤 토요일 모형의 조기 도착 시간은 기준안 89분, 재배치안 S4 59분입니다.\n해당 시간대의 실제 운행 기록을 확인하고, 이용 불편을 줄일 수 있는 조치와 그 검토 결과를 알려 주시면 감사하겠습니다."
+        },
+        "results": [
+          {
+            "tool": "analyze_h404_journey",
+            "runId": "run_33213cc6-fa02-4898-a347-2be2e4d590f7",
+            "status": "complete",
+            "data": {
+              "conditions": {
+                "routeId": "233000378",
+                "dayType": "saturday",
+                "originSequence": 1,
+                "destinationSequence": 61,
+                "origin": "바이오단지종점",
+                "destination": "수원역환승센터(6승강장)",
+                "direction": "up",
+                "targetTime": "14:50",
+                "departureTime": null
+              },
+              "diagnosis": {
+                "status": "ready",
+                "missing": [],
+                "issues": [],
+                "suggestedIssues": [],
+                "reasons": [
+                  "2026-08-01 적용 바이오밸리 게시 첫차/막차는 05:00/22:40입니다.",
+                  "토요일 모형은 종점 간 중앙 운행시간으로 도착 시각을 계산합니다. 개인 입석 시간과 배차 대안의 실제 운행 가능 여부는 추가로 확인해야 합니다."
+                ],
+                "model": {
+                  "baseline": {
+                    "departure": "12:00",
+                    "arrival": "13:21",
+                    "earlyMinutes": 88.7,
+                    "lateMinutes": 0,
+                    "earlyWeightedMinutes": 44.35,
+                    "arrivalWeightedMinutes": 44.35,
+                    "standingMinutes": null,
+                    "totalIndex": null,
+                    "strictTargetMet": true
+                  },
+                  "candidate": {
+                    "departure": "12:30",
+                    "arrival": "13:51",
+                    "earlyMinutes": 58.7,
+                    "lateMinutes": 0,
+                    "earlyWeightedMinutes": 29.35,
+                    "arrivalWeightedMinutes": 29.35,
+                    "standingMinutes": null,
+                    "totalIndex": null,
+                    "strictTargetMet": true
+                  },
+                  "source": "../data/capstone/06_분석/04_H404_시간표재배치_시뮬레이션(최종)/문서/H404_토요일_시뮬레이터.html"
+                },
+                "posted": {
+                  "name": "바이오밸리",
+                  "prior": null,
+                  "next": null,
+                  "gapMinutes": null,
+                  "departureCount": 22,
+                  "first": "05:00",
+                  "last": "22:40",
+                  "validFrom": "2026-08-01",
+                  "url": "https://www.hu.or.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1041&q_bbscttSn=20260929153212755"
+                },
+                "onboard": null,
+                "personal": null,
+                "draft": "발표용 모의 민원 초안\n\n제목: H404 토요일 이용 불편 확인 및 개선 요청\n\n안녕하세요.\nH404 토요일 바이오단지종점 → 수원역환승센터(6승강장) 구간의 운행을 확인해 주시기 바랍니다.\n목표 도착 시각 14:50입니다.\n[실제 이용 일자, 상황과 발생한 불편을 확인 후 적어 주세요.]\n참고로 캡스톤 토요일 모형의 조기 도착 시간은 기준안 89분, 재배치안 S4 59분입니다.\n해당 시간대의 실제 운행 기록을 확인하고, 이용 불편을 줄일 수 있는 조치와 그 검토 결과를 알려 주시면 감사하겠습니다."
+              },
+              "comparison": null,
+              "draft": "발표용 모의 민원 초안\n\n제목: H404 토요일 이용 불편 확인 및 개선 요청\n\n안녕하세요.\nH404 토요일 바이오단지종점 → 수원역환승센터(6승강장) 구간의 운행을 확인해 주시기 바랍니다.\n목표 도착 시각 14:50입니다.\n[실제 이용 일자, 상황과 발생한 불편을 확인 후 적어 주세요.]\n참고로 캡스톤 토요일 모형의 조기 도착 시간은 기준안 89분, 재배치안 S4 59분입니다.\n해당 시간대의 실제 운행 기록을 확인하고, 이용 불편을 줄일 수 있는 조치와 그 검토 결과를 알려 주시면 감사하겠습니다.",
+              "modelAssessment": "verified_saturday_terminal",
+              "questions": []
+            },
+            "sources": [
+              {
+                "file": "dashboard/h404-data.js",
+                "kind": "snapshot",
+                "sha256": "d1df71a0348bb73bea3b142f749ca94d57344eb0cdbf5594d2f6f1cf1298c0c9"
+              },
+              {
+                "file": "../data/transit/schedules/h404_published_terminal_departures_20260801.csv",
+                "kind": "published",
+                "url": "https://www.hu.or.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1041&q_bbscttSn=20260929153212755",
+                "validFrom": "2026-08-01"
+              },
+              {
+                "file": "dashboard/analysis.js",
+                "kind": "engine",
+                "sha256": "d6c98fbba80e780be5a378480612f7f2b4b666cc4f0f1300ca73b2debe6859ea"
+              },
+              {
+                "file": "dashboard/mobility.js",
+                "kind": "engine",
+                "sha256": "80359cb60f4337c640db7e76fc23cd4e966c76394fd42529422d20a849fd3be7"
+              }
+            ],
+            "dataVersion": "d1df71a0348bb73bea3b142f749ca94d57344eb0cdbf5594d2f6f1cf1298c0c9",
+            "modelVersion": "agent-analysis-1:06756a35be24",
+            "scope": {
+              "routeId": "233000378",
+              "route": "H404",
+              "unit": "분",
+              "aggregation": "종점 간 또는 명시된 원자료 집계",
+              "kind": "published/aggregate/model",
+              "dayType": "saturday",
+              "direction": "up",
+              "originSequence": 1,
+              "destinationSequence": 61,
+              "period": "2026-08-01"
+            },
+            "assumptions": [
+              "토요일 종점 간 중앙 운행시간 모형만 정밀 비교합니다.",
+              "개인 입석 시간은 사용자 입력이며 특정 편 관측으로 취급하지 않습니다."
+            ],
+            "warnings": [
+              "2026-08-01 적용 바이오밸리 게시 첫차/막차는 05:00/22:40입니다.",
+              "토요일 모형은 종점 간 중앙 운행시간으로 도착 시각을 계산합니다. 개인 입석 시간과 배차 대안의 실제 운행 가능 여부는 추가로 확인해야 합니다.",
+              "게시 시간표와 캡스톤 모형은 서로 다른 적용 자료입니다. 개인 대기시간과 게시 배차간격을 구분합니다."
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "label": "기준안 조기 도착",
+            "value": 88.7,
+            "unit": "분",
+            "runId": "run_33213cc6-fa02-4898-a347-2be2e4d590f7",
+            "path": "data.diagnosis.model.baseline.earlyMinutes"
+          },
+          {
+            "label": "기준안 지각",
+            "value": 0,
+            "unit": "분",
+            "runId": "run_33213cc6-fa02-4898-a347-2be2e4d590f7",
+            "path": "data.diagnosis.model.baseline.lateMinutes"
+          },
+          {
+            "label": "재배치안 조기 도착",
+            "value": 58.7,
+            "unit": "분",
+            "runId": "run_33213cc6-fa02-4898-a347-2be2e4d590f7",
+            "path": "data.diagnosis.model.candidate.earlyMinutes"
+          },
+          {
+            "label": "재배치안 지각",
+            "value": 0,
+            "unit": "분",
+            "runId": "run_33213cc6-fa02-4898-a347-2be2e4d590f7",
+            "path": "data.diagnosis.model.candidate.lateMinutes"
+          }
+        ],
+        "alternatives": [],
+        "evidence": [
+          {
+            "runId": "run_33213cc6-fa02-4898-a347-2be2e4d590f7",
+            "source": {
+              "file": "dashboard/h404-data.js",
+              "kind": "snapshot",
+              "sha256": "d1df71a0348bb73bea3b142f749ca94d57344eb0cdbf5594d2f6f1cf1298c0c9"
+            },
+            "scope": {
+              "routeId": "233000378",
+              "route": "H404",
+              "unit": "분",
+              "aggregation": "종점 간 또는 명시된 원자료 집계",
+              "kind": "published/aggregate/model",
+              "dayType": "saturday",
+              "direction": "up",
+              "originSequence": 1,
+              "destinationSequence": 61,
+              "period": "2026-08-01"
+            }
+          },
+          {
+            "runId": "run_33213cc6-fa02-4898-a347-2be2e4d590f7",
+            "source": {
+              "file": "../data/transit/schedules/h404_published_terminal_departures_20260801.csv",
+              "kind": "published",
+              "url": "https://www.hu.or.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1041&q_bbscttSn=20260929153212755",
+              "validFrom": "2026-08-01"
+            },
+            "scope": {
+              "routeId": "233000378",
+              "route": "H404",
+              "unit": "분",
+              "aggregation": "종점 간 또는 명시된 원자료 집계",
+              "kind": "published/aggregate/model",
+              "dayType": "saturday",
+              "direction": "up",
+              "originSequence": 1,
+              "destinationSequence": 61,
+              "period": "2026-08-01"
+            }
+          },
+          {
+            "runId": "run_33213cc6-fa02-4898-a347-2be2e4d590f7",
+            "source": {
+              "file": "dashboard/analysis.js",
+              "kind": "engine",
+              "sha256": "d6c98fbba80e780be5a378480612f7f2b4b666cc4f0f1300ca73b2debe6859ea"
+            },
+            "scope": {
+              "routeId": "233000378",
+              "route": "H404",
+              "unit": "분",
+              "aggregation": "종점 간 또는 명시된 원자료 집계",
+              "kind": "published/aggregate/model",
+              "dayType": "saturday",
+              "direction": "up",
+              "originSequence": 1,
+              "destinationSequence": 61,
+              "period": "2026-08-01"
+            }
+          },
+          {
+            "runId": "run_33213cc6-fa02-4898-a347-2be2e4d590f7",
+            "source": {
+              "file": "dashboard/mobility.js",
+              "kind": "engine",
+              "sha256": "80359cb60f4337c640db7e76fc23cd4e966c76394fd42529422d20a849fd3be7"
+            },
+            "scope": {
+              "routeId": "233000378",
+              "route": "H404",
+              "unit": "분",
+              "aggregation": "종점 간 또는 명시된 원자료 집계",
+              "kind": "published/aggregate/model",
+              "dayType": "saturday",
+              "direction": "up",
+              "originSequence": 1,
+              "destinationSequence": 61,
+              "period": "2026-08-01"
+            }
+          }
+        ],
+        "unknowns": [
+          "외부 모델 키가 없어 규칙 기반 도구 선택으로 처리했습니다. 실제 AI 호출은 미검증입니다."
+        ],
+        "viewCommands": [],
+        "draft": "발표용 모의 민원 초안\n\n제목: H404 토요일 이용 불편 확인 및 개선 요청\n\n안녕하세요.\nH404 토요일 바이오단지종점 → 수원역환승센터(6승강장) 구간의 운행을 확인해 주시기 바랍니다.\n목표 도착 시각 14:50입니다.\n[실제 이용 일자, 상황과 발생한 불편을 확인 후 적어 주세요.]\n참고로 캡스톤 토요일 모형의 조기 도착 시간은 기준안 89분, 재배치안 S4 59분입니다.\n해당 시간대의 실제 운행 기록을 확인하고, 이용 불편을 줄일 수 있는 조치와 그 검토 결과를 알려 주시면 감사하겠습니다.",
+        "report": null,
+        "execution": {
+          "promptVersion": "h404-orchestrator-1.0",
+          "contractVersion": "h404-agent-contract-1.0",
+          "model": "gemini-3.5-flash-lite",
+          "providerUsed": false,
+          "modelRounds": 0,
+          "toolCount": 1,
+          "modelToolCount": 0,
+          "modelToolRunIds": [],
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "thoughtTokens": 0,
+          "toolUseTokens": 0,
+          "usageComplete": true,
+          "usageStatus": "reported",
+          "unmeasuredCostUsd": 0,
+          "estimatedCostUsd": 0,
+          "latencyMs": 9,
+          "modelError": null,
+          "mode": "local_demo",
+          "rawTextStored": false,
+          "redactedStatementStored": true,
+          "originalTextSentToModel": false,
+          "limits": {
+            "tools": 6,
+            "modelRounds": 3,
+            "candidates": 20,
+            "requestMs": 15000,
+            "budgetUsd": 5,
+            "inputRate": 0.3,
+            "outputRate": 2.5,
+            "maxOutputTokens": 2048
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "action": "evaluate_dispatch_candidates",
+        "args": {
+          "dayType": "saturday",
+          "fleet": 5
+        },
+        "message": "같은 사례의 기관 배차 개선·악화·제약 검토"
+      },
+      "response": {
+        "caseId": "case_1029e6b7-e965-4d88-969d-6c5d1e623e15",
+        "status": "complete",
+        "conditions": {
+          "dayType": "saturday",
+          "targetTime": "14:50"
+        },
+        "questions": [],
+        "diagnosis": "서버가 계산하고 검증한 도구 결과와 근거를 확인해 주세요.",
+        "results": [
+          {
+            "tool": "evaluate_dispatch_candidates",
+            "runId": "run_38dc4278-b8e6-4e49-87d0-d50d7db77673",
+            "status": "complete",
+            "data": {
+              "candidates": [
+                {
+                  "index": 0,
+                  "input": {
+                    "baseId": "S0",
+                    "fleet": 5,
+                    "targetHour": 14
+                  },
+                  "result": {
+                    "status": "ready",
+                    "baseId": "S0",
+                    "fleet": 5,
+                    "baseline": {
+                      "id": "S0",
+                      "total": 35.02870640823623,
+                      "early": 14.875426111512098,
+                      "late": 11.0617105712509,
+                      "stand": 9.091569725473237,
+                      "passengers": 1681.9579999999994,
+                      "left": 118.83132500000016,
+                      "up": [
+                        "05:00",
+                        "05:40",
+                        "06:20",
+                        "07:10",
+                        "08:00",
+                        "09:00",
+                        "09:50",
+                        "10:30",
+                        "11:20",
+                        "12:00",
+                        "13:30",
+                        "15:00",
+                        "16:20",
+                        "17:20",
+                        "18:00",
+                        "18:30",
+                        "19:10",
+                        "20:00",
+                        "21:10",
+                        "21:30",
+                        "22:00",
+                        "22:40"
+                      ],
+                      "dn": [
+                        "05:00",
+                        "05:40",
+                        "06:27",
+                        "07:07",
+                        "07:50",
+                        "08:42",
+                        "09:29",
+                        "10:29",
+                        "11:19",
+                        "11:56",
+                        "12:46",
+                        "13:23",
+                        "14:53",
+                        "16:26",
+                        "17:52",
+                        "18:56",
+                        "19:36",
+                        "20:06",
+                        "20:40",
+                        "21:24",
+                        "22:26",
+                        "22:46"
+                      ],
+                      "upGap": {
+                        "min": 20,
+                        "max": 90
+                      },
+                      "dnGap": {
+                        "min": 20,
+                        "max": 93
+                      },
+                      "hours": [
+                        {
+                          "hour": 4,
+                          "passengers": 16.203000000000024,
+                          "early": 0,
+                          "late": 502.92330000000004,
+                          "stand": 0
+                        },
+                        {
+                          "hour": 5,
+                          "passengers": 42.48899999999998,
+                          "early": 686.9055000000001,
+                          "late": 0,
+                          "stand": 0
+                        },
+                        {
+                          "hour": 6,
+                          "passengers": 62.636999999999915,
+                          "early": 1460.6319999999998,
+                          "late": 0,
+                          "stand": 0
+                        },
+                        {
+                          "hour": 7,
+                          "passengers": 79.769,
+                          "early": 1757.7989566666654,
+                          "late": 0,
+                          "stand": 1.656830153385961
+                        },
+                        {
+                          "hour": 8,
+                          "passengers": 94.00500000000018,
+                          "early": 2597.015250000001,
+                          "late": 0,
+                          "stand": 55.999932471614905
+                        },
+                        {
+                          "hour": 9,
+                          "passengers": 103.1999999999999,
+                          "early": 2358.5315499999997,
+                          "late": 0,
+                          "stand": 52.84721954736489
+                        },
+                        {
+                          "hour": 10,
+                          "passengers": 111.59000000000015,
+                          "early": 2620.5341200000007,
+                          "late": 0,
+                          "stand": 167.25196693408884
+                        },
+                        {
+                          "hour": 11,
+                          "passengers": 117.01999999999958,
+                          "early": 2845.1793199999956,
+                          "late": 26.849046642740262,
+                          "stand": 157.80108876829556
+                        },
+                        {
+                          "hour": 12,
+                          "passengers": 119.25600000000004,
+                          "early": 3152.8046399999985,
+                          "late": 561.0910044521157,
+                          "stand": 909.2017990187167
+                        },
+                        {
+                          "hour": 13,
+                          "passengers": 126.10299999999967,
+                          "early": 4331.2078599999995,
+                          "late": 927.2520625593473,
+                          "stand": 1115.6853596937199
+                        },
+                        {
+                          "hour": 14,
+                          "passengers": 130.96200000000033,
+                          "early": 7595.156400000001,
+                          "late": 1375.0189050957983,
+                          "stand": 1283.196486958009
+                        },
+                        {
+                          "hour": 15,
+                          "passengers": 137.8589999999995,
+                          "early": 4507.098000000001,
+                          "late": 2234.2447924501203,
+                          "stand": 1390.2545118086116
+                        },
+                        {
+                          "hour": 16,
+                          "passengers": 136.95900000000015,
+                          "early": 5598.174820000002,
+                          "late": 2227.061577432705,
+                          "stand": 1679.3835916170035
+                        },
+                        {
+                          "hour": 17,
+                          "passengers": 127.01999999999967,
+                          "early": 4841.0534000000025,
+                          "late": 1448.2256058671812,
+                          "stand": 2305.992866987522
+                        },
+                        {
+                          "hour": 18,
+                          "passengers": 90.90500000000024,
+                          "early": 1903.6672999999957,
+                          "late": 0,
+                          "stand": 875.263269125005
+                        },
+                        {
+                          "hour": 19,
+                          "passengers": 73.986,
+                          "early": 1371.9488200000012,
+                          "late": 0,
+                          "stand": 0
+                        },
+                        {
+                          "hour": 20,
+                          "passengers": 60.00399999999996,
+                          "early": 1364.8637500000002,
+                          "late": 0,
+                          "stand": 0
+                        },
+                        {
+                          "hour": 21,
+                          "passengers": 38.75300000000007,
+                          "early": 766.0266899999997,
+                          "late": 0,
+                          "stand": 0
+                        },
+                        {
+                          "hour": 22,
+                          "passengers": 12.936999999999982,
+                          "early": 267.2948266666665,
+                          "late": 0,
+                          "stand": 0
+                        },
+                        {
+                          "hour": 23,
+                          "passengers": 0.3010000000000007,
+                          "early": 13.790700000000014,
+                          "late": 0,
+                          "stand": 0
+                        }
+                      ]
+                    },
+                    "candidate": {
+                      "id": "편집안",
+                      "total": 35.02870640823623,
+                      "early": 14.875426111512098,
+                      "late": 11.0617105712509,
+                      "stand": 9.091569725473237,
+                      "passengers": 1681.9579999999994,
+                      "left": 118.83132500000016,
+                      "up": [
+                        "05:00",
+                        "05:40",
+                        "06:20",
+                        "07:10",
+                        "08:00",
+                        "09:00",
+                        "09:50",
+                        "10:30",
+                        "11:20",
+                        "12:00",
+                        "13:30",
+                        "15:00",
+                        "16:20",
+                        "17:20",
+                        "18:00",
+                        "18:30",
+                        "19:10",
+                        "20:00",
+                        "21:10",
+                        "21:30",
+                        "22:00",
+                        "22:40"
+                      ],
+                      "dn": [
+                        "05:00",
+                        "05:40",
+                        "06:27",
+                        "07:07",
+                        "07:50",
+                        "08:42",
+                        "09:29",
+                        "10:29",
+                        "11:19",
+                        "11:56",
+                        "12:46",
+                        "13:23",
+                        "14:53",
+                        "16:26",
+                        "17:52",
+                        "18:56",
+                        "19:36",
+                        "20:06",
+                        "20:40",
+                        "21:24",
+                        "22:26",
+                        "22:46"
+                      ],
+                      "upGap": {
+                        "min": 20,
+                        "max": 90
+                      },
+                      "dnGap": {
+                        "min": 20,
+                        "max": 93
+                      },
+                      "hours": [
+                        {
+                          "hour": 4,
+                          "passengers": 16.203000000000024,
+                          "early": 0,
+                          "late": 502.92330000000004,
+                          "stand": 0
+                        },
+                        {
+                          "hour": 5,
+                          "passengers": 42.48899999999998,
+                          "early": 686.9055000000001,
+                          "late": 0,
+                          "stand": 0
+                        },
+                        {
+                          "hour": 6,
+                          "passengers": 62.636999999999915,
+                          "early": 1460.6319999999998,
+                          "late": 0,
+                          "stand": 0
+                        },
+                        {
+                          "hour": 7,
+                          "passengers": 79.769,
+                          "early": 1757.7989566666654,
+                          "late": 0,
+                          "stand": 1.656830153385961
+                        },
+                        {
+                          "hour": 8,
+                          "passengers": 94.00500000000018,
+                          "early": 2597.015250000001,
+                          "late": 0,
+                          "stand": 55.999932471614905
+                        },
+                        {
+                          "hour": 9,
+                          "passengers": 103.1999999999999,
+                          "early": 2358.5315499999997,
+                          "late": 0,
+                          "stand": 52.84721954736489
+                        },
+                        {
+                          "hour": 10,
+                          "passengers": 111.59000000000015,
+                          "early": 2620.5341200000007,
+                          "late": 0,
+                          "stand": 167.25196693408884
+                        },
+                        {
+                          "hour": 11,
+                          "passengers": 117.01999999999958,
+                          "early": 2845.1793199999956,
+                          "late": 26.849046642740262,
+                          "stand": 157.80108876829556
+                        },
+                        {
+                          "hour": 12,
+                          "passengers": 119.25600000000004,
+                          "early": 3152.8046399999985,
+                          "late": 561.0910044521157,
+                          "stand": 909.2017990187167
+                        },
+                        {
+                          "hour": 13,
+                          "passengers": 126.10299999999967,
+                          "early": 4331.2078599999995,
+                          "late": 927.2520625593473,
+                          "stand": 1115.6853596937199
+                        },
+                        {
+                          "hour": 14,
+                          "passengers": 130.96200000000033,
+                          "early": 7595.156400000001,
+                          "late": 1375.0189050957983,
+                          "stand": 1283.196486958009
+                        },
+                        {
+                          "hour": 15,
+                          "passengers": 137.8589999999995,
+                          "early": 4507.098000000001,
+                          "late": 2234.2447924501203,
+                          "stand": 1390.2545118086116
+                        },
+                        {
+                          "hour": 16,
+                          "passengers": 136.95900000000015,
+                          "early": 5598.174820000002,
+                          "late": 2227.061577432705,
+                          "stand": 1679.3835916170035
+                        },
+                        {
+                          "hour": 17,
+                          "passengers": 127.01999999999967,
+                          "early": 4841.0534000000025,
+                          "late": 1448.2256058671812,
+                          "stand": 2305.992866987522
+                        },
+                        {
+                          "hour": 18,
+                          "passengers": 90.90500000000024,
+                          "early": 1903.6672999999957,
+                          "late": 0,
+                          "stand": 875.263269125005
+                        },
+                        {
+                          "hour": 19,
+                          "passengers": 73.986,
+                          "early": 1371.9488200000012,
+                          "late": 0,
+                          "stand": 0
+                        },
+                        {
+                          "hour": 20,
+                          "passengers": 60.00399999999996,
+                          "early": 1364.8637500000002,
+                          "late": 0,
+                          "stand": 0
+                        },
+                        {
+                          "hour": 21,
+                          "passengers": 38.75300000000007,
+                          "early": 766.0266899999997,
+                          "late": 0,
+                          "stand": 0
+                        },
+                        {
+                          "hour": 22,
+                          "passengers": 12.936999999999982,
+                          "early": 267.2948266666665,
+                          "late": 0,
+                          "stand": 0
+                        },
+                        {
+                          "hour": 23,
+                          "passengers": 0.3010000000000007,
+                          "early": 13.790700000000014,
+                          "late": 0,
+                          "stand": 0
+                        }
+                      ]
+                    },
+                    "bands": [
+                      {
+                        "id": "dawn",
+                        "start": 4,
+                        "end": 5,
+                        "label": "04–05시",
+                        "baseline": 62.077800407331885,
+                        "candidate": 62.077800407331885,
+                        "passengers": 16.203000000000024,
+                        "delta": 0
+                      },
+                      {
+                        "id": "morning",
+                        "start": 5,
+                        "end": 9,
+                        "label": "05–09시",
+                        "baseline": 11.973433847793416,
+                        "candidate": 11.973433847793416,
+                        "passengers": 278.9000000000001,
+                        "delta": 0
+                      },
+                      {
+                        "id": "midday",
+                        "start": 9,
+                        "end": 12,
+                        "label": "09–12시",
+                        "baseline": 13.694608388588652,
+                        "candidate": 13.694608388588652,
+                        "passengers": 331.8099999999996,
+                        "delta": 0
+                      },
+                      {
+                        "id": "afternoon",
+                        "start": 12,
+                        "end": 18,
+                        "label": "12–18시",
+                        "baseline": 58.91420496109723,
+                        "candidate": 58.91420496109723,
+                        "passengers": 778.1589999999993,
+                        "delta": 0
+                      },
+                      {
+                        "id": "evening",
+                        "start": 18,
+                        "end": 23,
+                        "label": "18–23시",
+                        "baseline": 15.098626082739795,
+                        "candidate": 15.098626082739795,
+                        "passengers": 276.5850000000002,
+                        "delta": 0
+                      },
+                      {
+                        "id": "night",
+                        "start": 23,
+                        "end": 24,
+                        "label": "23–24시",
+                        "baseline": 22.908139534883688,
+                        "candidate": 22.908139534883688,
+                        "passengers": 0.3010000000000007,
+                        "delta": 0
+                      }
+                    ],
+                    "hourly": [
+                      {
+                        "id": "4",
+                        "start": 4,
+                        "end": 5,
+                        "label": "04–05시",
+                        "baseline": 62.077800407331885,
+                        "candidate": 62.077800407331885,
+                        "passengers": 16.203000000000024,
+                        "delta": 0,
+                        "hour": 4
+                      },
+                      {
+                        "id": "5",
+                        "start": 5,
+                        "end": 6,
+                        "label": "05–06시",
+                        "baseline": 8.083333333333337,
+                        "candidate": 8.083333333333337,
+                        "passengers": 42.48899999999998,
+                        "delta": 0,
+                        "hour": 5
+                      },
+                      {
+                        "id": "6",
+                        "start": 6,
+                        "end": 7,
+                        "label": "06–07시",
+                        "baseline": 11.659498379552037,
+                        "candidate": 11.659498379552037,
+                        "passengers": 62.636999999999915,
+                        "delta": 0,
+                        "hour": 6
+                      },
+                      {
+                        "id": "7",
+                        "start": 7,
+                        "end": 8,
+                        "label": "07–08시",
+                        "baseline": 11.049836759493202,
+                        "candidate": 11.049836759493202,
+                        "passengers": 79.769,
+                        "delta": 0,
+                        "hour": 7
+                      },
+                      {
+                        "id": "8",
+                        "start": 8,
+                        "end": 9,
+                        "label": "08–09시",
+                        "baseline": 14.724615942572933,
+                        "candidate": 14.724615942572933,
+                        "passengers": 94.00500000000018,
+                        "delta": 0,
+                        "hour": 8
+                      },
+                      {
+                        "id": "9",
+                        "start": 9,
+                        "end": 10,
+                        "label": "09–10시",
+                        "baseline": 12.210484698715788,
+                        "candidate": 12.210484698715788,
+                        "passengers": 103.1999999999999,
+                        "delta": 0,
+                        "hour": 9
+                      },
+                      {
+                        "id": "10",
+                        "start": 10,
+                        "end": 11,
+                        "label": "10–11시",
+                        "baseline": 14.03497239366569,
+                        "candidate": 14.03497239366569,
+                        "passengers": 111.59000000000015,
+                        "delta": 0,
+                        "hour": 10
+                      },
+                      {
+                        "id": "11",
+                        "start": 11,
+                        "end": 12,
+                        "label": "11–12시",
+                        "baseline": 14.678887532908705,
+                        "candidate": 14.678887532908705,
+                        "passengers": 117.01999999999958,
+                        "delta": 0,
+                        "hour": 11
+                      },
+                      {
+                        "id": "12",
+                        "start": 12,
+                        "end": 13,
+                        "label": "12–13시",
+                        "baseline": 34.29314316598633,
+                        "candidate": 34.29314316598633,
+                        "passengers": 119.25600000000004,
+                        "delta": 0,
+                        "hour": 12
+                      },
+                      {
+                        "id": "13",
+                        "start": 13,
+                        "end": 14,
+                        "label": "13–14시",
+                        "baseline": 45.41610156340532,
+                        "candidate": 45.41610156340532,
+                        "passengers": 126.10299999999967,
+                        "delta": 0,
+                        "hour": 13
+                      },
+                      {
+                        "id": "14",
+                        "start": 14,
+                        "end": 15,
+                        "label": "14–15시",
+                        "baseline": 64.9876043068778,
+                        "candidate": 64.9876043068778,
+                        "passengers": 130.96200000000033,
+                        "delta": 0,
+                        "hour": 14
+                      },
+                      {
+                        "id": "15",
+                        "start": 15,
+                        "end": 16,
+                        "label": "15–16시",
+                        "baseline": 64.18970098410296,
+                        "candidate": 64.18970098410296,
+                        "passengers": 137.8589999999995,
+                        "delta": 0,
+                        "hour": 15
+                      },
+                      {
+                        "id": "16",
+                        "start": 16,
+                        "end": 17,
+                        "label": "16–17시",
+                        "baseline": 71.71976620769293,
+                        "candidate": 71.71976620769293,
+                        "passengers": 136.95900000000015,
+                        "delta": 0,
+                        "hour": 16
+                      },
+                      {
+                        "id": "17",
+                        "start": 17,
+                        "end": 18,
+                        "label": "17–18시",
+                        "baseline": 69.63586048043848,
+                        "candidate": 69.63586048043848,
+                        "passengers": 127.01999999999967,
+                        "delta": 0,
+                        "hour": 17
+                      },
+                      {
+                        "id": "18",
+                        "start": 18,
+                        "end": 19,
+                        "label": "18–19시",
+                        "baseline": 25.201985058701386,
+                        "candidate": 25.201985058701386,
+                        "passengers": 90.90500000000024,
+                        "delta": 0,
+                        "hour": 18
+                      },
+                      {
+                        "id": "19",
+                        "start": 19,
+                        "end": 20,
+                        "label": "19–20시",
+                        "baseline": 9.271678560808809,
+                        "candidate": 9.271678560808809,
+                        "passengers": 73.986,
+                        "delta": 0,
+                        "hour": 19
+                      },
+                      {
+                        "id": "20",
+                        "start": 20,
+                        "end": 21,
+                        "label": "20–21시",
+                        "baseline": 11.373106376241592,
+                        "candidate": 11.373106376241592,
+                        "passengers": 60.00399999999996,
+                        "delta": 0,
+                        "hour": 20
+                      },
+                      {
+                        "id": "21",
+                        "start": 21,
+                        "end": 22,
+                        "label": "21–22시",
+                        "baseline": 9.883450184501823,
+                        "candidate": 9.883450184501823,
+                        "passengers": 38.75300000000007,
+                        "delta": 0,
+                        "hour": 21
+                      },
+                      {
+                        "id": "22",
+                        "start": 22,
+                        "end": 23,
+                        "label": "22–23시",
+                        "baseline": 10.330634098580308,
+                        "candidate": 10.330634098580308,
+                        "passengers": 12.936999999999982,
+                        "delta": 0,
+                        "hour": 22
+                      },
+                      {
+                        "id": "23",
+                        "start": 23,
+                        "end": 24,
+                        "label": "23–24시",
+                        "baseline": 22.908139534883688,
+                        "candidate": 22.908139534883688,
+                        "passengers": 0.3010000000000007,
+                        "delta": 0,
+                        "hour": 23
+                      }
+                    ],
+                    "departureChanges": {
+                      "up": {
+                        "removed": [],
+                        "added": []
+                      },
+                      "dn": {
+                        "removed": [],
+                        "added": []
+                      }
+                    },
+                    "targetBand": {
+                      "id": "afternoon",
+                      "start": 12,
+                      "end": 18,
+                      "label": "12–18시",
+                      "baseline": 58.91420496109723,
+                      "candidate": 58.91420496109723,
+                      "passengers": 778.1589999999993,
+                      "delta": 0
+                    },
+                    "constraints": [
+                      {
+                        "id": "trips",
+                        "label": "방향별 22회 유지",
+                        "status": "pass",
+                        "detail": "상행 22회 · 하행 22회"
+                      },
+                      {
+                        "id": "fixed",
+                        "label": "고정 출발 시각 유지",
+                        "status": "pass",
+                        "detail": "상행 05:00 · 22:00 · 22:40 · 하행 05:00 · 05:40"
+                      },
+                      {
+                        "id": "up",
+                        "label": "상행 배차 15~90분",
+                        "status": "pass",
+                        "detail": "최소 20분 · 최대 90분"
+                      },
+                      {
+                        "id": "dn",
+                        "label": "하행 배차 15~93분",
+                        "status": "pass",
+                        "detail": "최소 20분 · 최대 93분"
+                      },
+                      {
+                        "id": "last",
+                        "label": "수원역 막차 연구 조건",
+                        "status": "pass",
+                        "detail": "재현 22:46 · 연구 하한 22:40"
+                      },
+                      {
+                        "id": "fleet",
+                        "label": "차량 5대 이내 배정",
+                        "status": "pass",
+                        "detail": "검토 배정 5대 · 85백분위 운행시간 적용"
+                      },
+                      {
+                        "id": "rest",
+                        "label": "바이오단지 회차 후 휴식",
+                        "status": "pass",
+                        "detail": "85백분위 운행시간 기준 배정에 15분 반영"
+                      },
+                      {
+                        "id": "duty",
+                        "label": "기사 2교대 및 근무 중 휴게",
+                        "status": "pass",
+                        "detail": "모형에서 휴게 조건 충족"
+                      },
+                      {
+                        "id": "shift",
+                        "label": "근무조 길이 현행 최대 이하",
+                        "status": "pass",
+                        "detail": "최대 10.1시간 · 기준 10.1시간"
+                      },
+                      {
+                        "id": "deficit",
+                        "label": "누적 출·도착 기준 필요 차량",
+                        "status": "pass",
+                        "detail": "최소 5대 (Ceder) · 입력 5대"
+                      },
+                      {
+                        "id": "published",
+                        "label": "수원역 게시 막차 유지",
+                        "status": "fail",
+                        "detail": "재현 22:46 · 게시 23:10 · 고정 막차와 최소 배차를 유지하면 모형 하행 막차 상한 23:01"
+                      },
+                      {
+                        "id": "approval",
+                        "label": "실제 운행 여건 확인",
+                        "status": "unknown",
+                        "detail": "운행 중 충전을 0분으로 가정했습니다. 주유·충전, 기사 근무표와 차량 배치를 확인해야 합니다."
+                      }
+                    ],
+                    "modelFeasible": true,
+                    "publishedCompatible": false
+                  },
+                  "constraints": [
+                    {
+                      "id": "trips",
+                      "label": "방향별 22회 유지",
+                      "status": "pass",
+                      "detail": "상행 22회 · 하행 22회"
+                    },
+                    {
+                      "id": "fixed",
+                      "label": "고정 출발 시각 유지",
+                      "status": "pass",
+                      "detail": "상행 05:00 · 22:00 · 22:40 · 하행 05:00 · 05:40"
+                    },
+                    {
+                      "id": "up",
+                      "label": "상행 배차 15~90분",
+                      "status": "pass",
+                      "detail": "최소 20분 · 최대 90분"
+                    },
+                    {
+                      "id": "dn",
+                      "label": "하행 배차 15~93분",
+                      "status": "pass",
+                      "detail": "최소 20분 · 최대 93분"
+                    },
+                    {
+                      "id": "last",
+                      "label": "수원역 막차 연구 조건",
+                      "status": "pass",
+                      "detail": "재현 22:46 · 연구 하한 22:40"
+                    },
+                    {
+                      "id": "fleet",
+                      "label": "차량 5대 이내 배정",
+                      "status": "pass",
+                      "detail": "검토 배정 5대 · 85백분위 운행시간 적용"
+                    },
+                    {
+                      "id": "rest",
+                      "label": "바이오단지 회차 후 휴식",
+                      "status": "pass",
+                      "detail": "85백분위 운행시간 기준 배정에 15분 반영"
+                    },
+                    {
+                      "id": "duty",
+                      "label": "기사 2교대 및 근무 중 휴게",
+                      "status": "pass",
+                      "detail": "모형에서 휴게 조건 충족"
+                    },
+                    {
+                      "id": "shift",
+                      "label": "근무조 길이 현행 최대 이하",
+                      "status": "pass",
+                      "detail": "최대 10.1시간 · 기준 10.1시간"
+                    },
+                    {
+                      "id": "deficit",
+                      "label": "누적 출·도착 기준 필요 차량",
+                      "status": "pass",
+                      "detail": "최소 5대 (Ceder) · 입력 5대"
+                    },
+                    {
+                      "id": "published",
+                      "label": "수원역 게시 막차 유지",
+                      "status": "fail",
+                      "detail": "재현 22:46 · 게시 23:10 · 고정 막차와 최소 배차를 유지하면 모형 하행 막차 상한 23:01"
+                    },
+                    {
+                      "id": "approval",
+                      "label": "실제 운행 여건 확인",
+                      "status": "unknown",
+                      "detail": "운행 중 충전을 0분으로 가정했습니다. 주유·충전, 기사 근무표와 차량 배치를 확인해야 합니다."
+                    }
+                  ],
+                  "improved": false,
+                  "worsenedBands": [],
+                  "violations": [
+                    {
+                      "id": "published",
+                      "label": "수원역 게시 막차 유지",
+                      "status": "fail",
+                      "detail": "재현 22:46 · 게시 23:10 · 고정 막차와 최소 배차를 유지하면 모형 하행 막차 상한 23:01"
+                    }
+                  ],
+                  "unknownConstraints": [
+                    {
+                      "id": "approval",
+                      "label": "실제 운행 여건 확인",
+                      "status": "unknown",
+                      "detail": "운행 중 충전을 0분으로 가정했습니다. 주유·충전, 기사 근무표와 차량 배치를 확인해야 합니다."
+                    }
+                  ],
+                  "accepted": false,
+                  "sameResources": true
+                }
+              ],
+              "count": 1,
+              "candidateLimit": 20,
+              "searchTerminated": true,
+              "recommendedIndex": null,
+              "reason": "실제 운행 승인·비용·근무표는 미확인입니다. 위반이 없는 후보도 자동 도입하지 않습니다.",
+              "report": "후보 1: 불편지수 35.02870640823623 → 35.02870640823623 가중 분/명; 위반 1개, 미확인 1개."
+            },
+            "sources": [
+              {
+                "file": "dashboard/h404-data.js",
+                "kind": "snapshot",
+                "sha256": "d1df71a0348bb73bea3b142f749ca94d57344eb0cdbf5594d2f6f1cf1298c0c9"
+              },
+              {
+                "file": "../data/transit/schedules/h404_published_terminal_departures_20260801.csv",
+                "kind": "published",
+                "url": "https://www.hu.or.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1041&q_bbscttSn=20260929153212755",
+                "validFrom": "2026-08-01"
+              },
+              {
+                "file": "dashboard/analysis.js",
+                "kind": "engine",
+                "sha256": "d6c98fbba80e780be5a378480612f7f2b4b666cc4f0f1300ca73b2debe6859ea"
+              },
+              {
+                "file": "dashboard/mobility.js",
+                "kind": "engine",
+                "sha256": "80359cb60f4337c640db7e76fc23cd4e966c76394fd42529422d20a849fd3be7"
+              },
+              {
+                "file": "dashboard/scenario.js",
+                "kind": "engine",
+                "sha256": "9d699a25b9a34b4f79c7f9e2ff739940e123fdbe0fba4489bad51cd4c657ec96"
+              }
+            ],
+            "dataVersion": "d1df71a0348bb73bea3b142f749ca94d57344eb0cdbf5594d2f6f1cf1298c0c9",
+            "modelVersion": "agent-analysis-1:ab86bb54e89a",
+            "scope": {
+              "routeId": "233000378",
+              "route": "H404",
+              "unit": "가중 분/명",
+              "aggregation": "종점 간 또는 명시된 원자료 집계",
+              "kind": "model",
+              "dayType": "saturday"
+            },
+            "assumptions": [
+              "조기 도착 0.5, 지각 2, 입석 1.53 가중치",
+              "운행 중 충전 0분의 연구 모형이며 실제 근무표는 미확인"
+            ],
+            "warnings": [
+              "개선과 악화를 함께 검토하며 운영 제약 미확인은 충족으로 처리하지 않습니다.",
+              "동일한 수요와 기존 방향별 운행 횟수로 비교합니다."
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "label": "후보 1 기준안 불편지수",
+            "value": 35.02870640823623,
+            "unit": "가중 분/명",
+            "runId": "run_38dc4278-b8e6-4e49-87d0-d50d7db77673",
+            "path": "data.candidates.0.result.baseline.total"
+          },
+          {
+            "label": "후보 1 변경안 불편지수",
+            "value": 35.02870640823623,
+            "unit": "가중 분/명",
+            "runId": "run_38dc4278-b8e6-4e49-87d0-d50d7db77673",
+            "path": "data.candidates.0.result.candidate.total"
+          }
+        ],
+        "alternatives": [],
+        "evidence": [
+          {
+            "runId": "run_38dc4278-b8e6-4e49-87d0-d50d7db77673",
+            "source": {
+              "file": "dashboard/h404-data.js",
+              "kind": "snapshot",
+              "sha256": "d1df71a0348bb73bea3b142f749ca94d57344eb0cdbf5594d2f6f1cf1298c0c9"
+            },
+            "scope": {
+              "routeId": "233000378",
+              "route": "H404",
+              "unit": "가중 분/명",
+              "aggregation": "종점 간 또는 명시된 원자료 집계",
+              "kind": "model",
+              "dayType": "saturday"
+            }
+          },
+          {
+            "runId": "run_38dc4278-b8e6-4e49-87d0-d50d7db77673",
+            "source": {
+              "file": "../data/transit/schedules/h404_published_terminal_departures_20260801.csv",
+              "kind": "published",
+              "url": "https://www.hu.or.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1041&q_bbscttSn=20260929153212755",
+              "validFrom": "2026-08-01"
+            },
+            "scope": {
+              "routeId": "233000378",
+              "route": "H404",
+              "unit": "가중 분/명",
+              "aggregation": "종점 간 또는 명시된 원자료 집계",
+              "kind": "model",
+              "dayType": "saturday"
+            }
+          },
+          {
+            "runId": "run_38dc4278-b8e6-4e49-87d0-d50d7db77673",
+            "source": {
+              "file": "dashboard/analysis.js",
+              "kind": "engine",
+              "sha256": "d6c98fbba80e780be5a378480612f7f2b4b666cc4f0f1300ca73b2debe6859ea"
+            },
+            "scope": {
+              "routeId": "233000378",
+              "route": "H404",
+              "unit": "가중 분/명",
+              "aggregation": "종점 간 또는 명시된 원자료 집계",
+              "kind": "model",
+              "dayType": "saturday"
+            }
+          },
+          {
+            "runId": "run_38dc4278-b8e6-4e49-87d0-d50d7db77673",
+            "source": {
+              "file": "dashboard/mobility.js",
+              "kind": "engine",
+              "sha256": "80359cb60f4337c640db7e76fc23cd4e966c76394fd42529422d20a849fd3be7"
+            },
+            "scope": {
+              "routeId": "233000378",
+              "route": "H404",
+              "unit": "가중 분/명",
+              "aggregation": "종점 간 또는 명시된 원자료 집계",
+              "kind": "model",
+              "dayType": "saturday"
+            }
+          },
+          {
+            "runId": "run_38dc4278-b8e6-4e49-87d0-d50d7db77673",
+            "source": {
+              "file": "dashboard/scenario.js",
+              "kind": "engine",
+              "sha256": "9d699a25b9a34b4f79c7f9e2ff739940e123fdbe0fba4489bad51cd4c657ec96"
+            },
+            "scope": {
+              "routeId": "233000378",
+              "route": "H404",
+              "unit": "가중 분/명",
+              "aggregation": "종점 간 또는 명시된 원자료 집계",
+              "kind": "model",
+              "dayType": "saturday"
+            }
+          }
+        ],
+        "unknowns": [
+          "외부 모델 키가 없어 규칙 기반 도구 선택으로 처리했습니다. 실제 AI 호출은 미검증입니다."
+        ],
+        "viewCommands": [],
+        "draft": null,
+        "report": "후보 1: 불편지수 35.02870640823623 → 35.02870640823623 가중 분/명; 위반 1개, 미확인 1개.",
+        "execution": {
+          "promptVersion": "h404-orchestrator-1.0",
+          "contractVersion": "h404-agent-contract-1.0",
+          "model": "gemini-3.5-flash-lite",
+          "providerUsed": false,
+          "modelRounds": 0,
+          "toolCount": 1,
+          "modelToolCount": 0,
+          "modelToolRunIds": [],
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "thoughtTokens": 0,
+          "toolUseTokens": 0,
+          "usageComplete": true,
+          "usageStatus": "reported",
+          "unmeasuredCostUsd": 0,
+          "estimatedCostUsd": 0,
+          "latencyMs": 79,
+          "modelError": null,
+          "mode": "local_demo",
+          "rawTextStored": false,
+          "redactedStatementStored": true,
+          "originalTextSentToModel": false,
+          "limits": {
+            "tools": 6,
+            "modelRounds": 3,
+            "candidates": 20,
+            "requestMs": 15000,
+            "budgetUsd": 5,
+            "inputRate": 0.3,
+            "outputRate": 2.5,
+            "maxOutputTokens": 2048
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "action": "compare_fictional_corridor",
+        "args": {
+          "changes": {
+            "vehicles": 5
+          }
+        },
+        "message": "보조 시연: 가상 차량 5대"
+      },
+      "response": {
+        "caseId": "case_1029e6b7-e965-4d88-969d-6c5d1e623e15",
+        "status": "complete",
+        "conditions": {
+          "dayType": "saturday",
+          "targetTime": "14:50"
+        },
+        "questions": [],
+        "diagnosis": "서버가 계산하고 검증한 도구 결과와 근거를 확인해 주세요.",
+        "results": [
+          {
+            "tool": "compare_fictional_corridor",
+            "runId": "run_f974ce86-a9c7-462e-9dd4-f52a2df3d062",
+            "status": "complete",
+            "data": {
+              "baselineConfig": {
+                "population": 1000,
+                "tripRate": 6,
+                "vehicles": 4,
+                "capacity": 20,
+                "seats": 12,
+                "distanceKm": 6,
+                "speedKph": 24,
+                "dwellSeconds": 30,
+                "turnaroundSeconds": 180,
+                "walkMinutes": 5,
+                "taxiSpeedKph": 30,
+                "taxiWaitMinutes": 5,
+                "signals": [
+                  {
+                    "id": "S1",
+                    "position": 0.2,
+                    "cycleSeconds": 90,
+                    "redSeconds": 45,
+                    "offsetSeconds": 0
+                  },
+                  {
+                    "id": "S2",
+                    "position": 0.4,
+                    "cycleSeconds": 90,
+                    "redSeconds": 45,
+                    "offsetSeconds": 15
+                  },
+                  {
+                    "id": "S3",
+                    "position": 0.6,
+                    "cycleSeconds": 90,
+                    "redSeconds": 45,
+                    "offsetSeconds": 30
+                  },
+                  {
+                    "id": "S4",
+                    "position": 0.8,
+                    "cycleSeconds": 90,
+                    "redSeconds": 45,
+                    "offsetSeconds": 45
+                  }
+                ]
+              },
+              "requestedBaseline": {
+                "population": 1000,
+                "tripRate": 6,
+                "vehicles": 4,
+                "capacity": 20,
+                "seats": 12,
+                "distanceKm": 6,
+                "speedKph": 24,
+                "dwellSeconds": 30,
+                "turnaroundSeconds": 180,
+                "walkMinutes": 5,
+                "taxiSpeedKph": 30,
+                "taxiWaitMinutes": 5,
+                "signals": [
+                  {
+                    "id": "S1",
+                    "position": 0.2,
+                    "cycleSeconds": 90,
+                    "redSeconds": 45,
+                    "offsetSeconds": 0
+                  },
+                  {
+                    "id": "S2",
+                    "position": 0.4,
+                    "cycleSeconds": 90,
+                    "redSeconds": 45,
+                    "offsetSeconds": 15
+                  },
+                  {
+                    "id": "S3",
+                    "position": 0.6,
+                    "cycleSeconds": 90,
+                    "redSeconds": 45,
+                    "offsetSeconds": 30
+                  },
+                  {
+                    "id": "S4",
+                    "position": 0.8,
+                    "cycleSeconds": 90,
+                    "redSeconds": 45,
+                    "offsetSeconds": 45
+                  }
+                ]
+              },
+              "config": {
+                "population": 1000,
+                "tripRate": 6,
+                "vehicles": 5,
+                "capacity": 20,
+                "seats": 12,
+                "distanceKm": 6,
+                "speedKph": 24,
+                "dwellSeconds": 30,
+                "turnaroundSeconds": 180,
+                "walkMinutes": 5,
+                "taxiSpeedKph": 30,
+                "taxiWaitMinutes": 5,
+                "signals": [
+                  {
+                    "id": "S1",
+                    "position": 0.2,
+                    "cycleSeconds": 90,
+                    "redSeconds": 45,
+                    "offsetSeconds": 0
+                  },
+                  {
+                    "id": "S2",
+                    "position": 0.4,
+                    "cycleSeconds": 90,
+                    "redSeconds": 45,
+                    "offsetSeconds": 15
+                  },
+                  {
+                    "id": "S3",
+                    "position": 0.6,
+                    "cycleSeconds": 90,
+                    "redSeconds": 45,
+                    "offsetSeconds": 30
+                  },
+                  {
+                    "id": "S4",
+                    "position": 0.8,
+                    "cycleSeconds": 90,
+                    "redSeconds": 45,
+                    "offsetSeconds": 45
+                  }
+                ]
+              },
+              "changes": [
+                {
+                  "key": "vehicles",
+                  "before": 4,
+                  "after": 5
+                }
+              ],
+              "result": {
+                "baseline": {
+                  "version": "corridor-fifo-1.2",
+                  "config": {
+                    "population": 1000,
+                    "tripRate": 6,
+                    "vehicles": 4,
+                    "capacity": 20,
+                    "seats": 12,
+                    "distanceKm": 6,
+                    "speedKph": 24,
+                    "dwellSeconds": 30,
+                    "turnaroundSeconds": 180,
+                    "walkMinutes": 5,
+                    "taxiSpeedKph": 30,
+                    "taxiWaitMinutes": 5,
+                    "signals": [
+                      {
+                        "id": "S1",
+                        "position": 0.2,
+                        "cycleSeconds": 90,
+                        "redSeconds": 45,
+                        "offsetSeconds": 0
+                      },
+                      {
+                        "id": "S2",
+                        "position": 0.4,
+                        "cycleSeconds": 90,
+                        "redSeconds": 45,
+                        "offsetSeconds": 15
+                      },
+                      {
+                        "id": "S3",
+                        "position": 0.6,
+                        "cycleSeconds": 90,
+                        "redSeconds": 45,
+                        "offsetSeconds": 30
+                      },
+                      {
+                        "id": "S4",
+                        "position": 0.8,
+                        "cycleSeconds": 90,
+                        "redSeconds": 45,
+                        "offsetSeconds": 45
+                      }
+                    ]
+                  },
+                  "demand": 60,
+                  "served": 60,
+                  "unserved": 0,
+                  "servedWithinHour": 50,
+                  "waitingAtHour": 5,
+                  "walkingAtHour": 5,
+                  "headwayMinutes": 9.125,
+                  "nominalCycleMinutes": 36.5,
+                  "meanWait": 4.76875,
+                  "p95Wait": 8.75,
+                  "meanRide": 17.05625,
+                  "meanSignal": 1.05625,
+                  "meanTotal": 26.825,
+                  "meanTaxi": 17.616666666666653,
+                  "meanExcess": 9.20833333333334,
+                  "totalWaitPersonMinutes": 286.125,
+                  "blockedBoardingEvents": 0,
+                  "deadlineSeconds": 18000,
+                  "peopleCount": 60,
+                  "tripsCount": 9
+                },
+                "scenario": {
+                  "version": "corridor-fifo-1.2",
+                  "config": {
+                    "population": 1000,
+                    "tripRate": 6,
+                    "vehicles": 5,
+                    "capacity": 20,
+                    "seats": 12,
+                    "distanceKm": 6,
+                    "speedKph": 24,
+                    "dwellSeconds": 30,
+                    "turnaroundSeconds": 180,
+                    "walkMinutes": 5,
+                    "taxiSpeedKph": 30,
+                    "taxiWaitMinutes": 5,
+                    "signals": [
+                      {
+                        "id": "S1",
+                        "position": 0.2,
+                        "cycleSeconds": 90,
+                        "redSeconds": 45,
+                        "offsetSeconds": 0
+                      },
+                      {
+                        "id": "S2",
+                        "position": 0.4,
+                        "cycleSeconds": 90,
+                        "redSeconds": 45,
+                        "offsetSeconds": 15
+                      },
+                      {
+                        "id": "S3",
+                        "position": 0.6,
+                        "cycleSeconds": 90,
+                        "redSeconds": 45,
+                        "offsetSeconds": 30
+                      },
+                      {
+                        "id": "S4",
+                        "position": 0.8,
+                        "cycleSeconds": 90,
+                        "redSeconds": 45,
+                        "offsetSeconds": 45
+                      }
+                    ]
+                  },
+                  "demand": 60,
+                  "served": 60,
+                  "unserved": 0,
+                  "servedWithinHour": 53,
+                  "waitingAtHour": 2,
+                  "walkingAtHour": 5,
+                  "headwayMinutes": 7.3,
+                  "nominalCycleMinutes": 36.5,
+                  "meanWait": 3.6916666666666678,
+                  "p95Wait": 7.1,
+                  "meanRide": 17.008333333333336,
+                  "meanSignal": 1.0083333333333335,
+                  "meanTotal": 25.7,
+                  "meanTaxi": 17.616666666666653,
+                  "meanExcess": 8.083333333333337,
+                  "totalWaitPersonMinutes": 221.50000000000006,
+                  "blockedBoardingEvents": 0,
+                  "deadlineSeconds": 18000,
+                  "peopleCount": 60,
+                  "tripsCount": 10
+                },
+                "waitReduction": 1.077083333333332,
+                "totalReduction": 1.125,
+                "waitReductionPct": 22.586282219309716,
+                "unservedReduction": 0,
+                "comparable": true
+              },
+              "fictional": true,
+              "quantitativeModel": true,
+              "animationIsIllustration": true
+            },
+            "sources": [
+              {
+                "file": "vulnerability_map/town3d/simulation-model.js",
+                "kind": "fictional_engine",
+                "sha256": "cedad4c07287aeb83c067497acf4c167ed25d14268de8b19bfada736f534f54d"
+              }
+            ],
+            "dataVersion": "cedad4c07287aeb83c067497acf4c167ed25d14268de8b19bfada736f534f54d",
+            "modelVersion": "agent-analysis-1:44a0d7fe0f9d",
+            "scope": {
+              "routeId": null,
+              "route": null,
+              "unit": "명/분",
+              "aggregation": "동일 가상 수요",
+              "kind": "fictional_model",
+              "demand": 60
+            },
+            "assumptions": [
+              "변경하지 않은 항목은 기준안에서 유지합니다.",
+              "기존 엔진의 같은 수요 비교 규칙으로 기준안 수요를 변경안에 맞춥니다."
+            ],
+            "warnings": [
+              "가상 모형으로 실제 H404 운행 개선 효과를 뜻하지 않습니다.",
+              "승객 애니메이션은 별도 시간축의 축약 시연이며 정량 결과가 아닙니다.",
+              "신호 감소만으로 보행 안전이나 설치 타당성 개선을 판단하지 않습니다."
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "label": "기준안 가상 수요",
+            "value": 60,
+            "unit": "명",
+            "runId": "run_f974ce86-a9c7-462e-9dd4-f52a2df3d062",
+            "path": "data.result.baseline.demand"
+          },
+          {
+            "label": "기준안 탑승",
+            "value": 60,
+            "unit": "명",
+            "runId": "run_f974ce86-a9c7-462e-9dd4-f52a2df3d062",
+            "path": "data.result.baseline.served"
+          },
+          {
+            "label": "기준안 미탑승",
+            "value": 0,
+            "unit": "명",
+            "runId": "run_f974ce86-a9c7-462e-9dd4-f52a2df3d062",
+            "path": "data.result.baseline.unserved"
+          },
+          {
+            "label": "기준안 평균 대기",
+            "value": 4.76875,
+            "unit": "분",
+            "runId": "run_f974ce86-a9c7-462e-9dd4-f52a2df3d062",
+            "path": "data.result.baseline.meanWait"
+          },
+          {
+            "label": "기준안 평균 총시간",
+            "value": 26.825,
+            "unit": "분",
+            "runId": "run_f974ce86-a9c7-462e-9dd4-f52a2df3d062",
+            "path": "data.result.baseline.meanTotal"
+          },
+          {
+            "label": "변경안 가상 수요",
+            "value": 60,
+            "unit": "명",
+            "runId": "run_f974ce86-a9c7-462e-9dd4-f52a2df3d062",
+            "path": "data.result.scenario.demand"
+          },
+          {
+            "label": "변경안 탑승",
+            "value": 60,
+            "unit": "명",
+            "runId": "run_f974ce86-a9c7-462e-9dd4-f52a2df3d062",
+            "path": "data.result.scenario.served"
+          },
+          {
+            "label": "변경안 미탑승",
+            "value": 0,
+            "unit": "명",
+            "runId": "run_f974ce86-a9c7-462e-9dd4-f52a2df3d062",
+            "path": "data.result.scenario.unserved"
+          },
+          {
+            "label": "변경안 평균 대기",
+            "value": 3.6916666666666678,
+            "unit": "분",
+            "runId": "run_f974ce86-a9c7-462e-9dd4-f52a2df3d062",
+            "path": "data.result.scenario.meanWait"
+          },
+          {
+            "label": "변경안 평균 총시간",
+            "value": 25.7,
+            "unit": "분",
+            "runId": "run_f974ce86-a9c7-462e-9dd4-f52a2df3d062",
+            "path": "data.result.scenario.meanTotal"
+          },
+          {
+            "label": "평균 대기 감소",
+            "value": 1.077083333333332,
+            "unit": "분",
+            "runId": "run_f974ce86-a9c7-462e-9dd4-f52a2df3d062",
+            "path": "data.result.waitReduction"
+          },
+          {
+            "label": "평균 총시간 감소",
+            "value": 1.125,
+            "unit": "분",
+            "runId": "run_f974ce86-a9c7-462e-9dd4-f52a2df3d062",
+            "path": "data.result.totalReduction"
+          },
+          {
+            "label": "평균 대기 감소율",
+            "value": 22.586282219309716,
+            "unit": "%",
+            "runId": "run_f974ce86-a9c7-462e-9dd4-f52a2df3d062",
+            "path": "data.result.waitReductionPct"
+          }
+        ],
+        "alternatives": [],
+        "evidence": [
+          {
+            "runId": "run_f974ce86-a9c7-462e-9dd4-f52a2df3d062",
+            "source": {
+              "file": "vulnerability_map/town3d/simulation-model.js",
+              "kind": "fictional_engine",
+              "sha256": "cedad4c07287aeb83c067497acf4c167ed25d14268de8b19bfada736f534f54d"
+            },
+            "scope": {
+              "routeId": null,
+              "route": null,
+              "unit": "명/분",
+              "aggregation": "동일 가상 수요",
+              "kind": "fictional_model",
+              "demand": 60
+            }
+          }
+        ],
+        "unknowns": [
+          "외부 모델 키가 없어 규칙 기반 도구 선택으로 처리했습니다. 실제 AI 호출은 미검증입니다."
+        ],
+        "viewCommands": [
+          {
+            "type": "open_3d",
+            "runId": "run_f974ce86-a9c7-462e-9dd4-f52a2df3d062"
+          }
+        ],
+        "draft": null,
+        "report": null,
+        "execution": {
+          "promptVersion": "h404-orchestrator-1.0",
+          "contractVersion": "h404-agent-contract-1.0",
+          "model": "gemini-3.5-flash-lite",
+          "providerUsed": false,
+          "modelRounds": 0,
+          "toolCount": 1,
+          "modelToolCount": 0,
+          "modelToolRunIds": [],
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "thoughtTokens": 0,
+          "toolUseTokens": 0,
+          "usageComplete": true,
+          "usageStatus": "reported",
+          "unmeasuredCostUsd": 0,
+          "estimatedCostUsd": 0,
+          "latencyMs": 40,
+          "modelError": null,
+          "mode": "local_demo",
+          "rawTextStored": false,
+          "redactedStatementStored": true,
+          "originalTextSentToModel": false,
+          "limits": {
+            "tools": 6,
+            "modelRounds": 3,
+            "candidates": 20,
+            "requestMs": 15000,
+            "budgetUsd": 5,
+            "inputRate": 0.3,
+            "outputRate": 2.5,
+            "maxOutputTokens": 2048
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "action": "prepare_3d_view",
+        "args": {
+          "runId": "run_f974ce86-a9c7-462e-9dd4-f52a2df3d062"
+        },
+        "message": "검증된 가상 시나리오 3D 적용 준비"
+      },
+      "response": {
+        "caseId": "case_1029e6b7-e965-4d88-969d-6c5d1e623e15",
+        "status": "complete",
+        "conditions": {
+          "dayType": "saturday",
+          "targetTime": "14:50"
+        },
+        "questions": [],
+        "diagnosis": "서버가 계산하고 검증한 도구 결과와 근거를 확인해 주세요.",
+        "results": [
+          {
+            "tool": "prepare_3d_view",
+            "runId": "run_e573b3bc-65d8-4b0c-94f7-daafbcecbf1a",
+            "status": "complete",
+            "data": {
+              "runId": "run_f974ce86-a9c7-462e-9dd4-f52a2df3d062",
+              "config": {
+                "population": 1000,
+                "tripRate": 6,
+                "vehicles": 5,
+                "capacity": 20,
+                "seats": 12,
+                "distanceKm": 6,
+                "speedKph": 24,
+                "dwellSeconds": 30,
+                "turnaroundSeconds": 180,
+                "walkMinutes": 5,
+                "taxiSpeedKph": 30,
+                "taxiWaitMinutes": 5,
+                "signals": [
+                  {
+                    "id": "S1",
+                    "position": 0.2,
+                    "cycleSeconds": 90,
+                    "redSeconds": 45,
+                    "offsetSeconds": 0
+                  },
+                  {
+                    "id": "S2",
+                    "position": 0.4,
+                    "cycleSeconds": 90,
+                    "redSeconds": 45,
+                    "offsetSeconds": 15
+                  },
+                  {
+                    "id": "S3",
+                    "position": 0.6,
+                    "cycleSeconds": 90,
+                    "redSeconds": 45,
+                    "offsetSeconds": 30
+                  },
+                  {
+                    "id": "S4",
+                    "position": 0.8,
+                    "cycleSeconds": 90,
+                    "redSeconds": 45,
+                    "offsetSeconds": 45
+                  }
+                ]
+              },
+              "baselineConfig": {
+                "population": 1000,
+                "tripRate": 6,
+                "vehicles": 4,
+                "capacity": 20,
+                "seats": 12,
+                "distanceKm": 6,
+                "speedKph": 24,
+                "dwellSeconds": 30,
+                "turnaroundSeconds": 180,
+                "walkMinutes": 5,
+                "taxiSpeedKph": 30,
+                "taxiWaitMinutes": 5,
+                "signals": [
+                  {
+                    "id": "S1",
+                    "position": 0.2,
+                    "cycleSeconds": 90,
+                    "redSeconds": 45,
+                    "offsetSeconds": 0
+                  },
+                  {
+                    "id": "S2",
+                    "position": 0.4,
+                    "cycleSeconds": 90,
+                    "redSeconds": 45,
+                    "offsetSeconds": 15
+                  },
+                  {
+                    "id": "S3",
+                    "position": 0.6,
+                    "cycleSeconds": 90,
+                    "redSeconds": 45,
+                    "offsetSeconds": 30
+                  },
+                  {
+                    "id": "S4",
+                    "position": 0.8,
+                    "cycleSeconds": 90,
+                    "redSeconds": 45,
+                    "offsetSeconds": 45
+                  }
+                ]
+              },
+              "command": {
+                "type": "open_3d",
+                "runId": "run_f974ce86-a9c7-462e-9dd4-f52a2df3d062"
+              }
+            },
+            "sources": [
+              {
+                "file": "vulnerability_map/town3d/simulation-model.js",
+                "kind": "fictional_engine",
+                "sha256": "cedad4c07287aeb83c067497acf4c167ed25d14268de8b19bfada736f534f54d"
+              }
+            ],
+            "dataVersion": "cedad4c07287aeb83c067497acf4c167ed25d14268de8b19bfada736f534f54d",
+            "modelVersion": "agent-analysis-1:44a0d7fe0f9d",
+            "scope": {
+              "routeId": null,
+              "route": null,
+              "unit": "명/분",
+              "aggregation": "동일 가상 수요",
+              "kind": "fictional_view",
+              "demand": 60
+            },
+            "assumptions": [
+              "변경하지 않은 항목은 기준안에서 유지합니다.",
+              "기존 엔진의 같은 수요 비교 규칙으로 기준안 수요를 변경안에 맞춥니다."
+            ],
+            "warnings": [
+              "가상 모형으로 실제 H404 운행 개선 효과를 뜻하지 않습니다.",
+              "승객 애니메이션은 별도 시간축의 축약 시연이며 정량 결과가 아닙니다.",
+              "신호 감소만으로 보행 안전이나 설치 타당성 개선을 판단하지 않습니다."
+            ]
+          }
+        ],
+        "metrics": [],
+        "alternatives": [],
+        "evidence": [
+          {
+            "runId": "run_e573b3bc-65d8-4b0c-94f7-daafbcecbf1a",
+            "source": {
+              "file": "vulnerability_map/town3d/simulation-model.js",
+              "kind": "fictional_engine",
+              "sha256": "cedad4c07287aeb83c067497acf4c167ed25d14268de8b19bfada736f534f54d"
+            },
+            "scope": {
+              "routeId": null,
+              "route": null,
+              "unit": "명/분",
+              "aggregation": "동일 가상 수요",
+              "kind": "fictional_view",
+              "demand": 60
+            }
+          }
+        ],
+        "unknowns": [
+          "외부 모델 키가 없어 규칙 기반 도구 선택으로 처리했습니다. 실제 AI 호출은 미검증입니다."
+        ],
+        "viewCommands": [
+          {
+            "type": "open_3d",
+            "runId": "run_f974ce86-a9c7-462e-9dd4-f52a2df3d062"
+          }
+        ],
+        "draft": null,
+        "report": null,
+        "execution": {
+          "promptVersion": "h404-orchestrator-1.0",
+          "contractVersion": "h404-agent-contract-1.0",
+          "model": "gemini-3.5-flash-lite",
+          "providerUsed": false,
+          "modelRounds": 0,
+          "toolCount": 1,
+          "modelToolCount": 0,
+          "modelToolRunIds": [],
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "thoughtTokens": 0,
+          "toolUseTokens": 0,
+          "usageComplete": true,
+          "usageStatus": "reported",
+          "unmeasuredCostUsd": 0,
+          "estimatedCostUsd": 0,
+          "latencyMs": 2,
+          "modelError": null,
+          "mode": "local_demo",
+          "rawTextStored": false,
+          "redactedStatementStored": true,
+          "originalTextSentToModel": false,
+          "limits": {
+            "tools": 6,
+            "modelRounds": 3,
+            "candidates": 20,
+            "requestMs": 15000,
+            "budgetUsd": 5,
+            "inputRate": 0.3,
+            "outputRate": 2.5,
+            "maxOutputTokens": 2048
+          }
+        }
+      }
+    }
+  ]
+}
