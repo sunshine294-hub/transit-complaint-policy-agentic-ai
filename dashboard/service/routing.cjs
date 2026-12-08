@@ -44,6 +44,19 @@ const GTFS_DIR=path.join(__dirname,'..','..','vulnerability_map','output','gtfs_
 const CALENDAR_PATH=path.join(__dirname,'..','..','data','transit','stage2_20261129','service_calendar_2026_2027.json');
 function readCsv(file){const [head,...lines]=fs.readFileSync(file,'utf8').replace(/^\u{FEFF}/u,'').split(/\r?\n/).filter(Boolean);const cols=head.split(',');return lines.map(l=>{const v=l.split(',');return Object.fromEntries(cols.map((c,i)=>[c,v[i]]));});}
 function holidaySet(file=CALENDAR_PATH){try{return new Set(JSON.parse(fs.readFileSync(file,'utf8')).holidays.map(h=>h.date));}catch{return new Set();}}
+// Direction labels follow the registered stop order. Never infer a side from a station ID or turn flag.
+function stopDirections(stops, routeStops, routeById) {
+  const names = new Map(stops.map(s => [String(s.stop_id), s.name])), result = new Map();
+  for (const [routeId, line] of routeStops) for (let i = 0; i < line.length; i++) {
+    const row = line[i]; if (!row.boardable && !row.alightable) continue;
+    const id = String(row.stop_id), next = line.slice(i + 1).find(s => String(s.stop_id) !== id && names.get(String(s.stop_id)) && names.get(String(s.stop_id)) !== names.get(id));
+    const entry = {routeId: String(routeId), routeName: routeById.get(routeId)?.name || String(routeId), nextStopId: next ? String(next.stop_id) : null,
+      nextStopName: next ? names.get(String(next.stop_id)) : null, label: next ? names.get(String(next.stop_id)) + ' 방면' : '노선 종점', source: 'registered_stop_order'};
+    if (!result.has(id)) result.set(id, []);
+    if (!result.get(id).some(d => d.routeId === entry.routeId && d.nextStopId === entry.nextStopId)) result.get(id).push(entry);
+  }
+  return result;
+}
 
 function createRouting(db,{calibrationPath=CALIBRATION_PATH,params:override,walkNetwork,currentRegistration,endpointProfile=true}={}) {
   const walkNet=walkNetwork===false||process.env.MANSE_WALK_NETWORK==='0'?null:walkNetwork||require('./walk-network.cjs').loadWalkNetwork();
@@ -66,6 +79,8 @@ function createRouting(db,{calibrationPath=CALIBRATION_PATH,params:override,walk
   for(const r of rs) if(r.boardable) {if(!stopRoutes.has(r.stop_id))stopRoutes.set(r.stop_id,[]);stopRoutes.get(r.stop_id).push({route_id:r.route_id,name:routeById.get(r.route_id)?.name||r.route_id,stop_sequence:r.stop_sequence});}
   const routeStops=new Map(),seqIndex=new Map();
   for(const r of [...rs].sort((a,b)=>a.stop_sequence-b.stop_sequence)){if(!routeStops.has(r.route_id))routeStops.set(r.route_id,[]);seqIndex.set(r.route_id+'|'+r.stop_sequence,routeStops.get(r.route_id).length);routeStops.get(r.route_id).push(r);}
+  const directionsByStop = stopDirections(stops, routeStops, routeById);
+  for (const stop of stops) stop.directions = directionsByStop.get(String(stop.stop_id)) || [];
   const dates=db.prepare('SELECT service_date date,count(*) eventCount,count(DISTINCT route_id) routeCount FROM observations GROUP BY service_date ORDER BY service_date').all().map(d=>({...d,dayType:dayType(d.date)}));
   for(const d of supplemental.dates){if(!dates.some(old=>old.date===d.date))dates.push({...d,dayType:dayType(d.date)});}dates.sort((a,b)=>a.date.localeCompare(b.date));
   const cache=new Map(),transferCache=new Map();
@@ -201,6 +216,8 @@ function createRouting(db,{calibrationPath=CALIBRATION_PATH,params:override,walk
   }
   function parseArgs(body) {
     const dep=departure(body.departureAt),origin=point(body.origin),destination=point(body.destination);
+    const alternativeForRouteId=body.alternativeForRouteId==null?null:String(body.alternativeForRouteId);
+    if(alternativeForRouteId!==null&&(!['string','number'].includes(typeof body.alternativeForRouteId)||!/^\d{5,12}$/.test(alternativeForRouteId)||!routeById.has(alternativeForRouteId)))throw new Error('대체 경로 기준 노선 ID를 확인해 주세요.');
     const fareAge=['adult','youth','child'].includes(body.fareAge)?body.fareAge:'adult',farePayment=body.farePayment==='cash'?'cash':'transport_card';
     if(body.walkPreference!==undefined&&!['fixed','fastest'].includes(body.walkPreference))throw new Error('보행 검색 조건을 확인해 주세요.');
     const walkPreference=body.walkPreference==='fastest'?'fastest':'fixed',requestedWalkMinutes=number(body.walkMinutes,15,0,60),walkMinutes=walkPreference==='fastest'?60:requestedWalkMinutes;
@@ -210,7 +227,7 @@ function createRouting(db,{calibrationPath=CALIBRATION_PATH,params:override,walk
     const args={...dep,origin,destination,fareAge,farePayment,walkPreference,requestedWalkMinutes,walkMinutes,walkSpeedMps:number(body.walkSpeedMps,1.2,0.5,1.6),transferWalkMinutes:number(body.transferWalkMinutes,5,0,15),maxTransfers:number(body.maxTransfers,3,0,3),routeId:body.routeId?String(body.routeId):null};
     if(!Number.isInteger(args.maxTransfers))throw new Error('환승 횟수는 정수로 입력해 주세요.');
     if(args.routeId&&!routeById.has(args.routeId))throw new Error('노선 ID를 확인해 주세요.');
-    return {dep,origin,destination,args};
+    return {dep,origin,destination,args,alternativeForRouteId};
   }
   const hasDate=date=>dates.some(d=>d.date===date);
   // Ride seconds from route stop index i to i+1: observed median on the template day, else geometry.
@@ -332,7 +349,7 @@ function createRouting(db,{calibrationPath=CALIBRATION_PATH,params:override,walk
     const out=[];for(let k=0;k<=Math.min(PROBE_COUNT,Math.floor((list.length-1)/PROBE_STEP));k++)out.push(list[((i-k*PROBE_STEP)%list.length+list.length)%list.length].stop_id);return out;
   }
   async function searchLive(body,lookupStation,now=Date.now()) {
-    const {dep,origin,destination,args}=parseArgs(body);
+    const {dep,origin,destination,args,alternativeForRouteId}=parseArgs(body);
     const kst=new Date(now+9*3600000),today=kst.toISOString().slice(0,10),nowSec=kst.getUTCHours()*3600+kst.getUTCMinutes()*60+kst.getUTCSeconds();
     const isNow=dep.serviceDate===today&&Math.abs(dep.seconds-nowSec)<=900,tpl=templateDate(dep.serviceDate),reg=regular(dep.serviceDate),base=reg||pattern(tpl),live=new Map();
     const fetchStops=ids=>Promise.all([...new Set(ids)].filter(id=>!live.has(id)).slice(0,24).map(async id=>{try{live.set(id,await lookupStation(id));}catch{live.set(id,null);}}));
@@ -346,6 +363,15 @@ function createRouting(db,{calibrationPath=CALIBRATION_PATH,params:override,walk
         const keys=new Set(result.journeys.map(j=>JSON.stringify(j.legs)));
         result.journeys.push(...alternate.journeys.filter(j=>!keys.has(JSON.stringify(j.legs))).map(j=>({...j,alternative:true})));
         result.reachableStops=mergeReachable(result.reachableStops,alternate.reachableStops);result.selectedRouteStatus=selectedStatus;
+        if(result.journeys.length){result.status='ok';result.reason=null;}
+      }
+      // Keep the original frontier, then explicitly compare paths avoiding the reported route.
+      // Run inside the live loop so alternatives receive the same boarding-stop probes and snapshot.
+      if(alternativeForRouteId){
+        const alternate=replay(lastData||base,{...args,routeId:null},alternativeForRouteId);
+        const keys=new Set(result.journeys.map(j=>JSON.stringify(j.legs)));
+        for(const journey of alternate.journeys){const key=JSON.stringify(journey.legs);if(!keys.has(key)){keys.add(key);result.journeys.push({...journey,alternative:true});}}
+        result.reachableStops=mergeReachable(result.reachableStops,alternate.reachableStops);
         if(result.journeys.length){result.status='ok';result.reason=null;}
       }
       if(!isNow)break;
@@ -445,4 +471,4 @@ function createRouting(db,{calibrationPath=CALIBRATION_PATH,params:override,walk
   function warm(now=Date.now()){const d=new Date(now+9*3600000).toISOString().slice(0,10),tpl=templateDate(d);if(tpl){pattern(tpl);regular(d);}return tpl;}
   return {options,search,searchLive,nextService,reachableFrom,hasDate,warm,params,endpointProfileStatus:{status:endpointReference.status,reason:endpointReference.reason,...endpointReference.summary},currentRegistration:registration,supplementalDates:supplemental.dates,supplementalStatus:{status:supplemental.status,reason:supplemental.reason,sourcePath:supplemental.sourcePath,sha256:supplemental.sha256,sourceCount:supplemental.sourceCount},_nearby:nearby,walkNetwork:()=>walkNet,calibrationModel:{pattern,regular,serviceDayType,templateDate,routeStops,seqIndex,routeFactors,trajectory,load,dates,dropCaches:()=>{patternCache.clear();cache.clear();}}};
 }
-module.exports={createRouting,dayType,distance,departure,DATA_GAPS,LIMITATIONS};
+module.exports={createRouting,dayType,distance,departure,stopDirections,DATA_GAPS,LIMITATIONS};

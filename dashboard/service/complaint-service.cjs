@@ -55,7 +55,7 @@ function createComplaintService({ db, root, buddy, deskStore = null, log = (...a
     if (!/^[a-z0-9-]{8,40}$/.test(intakeId)) return { registered: false, reason: 'bad_intake_id' };
     const stop = location?.precision === 'stop' ? { stopId: String(location.stop_id || ''), stopName: location.label || '' } : {};
     const item = { id: 'web-' + intakeId, receivedDate: kstDate(), ...(/^\d{4}-\d{2}-\d{2}$/.test(body.date || '') ? { occurredDate: body.date } : {}), route: String(body.routeName || '').slice(0, 20), ...stop,
-      location: mapLocation(location), type: got.type, suggestedType: got.type, classificationStatus: 'pending', typeBy: got.engine === 'rule' || !got.engine ? '자동(규칙)' : '자동(AI)', summary: redact(text).slice(0, 1000), autoSummary: redact(got.summary), status: '접수', source: '민원 작성 화면', submittedAt: new Date().toISOString() };
+      location: mapLocation(location), type: got.type, suggestedType: got.type, classificationStatus: 'pending', typeBy: got.engine === 'rule' || !got.engine ? '자동(규칙)' : '자동(AI)', summary: redact(text).slice(0, 1000), originalText: redact(text), autoSummary: redact(got.summary), status: '접수', source: '민원 작성 화면', submittedAt: new Date().toISOString() };
     try { const r = deskStore.upsertCase(item); return { registered: r.updated, created: r.created, id: item.id, type: got.type, classificationStatus: r.updated ? 'pending' : undefined, locked: !r.updated }; }
     catch (e) { log('민원 대장 등록 실패', e?.message || e); return { registered: false, reason: 'store_error' }; }
   }

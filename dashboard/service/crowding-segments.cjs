@@ -30,6 +30,45 @@ function readObservations(dirs){
   }
   return {byKey,files,first,last};
 }
+// 같은 차량 기록을 운행 단위로 끊고, 같은 정류장 반복 보고는 마지막 값만 남긴다.
+function tripVisits(list){
+  list.sort((a,b)=>a.at-b.at);const visits=[];
+  for(const o of list){const p=visits[visits.length-1];
+    if(p&&(o.seq<p.seq||o.at-p.at>TRIP_GAP_MS)){visits.push(o);continue;}
+    if(p&&o.seq===p.seq){visits[visits.length-1]=o;continue;}
+    visits.push(o);}
+  return visits;
+}
+function periodKeys(at){const h=kst(at).getUTCHours(),dt=dayType(at),keys=[];for(const [band,[lo,hi]] of Object.entries(BANDS))if(h>=lo&&h<hi)for(const d of ['all',dt])keys.push(d+'|'+band);return keys;}
+// 길찾기용: 노선별(노선 ID) 정류장 순번 구간의 혼잡도 건수. 여러 노선을 합치지 않는다.
+// routes[routeId]={name,s:{순번:[출발 정류장 ID,{'요일|시간대':[여유,보통,혼잡,매우혼잡]}]}} — 순번 i는 i→i+1 구간.
+function buildRouteCrowding({db,root,dirs}){
+  dirs=dirs||['raw','raw_local'].map(d=>path.join(root,'data/transit/seat_depletion_20261201',d));
+  const {byKey,files,first,last}=readObservations(dirs);
+  const pos=new Map();for(const r of db.prepare('SELECT route_id,stop_sequence,stop_id FROM route_stops').all())pos.set(r.route_id+'|'+r.stop_sequence,String(r.stop_id));
+  const names=new Map(db.prepare('SELECT route_id,name FROM routes').all().map(r=>[String(r.route_id),r.name]));
+  const routes={};let used=0,unmatched=0;
+  for(const list of byKey.values())for(const o of tripVisits(list)){
+    const a=pos.get(o.route+'|'+o.seq),b=pos.get(o.route+'|'+(o.seq+1));
+    if(!a||!b||(o.station&&a!==o.station)){unmatched++;continue;}
+    const r=routes[o.route]||(routes[o.route]={name:names.get(o.route)||o.route,s:{}}),seg=r.s[o.seq]||(r.s[o.seq]=[a,{}]);
+    for(const k of periodKeys(o.at)){const t=seg[1][k]||(seg[1][k]=[0,0,0,0]);t[o.c-1]++;}
+    used++;
+  }
+  // 혼잡도를 GBIS가 주지 않는 노선(마을버스·똑버스 등)용 대체 지표: boarding_lambda.json의 정류장별 버스 1대당 평균 승차 λ.
+  // lambda[routeId]={순번:λ}. 등급 구분값은 만세구 전체 정류장 λ의 분위수(상대 비교)이며 차내 혼잡 관측이 아니다.
+  const lambda={},all=[];
+  try{const L=JSON.parse(fs.readFileSync(path.join(root,'data/transit/seat_depletion_20261201/boarding_lambda.json'),'utf8'));
+    for(const [rid,stops] of Object.entries(L.routes||{})){const m={};for(const [seq,s] of Object.entries(stops))if(Number.isFinite(s.lambda)){m[seq]=s.lambda;all.push(s.lambda);}if(Object.keys(m).length)lambda[rid]=m;}
+  }catch{}
+  all.sort((a,b)=>a-b);const q=p=>all.length?Math.round(all[Math.min(all.length-1,Math.floor(p*all.length))]*100)/100:null;
+  const lambdaInfo={source:'boarding_lambda.json: 2025 STCIS 정류장 일평균 승차(모든 노선) ÷ GBIS 관측 일평균 출발 대수(2026-11-11부터 19일)',stops:all.length,p50:q(.5),p80:q(.8),p95:q(.95)};
+  const routeNames=Object.fromEntries([...names].filter(([id])=>lambda[id]||routes[id]));
+  return {generatedAt:new Date().toISOString(),source:'GBIS busLocationsOfRoute crowded (data/transit/seat_depletion_20261201/raw, raw_local)',lambda,lambdaInfo,routeNames,
+    method:'노선별로 정류장 순번 i에서 보고된 차내 혼잡도를 i→i+1 구간에 배정. 같은 차량·운행·정류장 반복 보고는 1건. 혼잡도 0/-1(미제공) 제외.',
+    levels:['여유','보통','혼잡','매우혼잡'],bands:BAND_LABELS,dayTypes:{all:'전체 요일',weekday:'평일',weekend:'주말'},minN:MIN_N,
+    observedFrom:first&&new Date(first).toISOString(),observedTo:last&&new Date(last).toISOString(),files,observations:used,unmatched,routes};
+}
 function buildSegments({db,root,dirs,manseStops}){
   dirs=dirs||['raw','raw_local'].map(d=>path.join(root,'data/transit/seat_depletion_20261201',d));
   const {byKey,files,first,last}=readObservations(dirs);
@@ -38,14 +77,7 @@ function buildSegments({db,root,dirs,manseStops}){
   for(const r of rs)pos.set(r.route_id+'|'+r.stop_sequence,r);
   const segs=new Map(),groupOf=routeGroups(root||path.resolve(__dirname,'../..')),groupObs={all:0,wide:0,local:0};let used=0,unmatched=0;
   for(const list of byKey.values()){
-    list.sort((a,b)=>a.at-b.at);
-    // 운행 단위로 끊고, 같은 정류장 반복 보고는 마지막 값만 남긴다.
-    const visits=[];
-    for(const o of list){const p=visits[visits.length-1];
-      if(p&&(o.seq<p.seq||o.at-p.at>TRIP_GAP_MS)){visits.push(o);continue;}
-      if(p&&o.seq===p.seq){visits[visits.length-1]=o;continue;}
-      visits.push(o);}
-    for(const o of visits){
+    for(const o of tripVisits(list)){
       const a=pos.get(o.route+'|'+o.seq),b=pos.get(o.route+'|'+(o.seq+1));
       if(!a||!b||(o.station&&String(a.stop_id)!==o.station)||!Number.isFinite(a.lon)||!Number.isFinite(b.lon)||a.stop_id===b.stop_id){unmatched++;continue;}
       if(manseStops&&!manseStops.has(String(a.stop_id))&&!manseStops.has(String(b.stop_id)))continue;
@@ -71,11 +103,15 @@ function classify(counts,minN=MIN_N){
   return {level,n,crowdedShare:crowded,busyShare:busy,mean};
 }
 function manseStopSet(root){try{const t=JSON.parse(fs.readFileSync(path.join(root,'data/transit/seat_depletion_20261201/boarding_lambda.json'),'utf8'));const set=new Set();for(const stops of Object.values(t.routes||{}))for(const s of Object.values(stops))if(s.reason!=='outside_manse')set.add(String(s.stop_id));return set.size?set:null;}catch{return null;}}
-module.exports={buildSegments,classify,manseStopSet,BANDS,BAND_LABELS,MIN_N,GROUPS};
+module.exports={buildSegments,buildRouteCrowding,classify,manseStopSet,BANDS,BAND_LABELS,MIN_N,GROUPS};
 if(require.main===module){
   const root=path.resolve(__dirname,'../..'),{DatabaseSync}=require('node:sqlite');
   const db=new DatabaseSync(path.join(__dirname,'transit.sqlite'),{readOnly:true});
-  const out=buildSegments({db,root,manseStops:manseStopSet(root)});db.close();
+  const out=buildSegments({db,root,manseStops:manseStopSet(root)});
+  const byRoute=buildRouteCrowding({db,root});db.close();
+  const routeFile=path.join(root,'vulnerability_map/output/route_crowding.js');
+  fs.writeFileSync(routeFile,'window.MANSE_ROUTE_CROWDING='+JSON.stringify(byRoute)+';\n');
+  console.log(JSON.stringify({routeFile,routes:Object.keys(byRoute.routes).length,observations:byRoute.observations,unmatched:byRoute.unmatched}));
   const file=path.join(root,'vulnerability_map/output/crowding_segments.json');fs.writeFileSync(file,JSON.stringify(out));
   const lv={};for(const s of out.segments){const c=classify(s.stats['all|all|all']).level;lv[c]=(lv[c]||0)+1;}
   console.log(JSON.stringify({file,segments:out.segments.length,observations:out.observations,unmatched:out.unmatched,observedFrom:out.observedFrom,observedTo:out.observedTo,levels:lv}));

@@ -49,16 +49,26 @@ function createService(options={}) {
   const local=item=>(item.route_type===13||item.route_type===30)?{boardable:true,seat_available:item.first_crowding==null?null:item.first_crowding===1,first_boarding_forecast:seatModel.boardingForecast(boards,{routeId:String(route),targetSeq:Number(seq),stopsAway:item.first_stops_away})}:{};
   return {...body,seat_profile:profile?{observed_from:profile.observedFrom,observed_to:profile.observedTo}:null,crowding_profile:crowd?{observed_from:crowd.observedFrom,observed_to:crowd.observedTo}:null,items:body.items.map(item=>item.seat_provision==='provided'?{...item,first_seat_probability:seatModel.seatProbability(profile,{routeId:String(route),targetSeq:Number(seq),stopsAway:item.first_stops_away,seats:item.first_remaining_seats})}:item.crowding_provision==='provided'?{...item,...local(item),first_seat_probability:seatModel.crowdingSeatProbability(crowd,{routeId:String(route),targetSeq:Number(seq),stopsAway:item.first_stops_away,crowding:item.first_crowding})}:{...item,...local(item)})};
  }
- function boardingPath(route,{fromSeq,toSeq,fromStop,toStop}){
+ const actualBoarding=require('./actual-boarding.cjs').createActualBoarding(options.actualBoardingDir||path.join(ROOT,'data/transit/gg_metro_ridership_20261203'));
+ function boardingPath(route,{fromSeq,toSeq,fromStop,toStop,hour=null,dayType='all'}){
   const table=currentBoardTable(),stops=table?.routes?.[route];
   const note='정류장 일평균 승차(2025 교통카드) ÷ 그 정류장 일평균 버스 출발 대수 = 버스 1대당 평균 승차 인원 λ. 하루 평균이라 출퇴근 시간대 차이는 반영하지 않으며, 실제 대기 인원 관측이 아닙니다.';
   if(!stops)return {status:'no_table',route_id:route,items:[],note};
-  // 경로 탐색 순번과 수요표 순번이 다를 수 있어 정류장 ID로 맞추고, 같은 ID가 여러 번이면 요청 순번에 가장 가까운 것을 쓴다.
-  const resolve=(id,seq)=>{const hits=Object.entries(stops).filter(([,s])=>!id||String(s.stop_id)===String(id)).map(([k])=>Number(k));if(!hits.length)return null;if(!id)return Number.isInteger(seq)&&stops[seq]?seq:null;return hits.sort((a,b)=>Math.abs(a-(seq||0))-Math.abs(b-(seq||0)))[0];};
-  const a=resolve(fromStop,fromSeq),b=resolve(toStop,toSeq);
-  if(!Number.isInteger(a)||!Number.isInteger(b)||b<=a)return {status:'unmatched',route_id:route,items:[],note};
+  // 순번이 바뀐 등록표는 ID로 맞추되, 순환 노선의 중복 정류장은 두 끝점을 함께 골라야 한다.
+  // 끝점이 없거나 동률로 모호하면 전체 노선으로 확장하지 않고 자료를 보류한다.
+  const hasSeq=seq=>Number.isInteger(seq)&&seq>0;
+  const candidates=(id,seq)=>{
+   if(hasSeq(seq)&&stops[seq]&&(!id||String(stops[seq].stop_id)===String(id)))return [seq];
+   return id?Object.entries(stops).filter(([,s])=>String(s.stop_id)===String(id)).map(([k])=>Number(k)).filter(hasSeq):[];
+  };
+  const pairs=[];
+  for(const a of candidates(fromStop,fromSeq))for(const b of candidates(toStop,toSeq))if(b>a)pairs.push({a,b,score:(hasSeq(fromSeq)?Math.abs(a-fromSeq):0)+(hasSeq(toSeq)?Math.abs(b-toSeq):0)});
+  pairs.sort((a,b)=>a.score-b.score);
+  if(!pairs.length||pairs.length>1&&pairs[0].score===pairs[1].score)return {status:'unmatched',route_id:route,items:[],note};
+  const {a,b}=pairs[0];
+  const routeName=db.prepare('SELECT name FROM routes WHERE route_id=?').get(route)?.name;
   const items=[];for(let s=a;s<b&&items.length<80;s++){const st=stops[s];if(!st)continue;const lam=st.lambda;
-   items.push({sequence:s,stop_id:String(st.stop_id),name:st.name,lambda:lam==null?null:Math.round(lam*10)/10,range90:lam==null?null:[seatModel.poissonQuantile(.05,lam),seatModel.poissonQuantile(.95,lam)],prob_at_least_one:lam==null?null:Math.round((1-Math.exp(-lam))*100)/100,reason:lam==null?(st.reason||'unmatched'):null});}
+   items.push({sequence:s,stop_id:String(st.stop_id),name:st.name,lambda:lam==null?null:lam,range90:lam==null?null:[seatModel.poissonQuantile(.05,lam),seatModel.poissonQuantile(.95,lam)],prob_at_least_one:lam==null?null:Math.round((1-Math.exp(-lam))*100)/100,reason:lam==null?(st.reason||'unmatched'):null,actual_boarding:routeName?actualBoarding(routeName,st.stop_id,{hour,dayType}):null,actual_day_boarding:routeName?actualBoarding(routeName,st.stop_id,{dayType}):null});}
   return {status:'ready',route_id:route,route_type:routeTypeOf(route),from_sequence:a,to_sequence:b,items,basis:'poisson_stcis2025_daily_average',note};
  }
  const crowdingModel=require('./crowding-segments.cjs');let crowdCache=null,crowdCacheAt=0;const manseStops=crowdingModel.manseStopSet(ROOT);
@@ -145,7 +155,7 @@ function createService(options={}) {
    let raw=body.response?.msgBody?.busArrivalItem||body.response?.msgBody?.busArrivalList||body.msgBody?.busArrivalItem||[];if(!Array.isArray(raw))raw=[raw];
    raw=raw.map(v=>{if(!v)return v;const mapped=routing.currentRegistration.mapLive(String(v.routeId??route),Number(v.staOrder),station);return mapped?{...v,providerStaOrder:v.staOrder,staOrder:mapped.sequence}:v;});
    if(source===PUBLIC_ENDPOINT)raw=raw.filter(v=>v&&String(v.routeId)===String(route)&&Number(v.staOrder)===Number(seq));
-   const items=raw.filter(v=>v&&Object.keys(v).length).map(v=>{const type=safeCount(v.routeTypeCd),seats=SEAT_PROVISION[type]||'unverified',crowd=CROWDING_PROVISION[type]||'unverified',seat=n=>seats==='provided'?safeCount(n):null,crowding=n=>crowd==='not_provided'?null:safeCrowding(n);return {source,route_type:type,seat_provision:seats,crowding_provision:crowd,route_id:String(v.routeId??route),route_name:String(v.routeName??''),destination:String(v.routeDestName??''),station_id:String(v.stationId??station),stop_sequence:safeNum(v.staOrder)??seq,first_minutes:safeNum(v.predictTime1),second_minutes:safeNum(v.predictTime2),first_seconds:safeNum(v.predictTimeSec1),second_seconds:safeNum(v.predictTimeSec2),first_stops_away:safeNum(v.locationNo1),second_stops_away:safeNum(v.locationNo2),first_remaining_seats:seat(v.remainSeatCnt1),second_remaining_seats:seat(v.remainSeatCnt2),first_crowding:crowding(v.crowded1),second_crowding:crowding(v.crowded2)};});
+   const items=raw.filter(v=>v&&Object.keys(v).length).map(v=>{const type=safeCount(v.routeTypeCd),seats=SEAT_PROVISION[type]||'unverified',crowd=CROWDING_PROVISION[type]||'unverified',seat=n=>seats==='provided'?safeCount(n):null,crowding=n=>crowd==='not_provided'?null:safeCrowding(n),plate=n=>typeof n==='string'&&n.trim()?n.trim():null;return {source,route_type:type,seat_provision:seats,crowding_provision:crowd,route_id:String(v.routeId??route),route_name:String(v.routeName??''),destination:String(v.routeDestName??''),station_id:String(v.stationId??station),stop_sequence:safeNum(v.staOrder)??seq,first_minutes:safeNum(v.predictTime1),second_minutes:safeNum(v.predictTime2),first_seconds:safeNum(v.predictTimeSec1),second_seconds:safeNum(v.predictTimeSec2),first_stops_away:safeNum(v.locationNo1),second_stops_away:safeNum(v.locationNo2),first_plate_no:plate(v.plateNo1),second_plate_no:plate(v.plateNo2),first_remaining_seats:seat(v.remainSeatCnt1),second_remaining_seats:seat(v.remainSeatCnt2),first_crowding:crowding(v.crowded1),second_crowding:crowding(v.crowded2)};});
    for(const item of items){item.current_stop_sequence=routing.currentRegistration.currentSequence(route,seq,station);item.sequence_reference='stored_registration';}
    return save(station,route,seq,items.length?'ready':'no_prediction',null,items,header.queryTime||null,requested);
   }catch(error){const code=String(error?.cause?.code||error?.code||'timeout').replace(/[^A-Z0-9_]/gi,'').slice(0,30);return save(station,route,seq,'error','network_'+code,[],null,requested);}
@@ -292,7 +302,9 @@ function createService(options={}) {
       // 이용자 경로 상세: 승차 정류장부터 하차 직전 정류장까지 정류장마다 "버스 1대에 새로 타는 예상 인원"(포아송 λ, 90% 범위)
       const fromSeq=Number(url.searchParams.get('fromSequence')),toSeq=Number(url.searchParams.get('toSequence')),fromStop=url.searchParams.get('fromStopId')||'',toStop=url.searchParams.get('toStopId')||'';
       if(!/^\d{5,12}$/.test(route)){send(res,400,{error:'invalid_route'});return;}
-      send(res,200,boardingPath(route,{fromSeq,toSeq,fromStop,toStop}));return;
+      const hourRaw=url.searchParams.get('hour'),hour=hourRaw===null?null:Number(hourRaw),dayType=url.searchParams.get('dayType')||'all';
+      if(hourRaw!==null&&(!/^\d{1,2}$/.test(hourRaw)||!Number.isInteger(hour)||hour<0||hour>23)||!['all','weekday','saturday','sunday'].includes(dayType)){send(res,400,{error:'invalid_boarding_period'});return;}
+      send(res,200,boardingPath(route,{fromSeq,toSeq,fromStop,toStop,hour,dayType}));return;
     }
     if(url.pathname==='/api/crowding-segments'){
       // 기관 취약지점 지도: 정류장 사이 구간별 차내 혼잡도 관측 비율(crowding-segments.cjs). 5분마다 원자료를 다시 읽는다.

@@ -74,3 +74,22 @@ test('same-numbered routes get endpoint labels and every label is unique',()=>{
  const counts=new Map();for(const r of routes)counts.set(r.name,(counts.get(r.name)||0)+1);for(const r of routes)assert.equal(r.label===r.name,counts.get(r.name)===1);
 });
 test('decision support is deterministic so saved runs re-verify',()=>{const input={...base,candidate:{shiftMinutes:0,addedDepartures:['08:15']}};assert.equal(JSON.stringify(sim.compare(input)),JSON.stringify(sim.compare(input)));});
+test('removed departures (감편) drop the nearest observed run and report the cut-side wait exactly',()=>{
+ const input={...base,candidate:{shiftMinutes:0,addedDepartures:[]}},plain=sim.compare(input),deps=plain.baseline.departures.map(d=>d.departureSeconds),win=[sim.normalize(input).timeFrom,sim.normalize(input).timeTo].map(t=>Number(t.slice(0,2))*3600+Number(t.slice(3))*60);
+ assert.equal('removedDepartures' in plain.input.candidate,false,'no removal keeps the old input shape');
+ const i=deps.findIndex((t,k)=>k>0&&k<deps.length-1&&(t<win[0]||t>win[1]));assert.ok(i>0);const t=deps[i],prev=deps[i-1],next=deps[i+1],text=String(Math.floor(t/3600)).padStart(2,'0')+':'+String(Math.floor(t%3600/60)).padStart(2,'0');
+ const r=sim.compare({...input,candidate:{shiftMinutes:0,addedDepartures:[],removedDepartures:[text]}}),cut=r.decision.cut;
+ assert.deepEqual(r.input.candidate.removedDepartures,[text]);assert.equal(r.candidate.departures.length,deps.length-1);assert.ok(!r.candidate.departures.some(d=>d.departureSeconds===t));
+ assert.equal(cut.status,'ready');assert.deepEqual([cut.baselineDepartures,cut.candidateDepartures],[3,2]);
+ const from=Math.floor(prev/60)*60,span=next-from,bw=((prev-from)**2+(t-prev)**2+(next-t)**2)/2/span/60,cw=span/2/60;
+ assert.ok(Math.abs(cut.baselineWait-bw)<1e-9,'uniform baseline wait over the affected span');assert.ok(Math.abs(cut.candidateWait-cw)<1e-9,'candidate waits for the next run');assert.ok(cut.increase>0);
+ assert.equal(cut.maxGapAfter,(next-prev)/60);assert.equal(r.decision.resources.removedRuns,1);
+ if(cut.riders)assert.ok(Math.abs(cut.personMinutesLost-cut.riders.people*cut.increase)<1e-9);
+});
+test('moving a run keeps total runs, needs no extra driver hours, and unmatched removals are reported not applied',()=>{
+ const r=sim.compare({...base,candidate:{shiftMinutes:0,addedDepartures:['08:15'],removedDepartures:['21:30']}});
+ assert.equal(r.candidate.departures.length,r.baseline.departures.length);assert.equal(r.decision.resources.addedRuns,0);
+ const miss=sim.compare({...base,candidate:{shiftMinutes:0,addedDepartures:[],removedDepartures:['03:00']}});
+ assert.equal(miss.candidate.departures.length,miss.baseline.departures.length);assert.equal(miss.decision.cut.status,'unmatched');assert.ok(miss.warnings.some(w=>w.includes('03:00')));
+ assert.throws(()=>sim.compare({...base,candidate:{shiftMinutes:0,addedDepartures:[],removedDepartures:['21:30','21:30']}}),/중복/);
+});
